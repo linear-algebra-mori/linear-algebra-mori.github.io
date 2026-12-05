@@ -27,6 +27,9 @@
     </p>
   </statement>
 </definition>
+  <p>
+    多項式は関数 <m>\mathbb{C}\to\mathbb{C}</m> と考えることもできるが、基本的には関数ではなく多項式という対象だと理解するようにしよう。
+  </p>
    <definition>
       <title>多項式の根</title>
       <p>
@@ -86,6 +89,9 @@
       </p>
       </proof>
     </proposition>
+    </subsection>
+    <subsection xml:id="subsec-polyc" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>複素多項式</title>
     <theorem xml:id="thm-alg">
       <title>代数学の基本定理</title>
       <p>
@@ -95,16 +101,24 @@
     <p>
       多項式 <m>p,q\in\mathbb{C}[t]</m> について、
       <md>
-        p(t)q(t) = 0\implies p(t) = 0 \text{ or } q(t) = 0
+        p(t)q(t) = 0\iff p(t) = 0 \text{ or } q(t) = 0
       </md>
       である。この左の <m>p(t)q(t)=0</m> というのは、<m>p(t)q(t)</m> が零多項式であるという条件であり、<m>t</m> に関する条件ではないことに注意せよ。
       したがって、<m>p(t)</m> が非零多項式のとき
       <md>
-        p(t)q(t) = 0\implies q(t) = 0
+        p(t)q(t) = 0\iff q(t) = 0
       </md>
       である。
     </p>
-    <proposition>
+    <p>
+      したがって、 非零多項式 <m>p(t)</m> について、
+      <md>
+        <mrow>\amp p(t) q_1(t) = p(t) q_2(t) \iff p(t)(q_1(t)-q_2(t)) = 0</mrow>
+        <mrow>\iff\amp  q_1(t) - q_2(t) = 0 \iff q_1(t)=q_2(t)</mrow>
+      </md>
+      が成り立つ。つまり、等式の両辺が非零多項式 <m>p(t)</m> の倍数であるとき <m>p(t)</m> で割るという操作ができる。
+    </p>
+    <proposition xml:id="prop-algC">
       <p>
         任意の次数 <m>d\ge 0</m> の多項式 <m>p\in\mathbb{C}[t]</m> について、ある <m>c\ne 0,\lambda_1,\dotsc,\lambda_d\in\mathbb{C}</m> が存在して
         <md>
@@ -147,11 +161,14 @@
         </p>
         <p>
           次数 <m>d-1</m> 以下の多項式について、一次式への因数分解表現が因子の並び順を除き一意であると仮定する。
-          このとき、<m>p(\lambda_1)=0</m> より、ある <m>j\in\{1,\dotsc,d\}</m> が存在して <m>\rho_j=\lambda_1</m> である。<m>j=1</m> と仮定して一般性を失なわない。このとき
+          このとき、<m>p(\lambda_1)=0</m> より、ある <m>j\in\{1,\dotsc,d\}</m> が存在して <m>\rho_j=\lambda_1</m> である。<m>j=1</m> と仮定して一般性を失なわない。
+          このとき両辺を <m>c(t-\lambda_1)</m> で割ることにより、
           <md>
+            <!--
             <mrow>\amp c(t-\lambda_1)\dotsm(t-\lambda_d) - c(t-\lambda_1)(t-\rho_2)\dotsm(t-\rho_d) =0</mrow>
             <mrow>\iff\amp c(t-\lambda_1)[(t-\lambda_2)\dotsm(t-\lambda_d) - (t-\rho_2)\dotsm(t-\rho_d)] =0</mrow>
             <mrow>\iff\amp (t-\lambda_2)\dotsm(t-\lambda_d) - (t-\rho_2)\dotsm(t-\rho_d) =0</mrow>
+            -->
             <mrow>\iff\amp (t-\lambda_2)\dotsm(t-\lambda_d) = (t-\rho_2)\dotsm(t-\rho_d)</mrow>
           </md>
           である。帰納法の仮定により、<m>\lambda_2,\dotsc,\lambda_d</m> と <m>\rho_2,\dotsc,\rho_d</m> は並び順を除き等しい。したがって、<m>\lambda_1,\dotsc,\lambda_d</m> と <m>\rho_1,\dotsc,\rho_d</m> は並び順を除き等しい。
@@ -159,10 +176,52 @@
       </proof>
     </proposition>
     </subsection>
+    <subsection xml:id="subsec-polyR" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>実多項式</title>
+    <lemma>
+      <p>
+        任意の実多項式 <m>p\in\mathbb{R}[t]</m> とその根 <m>\lambda\in\mathbb{C}</m> について、複素共役 <m>\overline{\lambda}</m> も <m>p</m> の根となる。
+      </p>
+      <proof>
+        <p><m>p(\lambda) = 0</m> より <m>\overline{p(\lambda)}=0</m> である。
+          <m>p</m> は実多項式なので、 <m>\overline{p(\lambda)}=p(\overline{\lambda})</m> である。
+          したがって <m>p(\overline{\lambda})=0</m> であり、<m>\overline{\lambda}</m> は <m>p</m> の根である。
+        </p>
+      </proof>
+    </lemma>
+    <lemma>
+      <p>
+        実数 <m>b,c\in\mathbb{R}</m> と複素数 <m>\lambda_1,\lambda_2\in\mathbb{C}</m> について
+        <md>
+          t^2+bt+c = (t-\lambda_1)(t-\lambda_2)
+        </md>
+        が成り立つとする。
+        このとき、<m>b^2-4c\ge 0</m> のとき、<m>\lambda_1,\lambda_2\in\mathbb{R}</m> であり、
+        <m>b^2-4c\lt 0</m> のとき、<m>\lambda_1,\lambda_2\notin\mathbb{R}</m> である。
+      </p>
+    </lemma>
+    <proposition>
+      <p>
+        任意の次数 <m>d\ge 0</m> の多項式 <m>p\in\mathbb{R}[t]</m> について、ある <m>c\ne 0,\lambda_1,\dotsc,\lambda_m\in\mathbb{R}</m> と <m>b_1,\dotsc,b_n,c_1,\dotsc,c_n\in\mathbb{R}</m> が存在して
+        <md>
+          p(t) = c(t-\lambda_1)\dotsm(t-\lambda_m)(t^2+b_1t+c_1)\dotsm(t^2+b_nt+c_n)
+        </md>
+        と表せる。
+        ただし、<m>m+2n=d</m> であり、<m>b_k^2-4c_k\lt 0</m> である。
+        また、この表現は因子の並び順を除き一意である。
+      </p>
+      <proof>
+        <p>
+          <xref ref="prop-algC"/> より、
+        </p>
+      </proof>
+    </proposition>
+    </subsection>
     <subsection xml:id="subsec-eval" xmlns:xi="http://www.w3.org/2001/XInclude">
       <title>多項式の一意性</title>
       <p>
-        任意の <m>x_0,y_0,x_1,y_1\in\mathbb{R}</m> について <m>x_0\ne x_1</m> のとき、
+        異なる2点を通る直線は一意に定まる。
+        したがって、任意の <m>x_0,y_0,x_1,y_1\in\mathbb{R}</m> について <m>x_0\ne x_1</m> のとき、
         <md>
           p(x_i)=y_i \qquad i\in\{0,1\}
         </md>
@@ -273,6 +332,10 @@
     <title>特性多項式</title>
     <subsection xml:id="subsec-cpoly" xmlns:xi="http://www.w3.org/2001/XInclude">
       <title>特性多項式の定義</title>
+      <p>
+        今後、成分が多項式 <m>\mathbb{C}[t]</m> である行列を考える。
+        成分が多項式である行列の行列式は通常の <m>\mathbb{C}^{n\times n}</m> の行列式の定義(<xref ref="def-det"/>)をそのまま用いる。
+      </p>
     <definition>
       <title>特性多項式</title>
       <p>
@@ -286,6 +349,20 @@
         ここで行列式は通常の <m>\mathbb{R}^{n\times n}</m> の行列の行列式の定義(<xref ref="def-det"/>)をそのまま用いる。
       </p>
     </definition>
+    <example>
+      <title><m>2\times 2</m> 行列の特性多項式</title>
+      <p>
+      <md>
+        A=\begin{bmatrix}a\amp b\\c\amp d\end{bmatrix}
+      </md>
+      について、
+      <md>
+        <mrow>\varphi_A(t)\amp=\det\left(\begin{bmatrix}t-a\amp -b\\-c\amp t-d\end{bmatrix}\right)</mrow>
+        <mrow>\amp=(t-a)(t-d)-bc</mrow>
+        <mrow>\amp=t^2 - (a+d) t + ad-bc</mrow>
+      </md>
+      </p>
+    </example>
     <lemma>
       <title>特性多項式の係数</title>
       <p>
@@ -321,20 +398,6 @@
     <corollary>
       <p>特性多項式は正方行列の相似による同値関係の不変量である。</p>
     </corollary>
-    <example>
-      <title><m>2\times 2</m> 行列の特性多項式</title>
-      <p>
-      <md>
-        A=\begin{bmatrix}a\amp b\\c\amp d\end{bmatrix}
-      </md>
-      について、
-      <md>
-        <mrow>\varphi_A(t)\amp=\det\left(\begin{bmatrix}t-a\amp -b\\-c\amp t-d\end{bmatrix}\right)</mrow>
-        <mrow>\amp=(t-a)(t-d)-bc</mrow>
-        <mrow>\amp=t^2 - (a+d) t + ad-bc</mrow>
-      </md>
-      </p>
-    </example>
     <lemma>
       <p>
         <md>
