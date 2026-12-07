@@ -339,14 +339,11 @@
     <definition>
       <title>特性多項式</title>
       <p>
-        正方行列 <m>A\in\mathbb{R}^{n\times n}</m> について
+        正方行列 <m>A\in\mathbb{C}^{n\times n}</m> について
         <md>
           \varphi_A(t)\coloneqq \det(tI-A)
         </md>
         を <term><m>A</m> の特性多項式(固有多項式)</term> という。
-      </p>
-      <p>
-        ここで行列式は通常の <m>\mathbb{R}^{n\times n}</m> の行列の行列式の定義(<xref ref="def-det"/>)をそのまま用いる。
       </p>
     </definition>
     <example>
@@ -363,6 +360,9 @@
       </md>
       </p>
     </example>
+    <p>
+      成分が多項式である行列の行列式の計算方法を考えよう。
+    </p>
     <lemma>
       <title>特性多項式の係数</title>
       <p>
@@ -395,6 +395,10 @@
         </p>
       </proof>
     </lemma>
+      <p>
+        <m>n\times n</m> 行列 <m>A\in\mathbb{C}^{n\times n}</m> の特性多項式は <m>n</m> 次多項式であり、<m>t^n</m> の係数は 1 である。
+        このように最高次の係数が1である多項式を<term>モニック</term>な多項式という。
+      </p>
     <corollary>
       <p>特性多項式は正方行列の相似による同値関係の不変量である。</p>
     </corollary>
