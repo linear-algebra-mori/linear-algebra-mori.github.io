@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: default-modern                 *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="proposition theorem-like"><h2 class="heading">
+<span class="type">命題</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.1.6</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h2>
+<div class="para logical">
+<div class="para">任意の次数 <span class="process-math">\(d\ge 0\)</span> の多項式 <span class="process-math">\(p\in\mathbb{C}[t]\)</span> について、ある <span class="process-math">\(c\ne 0,\lambda_1,\dotsc,\lambda_d\in\mathbb{C}\)</span> が存在して</div>
+<div class="displaymath process-math">
+\begin{equation*}
+p(t) = c(t-\lambda_1)\dotsm(t-\lambda_d)
+\end{equation*}
+</div>
+<div class="para">と表せる。また、この表現は因子の並び順を除き一意である。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#prop-algC-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="命題 8.1.6"><a tabindex="-1" href="#prop-algC" title="Copy heading and permalink for 命題 8.1.6" aria-label="Copy heading and permalink for 命題 8.1.6">🔗</a></div>
+</article>
+<details class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h2 class="heading"><span class="type">証明<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h2></summary>
+<article class="hiddenproof knowl__content">
+<div class="para">次数 <span class="process-math">\(d\)</span> に関する帰納法で示す。 <span class="process-math">\(d=0\)</span> のとき、<span class="process-math">\(p(t)=c\ne 0\)</span> と表すことができるため命題は成り立つ。<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#prop-algC-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">
+<span class="process-math">\(d\ge 1\)</span> とし、<span class="process-math">\(d-1\)</span> 次以下の多項式について命題が成り立つと仮定する。 <a href="sec-poly.html#thm-alg" class="xref" data-knowl="./knowl/xref/thm-alg.html" data-reveal-label="Reveal" data-close-label="Close" title="定理 8.1.5: 代数学の基本定理">定理 8.1.5</a>より <span class="process-math">\(p\)</span> は根 <span class="process-math">\(\lambda_d\in\mathbb{C}\)</span> を持つ。 このとき、<a href="sec-poly.html#lem-poly-root" class="xref" data-knowl="./knowl/xref/lem-poly-root.html" data-reveal-label="Reveal" data-close-label="Close" title="補題 8.1.3">補題 8.1.3</a>より</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/thm-alg.html ./knowl/xref/lem-poly-root.html">
+\begin{equation*}
+p(t) = (t-\lambda_d)q(t)
+\end{equation*}
+</div>
+<div class="para">を満たす <span class="process-math">\(d-1\)</span> 次多項式 <span class="process-math">\(q\)</span> が存在する。 帰納法の仮定より</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/thm-alg.html ./knowl/xref/lem-poly-root.html">
+\begin{equation*}
+q(t) = c(t-\lambda_1)\dotsm(t-\lambda_{d-1}).
+\end{equation*}
+</div>
+<div class="para">を満たす <span class="process-math">\(c\ne 0,\lambda_1,\dotsc,\lambda_{d-1}\in\mathbb{C}\)</span> が存在する。 このとき、</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/thm-alg.html ./knowl/xref/lem-poly-root.html">
+\begin{equation*}
+p(t) = c(t-\lambda_1)\dotsm(t-\lambda_d).
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#prop-algC-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">最後に一次式への因数分解表現が一意であることを <span class="process-math">\(d\)</span> に関する帰納法で示す。</div>
+<div class="displaymath process-math">
+\begin{equation*}
+p(t) = c(t-\lambda_1)\dotsm(t-\lambda_d)
+= f(t-\rho_1)\dotsm(t-\rho_d)
+\end{equation*}
+</div>
+<div class="para">が成り立つと仮定する。 <span class="process-math">\(t^d\)</span> の係数を比較することで <span class="process-math">\(c=f\)</span> である。 したがって、<span class="process-math">\(d=0\)</span> のときは自明に一意である。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#prop-algC-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">次数 <span class="process-math">\(d-1\)</span> 以下の多項式について、一次式への因数分解表現が因子の並び順を除き一意であると仮定する。 このとき、<span class="process-math">\(p(\lambda_1)=0\)</span> より、ある <span class="process-math">\(j\in\{1,\dotsc,d\}\)</span> が存在して <span class="process-math">\(\rho_j=\lambda_1\)</span> である。<span class="process-math">\(j=1\)</span> と仮定して一般性を失なわない。 このとき両辺を <span class="process-math">\(c(t-\lambda_1)\)</span> で割ることにより、</div>
+<div class="displaymath process-math">
+\begin{align*}
+\iff\amp (t-\lambda_2)\dotsm(t-\lambda_d) = (t-\rho_2)\dotsm(t-\rho_d)
+\end{align*}
+</div>
+<div class="para">である。帰納法の仮定により、<span class="process-math">\(\lambda_2,\dotsc,\lambda_d\)</span> と <span class="process-math">\(\rho_2,\dotsc,\rho_d\)</span> は並び順を除き等しい。したがって、<span class="process-math">\(\lambda_1,\dotsc,\lambda_d\)</span> と <span class="process-math">\(\rho_1,\dotsc,\rho_d\)</span> は並び順を除き等しい。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#prop-algC-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="証明 8.1.6.1"><a tabindex="-1" href="#prop-algC-2" title="Copy heading and permalink for 証明 8.1.6.1" aria-label="Copy heading and permalink for 証明 8.1.6.1">🔗</a></div>
+</article></details><span class="incontext"><a class="internal" href="sec-poly.html#prop-algC">In Context</a></span>
+</body>
+</html>
