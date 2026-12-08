@@ -132,7 +132,7 @@
           <m>d=0</m> のとき、<m>p(t)=c\ne 0</m> と表すことができるため命題は成り立つ。
         </p>
         <p>
-          <m>d\ge 1</m> 次以下の多項式について命題が成り立つと仮定する。
+          <m>d\ge 1</m> とし、<m>d-1</m> 次以下の多項式について命題が成り立つと仮定する。
           <xref ref="thm-alg"/>より <m>p</m> は根 <m>\lambda_d\in\mathbb{C}</m> を持つ。
           このとき、<xref ref="lem-poly-root"/>より
           <md>
@@ -228,7 +228,7 @@
         を満たす1次以下の多項式 <m>p\in\mathbb{R}[t]</m> は必ず存在し一意に定まる。
         これは任意の <m>d</m> 次以下の多項式へ一般化できる。
       </p>
-      <theorem>
+      <theorem xml:id="thm-vandermonde">
         <title>評価点から多項式の復元</title>
         <p>
           <m>F</m> を <m>\mathbb{R}</m> もしくは <m>\mathbb{C}</m> とする。
@@ -341,7 +341,7 @@
       <p>
         正方行列 <m>A\in\mathbb{C}^{n\times n}</m> について
         <md>
-          \varphi_A(t)\coloneqq \det(tI-A)
+          p_A(t)\coloneqq \det(tI-A)
         </md>
         を <term><m>A</m> の特性多項式(固有多項式)</term> という。
       </p>
@@ -354,25 +354,58 @@
       </md>
       について、
       <md>
-        <mrow>\varphi_A(t)\amp=\det\left(\begin{bmatrix}t-a\amp -b\\-c\amp t-d\end{bmatrix}\right)</mrow>
+        <mrow>p_A(t)\amp=\det\left(\begin{bmatrix}t-a\amp -b\\-c\amp t-d\end{bmatrix}\right)</mrow>
         <mrow>\amp=(t-a)(t-d)-bc</mrow>
         <mrow>\amp=t^2 - (a+d) t + ad-bc</mrow>
       </md>
       </p>
     </example>
     <p>
-      成分が多項式である行列の行列式の計算方法を考えよう。
+      成分が多項式である行列の行列式は <m>t</m> を通常の複素数として扱って計算すれば正しく計算できる。
+      これは以下のように正当化できる。
+      まず、多項式として式変形してから代入するのと、先に代入してから計算するので結果は同じである。
+      <m>t</m> を複素数として扱って計算し、得られた多項式を <m>q_A(t)</m> とする。
+      <m>q_A</m> に <m>c\in\mathbb{C}</m> を代入して得られる値 <m>q_A(c)</m> と、<m>p_A(c)=\det(cI-A)</m> は等しい。
+      これが計算途中で分母が0になるなどの特別な点を除くすべての <m>c\in\mathbb{C}</m> について言えるので、<xref ref="thm-vandermonde"/> より <m>q_A=p_A</m> である。
     </p>
+    <p>
+      したがって、特性多項式はガウスの消去法と余因子展開どちらでも計算することができる。
+      余因子展開は割り算が発生しないので特に問題がないが、ガウスの消去法では多項式で割る操作が発生する。
+      そのため計算途中には有理式(多項式<m>/</m>多項式)が登場することになる。
+    </p>
+    <exercise>
+      <title>特性多項式の計算</title>
+      <p>
+        以下の行列の特性多項式を計算せよ。因数分解はせずに展開した形で答えよ。
+        <ol>
+          <li>
+            <md>
+\begin{bmatrix}
+1\amp2\amp2\\
+0\amp-1\amp0\\
+1\amp1\amp3
+\end{bmatrix}.
+</md></li>
+<li><md>
+\begin{bmatrix}
+4\amp1\amp2\\
+1\amp4\amp2\\
+2\amp2\amp3
+\end{bmatrix}.
+</md></li>
+        </ol>
+      </p>
+    </exercise>
     <lemma>
       <title>特性多項式の係数</title>
       <p>
-        任意の行列 <m>A\in\mathbb{R}^{n\times n}</m> について
+        任意の行列 <m>A\in\mathbb{C}^{n\times n}</m> について
         <md>
-        \varphi_A(t) = \sum_{i=0}^n c_i t^i
+        p_A(t) = \sum_{i=0}^n c_i t^i
         </md>
         とおくと、
         <md>
-          <mrow>c_n\amp=1,\amp c_{n-1}\amp=\mathrm{tr}(A),\amp c_0\amp=(-1)^n\det(A).</mrow>
+          <mrow>c_n\amp=1,\amp c_{n-1}\amp=-\mathrm{tr}(A),\amp c_0\amp=(-1)^n\det(A).</mrow>
         </md>
       </p>
       <proof>
@@ -384,12 +417,12 @@
           である。
           この項の <m>t^n</m> の係数は1であり、<m>t^{n-1}</m> の係数は <m>-\mathrm{tr}(A)</m> である。
           恒等置換以外の置換 <m>\sigma\in S_n</m> について、<m>\sigma(i)=j</m> を満たす <m>i\ne j\in[n]</m> が存在する。このとき、<m>\sigma(j)\ne j</m> なので、<m>\sigma</m> に対応する項の次数は高々 <m>n-2</m> である。
-          したがって、<m>c_n=1</m> と <m>c_{n-1}=\mathrm{tr}(A)</m> が得られた。
+          したがって、<m>c_n=1</m> と <m>c_{n-1}=-\mathrm{tr}(A)</m> が得られた。
         </p>
         <p>
           また、特性多項式の定数項は
           <md>
-            c_0 = \varphi_A(0) = \det\left(-A\right) = (-1)^n\det(A)
+            c_0 = p_A(0) = \det\left(-A\right) = (-1)^n\det(A)
           </md>
           である。
         </p>
@@ -399,9 +432,18 @@
         <m>n\times n</m> 行列 <m>A\in\mathbb{C}^{n\times n}</m> の特性多項式は <m>n</m> 次多項式であり、<m>t^n</m> の係数は 1 である。
         このように最高次の係数が1である多項式を<term>モニック</term>な多項式という。
       </p>
-    <corollary>
+    <lemma>
       <p>特性多項式は正方行列の相似による同値関係の不変量である。</p>
-    </corollary>
+      <proof>
+        <p>
+          <m>A=PBP^{-1}</m> のとき、
+          <md>
+            <mrow>\det(tI-A) \amp= \det(tPP^{-1}-PBP^{-1})</mrow>
+            <mrow> \amp=\det(P(tI-B)P^{-1}) = \det(tI-B)</mrow>
+          </md>
+        </p>
+      </proof>
+    </lemma>
     <lemma>
       <p>
         <md>
@@ -409,15 +451,15 @@
         </md>
         のとき
         <md>
-          \varphi_A(t) = \varphi_B(t)\varphi_D(t)
+          p_A(t) = p_B(t)p_D(t)
         </md>
       </p>
       <proof>
         <p>
           <md>
-            <mrow>\det(tI -A)\amp=\det\left(\begin{bmatrix}tI-B\amp C\\O\amp tI-D\end{bmatrix}\right)</mrow>
+            <mrow>\det(tI -A)\amp=\det\left(\begin{bmatrix}tI-B\amp -C\\O\amp tI-D\end{bmatrix}\right)</mrow>
             <mrow>\amp=\det\left(tI-B\right)\det\left(tI-D\right)</mrow>
-            <mrow>\amp=\varphi_B(t)\varphi_C(t)</mrow>
+            <mrow>\amp=p_B(t)p_D(t)</mrow>
           </md>
         </p>
       </proof>
@@ -449,7 +491,7 @@
        <title>コンパニオン行列の特性多項式</title>
        <p>
          <md>
-           \varphi_{C(a_0,\dotsc,a_{n-1})}(t) = t^n - \sum_{i=0}^{n-1} a_i t^i
+           p_{C(a_0,\dotsc,a_{n-1})}(t) = t^n - \sum_{i=0}^{n-1} a_i t^i
          </md>
        </p>
      </proposition>
@@ -463,14 +505,14 @@
        <p>
          任意の <m>a_0,\dotsc,a_{n-1}\in\mathbb{R}</m> について <m>C=C(a_0,\dotsc,a_{n-1})</m> とすると
          <md>
-           \varphi_C(C) = O.
+           p_C(C) = O.
          </md>
        </p>
        <proof>
          <p>
            任意の <m>j\in\{1,2,\dotsc,n\}</m> について
          <md>
-           \varphi_C(C)\bm{e}_j = \bm{0}.
+           p_C(C)\bm{e}_j = \bm{0}.
          </md>
            を示せばよい。
          <md>
@@ -478,12 +520,12 @@
          </md>
          より、
          <md>
-           \varphi_C(C)\bm{e}_j = \varphi_C(C)C^{j-1}\bm{e}_1 = C^{j-1}\varphi_C(C)\bm{e}_1.
+           p_C(C)\bm{e}_j = p_C(C)C^{j-1}\bm{e}_1 = C^{j-1}p_C(C)\bm{e}_1.
          </md>
          である。
-         したがって、<m>\varphi_C(C)\bm{e}_1=\bm{0}</m> だけ示せば十分である。
+         したがって、<m>p_C(C)\bm{e}_1=\bm{0}</m> だけ示せば十分である。
          <md>
-           <mrow>\varphi_C(C)\bm{e}_1 \amp= C^n\bm{e}_1 - \sum_{i=0}^{n-1} a_i C^i\bm{e}_1</mrow>
+           <mrow>p_C(C)\bm{e}_1 \amp= C^n\bm{e}_1 - \sum_{i=0}^{n-1} a_i C^i\bm{e}_1</mrow>
            <mrow>\amp= \sum_{i=0}^{n-1} a_i\bm{e}_{i+1} - \sum_{i=0}^{n-1} a_i \bm{e}_{i+1}=\bm{0}</mrow>
          </md>
          </p>
@@ -551,12 +593,12 @@
        <p>
          任意の正方行列 <m>A\in\mathbb{R}^{n\times n}</m> について
          <md>
-           \varphi_A(A) = O.
+           p_A(A) = O.
          </md>
        </p>
        <proof>
          <p>
-           任意の <m>\bm{v}\in\mathbb{R}^n</m> について <m>\varphi_A(A)\bm{v}=\bm{0}</m> を示せばよい。
+           任意の <m>\bm{v}\in\mathbb{R}^n</m> について <m>p_A(A)\bm{v}=\bm{0}</m> を示せばよい。
            任意に <m>\bm{v}\in\mathbb{R}^n\setminus\{\bm{0}\}</m> を固定する。
            <md>
              \bm{v},A\bm{v},\dotsc, A^{r-1}\bm{v}
@@ -581,12 +623,12 @@
            </md>
            よって、
            <md>
-             \varphi_A(t) = \varphi_{C(a_0,\dotsc,a_{r-1})}(t) \varphi_D(t).
+             p_A(t) = p_{C(a_0,\dotsc,a_{r-1})}(t) p_D(t).
            </md>
            したがって
            <md>
-             <mrow>\varphi_A(A)\bm{v}\amp= \varphi_D(A)\varphi_{C(a_0,\dotsc,a_{r-1})}(A) \bm{v}</mrow>
-             <mrow>\amp= \varphi_D(A)\left(A^r\bm{v}-\sum_{i=0}^{r-1}a_i A^i\right) \bm{v}</mrow>
+             <mrow>p_A(A)\bm{v}\amp= p_D(A)p_{C(a_0,\dotsc,a_{r-1})}(A) \bm{v}</mrow>
+             <mrow>\amp= p_D(A)\left(A^r\bm{v}-\sum_{i=0}^{r-1}a_i A^i\right) \bm{v}</mrow>
              <mrow>\amp=\bm{0}</mrow>
            </md>
          </p>
