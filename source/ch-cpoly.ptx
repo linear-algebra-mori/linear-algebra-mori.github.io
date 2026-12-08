@@ -469,9 +469,9 @@
  <section xml:id="sec-ch" xmlns:xi="http://www.w3.org/2001/XInclude">
     <title>ケイリー・ハミルトンの定理</title>
    <subsection xml:id="subsec-comp" xmlns:xi="http://www.w3.org/2001/XInclude">
-     <title>コンパニオン行列</title>
+     <title>同伴行列</title>
      <definition>
-       <title>コンパニオン行列</title>
+       <title>同伴行列</title>
        <p>
          <m>a_0,\dotsc,a_{n-1}\in\mathbb{R}</m> について
          <md>
@@ -484,18 +484,43 @@
              0\amp0\amp0\amp\dotsm\amp1\amp a_{n-1}\\
            \end{bmatrix}
          </md>
-         を<term>コンパニオン行列(同伴行列)</term>という。
+         を<term>同伴行列(コンパニオン行列)</term>という。
        </p>
      </definition>
      <proposition>
-       <title>コンパニオン行列の特性多項式</title>
+       <title>同伴行列の特性多項式</title>
        <p>
          <md>
            p_{C(a_0,\dotsc,a_{n-1})}(t) = t^n - \sum_{i=0}^{n-1} a_i t^i
          </md>
        </p>
      </proposition>
-     <p>コンパニオン行列は線形漸化式を満たす数列を理解する際に現れる。
+     <p>同伴行列は線形漸化式を満たす数列を理解する際に現れる。
+       数列 <m>(f_m)_{m\ge 0}</m> が
+       <md>
+         f_{m+n} = a_{n-1}f_{m+n-1} + \dotsb + a_0 f_m\qquad\forall m\in\mathbb{Z}_{\ge 0}
+       </md>
+       を満たすとする。
+       このとき、
+       <md>
+         \begin{bmatrix}
+         f_{m+1}\\
+         f_{m+2}\\
+         \vdots\\
+         f_{m+n}
+         \end{bmatrix}
+         =
+         C(a_0,\dotsc,a_{n-1})^T
+         \begin{bmatrix}
+         f_{m}\\
+         f_{m+1}\\
+         \vdots\\
+         f_{m+n-1}
+         \end{bmatrix}
+         
+       </md>
+     </p>
+     <p>
      また、行列を
      <md>
        \bm{v}, A\bm{v}, A^2\bm{v},\dotsc,
