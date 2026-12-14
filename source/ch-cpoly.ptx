@@ -373,6 +373,35 @@
       余因子展開は割り算が発生しないので特に問題がないが、ガウスの消去法では多項式で割る操作が発生する。
       そのため計算途中には有理式(多項式<m>/</m>多項式)が登場することになる。
     </p>
+    <p>
+      有理式を登場させないで行列に0を増やす方法を紹介する。
+      行基本変形と列基本変形を両方用いることで、対角成分の二つ以上下を0にすることができる。
+      行基本変形は左から正則な行列 <m>P</m> を掛けることに対応する。
+      その後に <m>P^{-1}</m> を右から掛けることで相似な行列に変換できる。
+      行基本変形とそれに対応する列基本変形は以下の通りである。
+      <ol>
+        <li>
+      <ul>
+        <li><m>i</m> 行目と <m>j</m> 行目を入れ替える。</li>
+        <li><m>i</m> 列目と <m>j</m> 列目を入れ替える。</li>
+      </ul>
+        </li>
+        <li>
+      <ul>
+        <li><m>i</m> 行目を <m>c\in\mathbb{C}\setminus\{0\}</m> 倍する。</li>
+        <li><m>i</m> 列目を <m>1/c</m> 倍する。</li>
+      </ul>
+        </li>
+        <li>
+      <ul>
+        <li><m>i</m> 行目の <m>c\in\mathbb{C}</m> 倍を <m>j</m> 行目に足す。</li>
+        <li><m>j</m> 列目の <m>-c</m> 倍を <m>i</m> 列目に足す。</li>
+      </ul>
+        </li>
+      </ol>
+      これらの操作をペアで実行すると、相似な行列が得られるので特性方程式は変化しない。
+      特に3番目の操作は間違えやすいが、<m>tI-A</m> に対して行基本変形をしたときに現れる非対角の <m>t</m> を消すようにすれば間違えない。
+    </p>
     <exercise>
       <title>特性多項式の計算</title>
       <p>
@@ -477,24 +506,50 @@
          <md>
            C(a_0,\dotsc,a_{n-1})\coloneqq
            \begin{bmatrix}
-             0\amp0\amp0\amp\dotsm\amp0\amp a_0\\
-             1\amp0\amp0\amp\dotsm\amp0\amp a_1\\
-             0\amp1\amp0\amp\dotsm\amp0\amp a_2\\
+             0\amp0\amp0\amp\dotsm\amp0\amp -a_0\\
+             1\amp0\amp0\amp\dotsm\amp0\amp -a_1\\
+             0\amp1\amp0\amp\dotsm\amp0\amp -a_2\\
              \vdots\amp\vdots\amp\vdots\amp\vdots\amp\vdots\amp\vdots\\
-             0\amp0\amp0\amp\dotsm\amp1\amp a_{n-1}\\
+             0\amp0\amp0\amp\dotsm\amp1\amp -a_{n-1}\\
            \end{bmatrix}
          </md>
          を<term>同伴行列(コンパニオン行列)</term>という。
+         <m>n=1</m> のときは <m>C(a_0)=\begin{bmatrix}-a_0\end{bmatrix}</m> と定義される。
        </p>
      </definition>
      <proposition>
        <title>同伴行列の特性多項式</title>
        <p>
          <md>
-           p_{C(a_0,\dotsc,a_{n-1})}(t) = t^n - \sum_{i=0}^{n-1} a_i t^i
+           p_{C(a_0,\dotsc,a_{n-1})}(t) = t^n + \sum_{i=0}^{n-1} a_i t^i
          </md>
        </p>
+       <proof>
+         <p>
+           <m>n</m> に関する帰納法で示す。
+           <m>n=1</m> のとき、<m>p_{C(a_0)}(t) = t+a_0</m> である。
+           <m>n=ge 2</m> とし、サイズ <m>n-1</m> 以下の同伴行列について命題が成立すると仮定する。
+           このとき、
+         <md>
+           p_{C(a_0,\dotsc,a_{n-1})}(t) = 
+           \begin{vmatrix}
+             t\amp0\amp0\amp\dotsm\amp0\amp a_0\\
+             -1\amp t\amp0\amp\dotsm\amp0\amp a_1\\
+             0\amp-1\amp t\amp\dotsm\amp0\amp a_2\\
+             \vdots\amp\vdots\amp\vdots\amp\vdots\amp\vdots\amp\vdots\\
+             0\amp0\amp0\amp\dotsm\amp-1\amp t+a_{n-1}\\
+           \end{vmatrix}
+         </md>
+         これを一行目で余因子展開すると
+         <md>
+           <mrow>p_{C(a_0,\dotsc,a_{n-1})}(t) \amp= t p_{C(a_1,\dotsc,a_{n-1})}(t) + (-1)^{n-1}a_0 (-1)^{n-1}</mrow>
+           <mrow>\amp= t (t^{n-1}+a_{n-1}t^{n-2}+\dotsb+a_2t+a_1) + a_0</mrow>
+           <mrow>\amp= t^n + \sum_{i=0}^{n-1} a_i t^i</mrow>
+         </md>
+         </p>
+       </proof>
      </proposition>
+   <!--
      <p>同伴行列は線形漸化式を満たす数列を理解する際に現れる。
        数列 <m>(f_m)_{m\ge 0}</m> が
        <md>
@@ -520,12 +575,15 @@
          
        </md>
      </p>
+     -->
+     <!--
      <p>
      また、行列を
      <md>
        \bm{v}, A\bm{v}, A^2\bm{v},\dotsc,
      </md>
      </p>
+     -->
      <lemma>
        <p>
          任意の <m>a_0,\dotsc,a_{n-1}\in\mathbb{R}</m> について <m>C=C(a_0,\dotsc,a_{n-1})</m> とすると
@@ -550,8 +608,8 @@
          である。
          したがって、<m>p_C(C)\bm{e}_1=\bm{0}</m> だけ示せば十分である。
          <md>
-           <mrow>p_C(C)\bm{e}_1 \amp= C^n\bm{e}_1 - \sum_{i=0}^{n-1} a_i C^i\bm{e}_1</mrow>
-           <mrow>\amp= \sum_{i=0}^{n-1} a_i\bm{e}_{i+1} - \sum_{i=0}^{n-1} a_i \bm{e}_{i+1}=\bm{0}</mrow>
+           <mrow>p_C(C)\bm{e}_1 \amp= C^n\bm{e}_1 + \sum_{i=0}^{n-1} a_i C^i\bm{e}_1</mrow>
+           <mrow>\amp= -\sum_{i=0}^{n-1} a_i\bm{e}_{i+1} + \sum_{i=0}^{n-1} a_i \bm{e}_{i+1}=\bm{0}</mrow>
          </md>
          </p>
        </proof>
@@ -642,23 +700,55 @@
            この基底のもとで線形写像 <m>f_A</m> は
            <md>
              \begin{bmatrix}
-             C(a_0,\dotsc,a_{r-1})\amp B\\
+             C(-a_0,\dotsc,-a_{r-1})\amp B\\
              O\amp D
              \end{bmatrix}
            </md>
            よって、
            <md>
-             p_A(t) = p_{C(a_0,\dotsc,a_{r-1})}(t) p_D(t).
+             p_A(t) = p_{C(-a_0,\dotsc,-a_{r-1})}(t) p_D(t).
            </md>
            したがって
            <md>
-             <mrow>p_A(A)\bm{v}\amp= p_D(A)p_{C(a_0,\dotsc,a_{r-1})}(A) \bm{v}</mrow>
-             <mrow>\amp= p_D(A)\left(A^r\bm{v}-\sum_{i=0}^{r-1}a_i A^i\right) \bm{v}</mrow>
+             <mrow>p_A(A)\bm{v}\amp= p_D(A)p_{C(-a_0,\dotsc,-a_{r-1})}(A) \bm{v}</mrow>
+             <mrow>\amp= p_D(A)\left(A^r-\sum_{i=0}^{r-1}a_i A^i\right) \bm{v}</mrow>
              <mrow>\amp=\bm{0}</mrow>
            </md>
          </p>
        </proof>
      </theorem>
+     <example>
+       <title>ケイリー・ハミルトンの定理</title>
+       <p>
+         <md>
+           A=\begin{bmatrix}1\amp 2\\3\amp 4\end{bmatrix}
+         </md>
+         について、
+         <md>
+           p_A(t) = t^2 - 5t - 2.
+         </md>
+         したがって、ケイリー・ハミルトンの定理より
+         <md>
+           A^2 - 5A - 2I = O
+         </md>
+         である。
+       </p>
+     </example>
+     <p>
+     ケイリー・ハミルトンの定理は行列の代数的な性質を教えてくれる。
+     これは計算のためにも有用である。
+     例えば <m>n\times n</m> 行列 <m>A</m> について <m>A^{100}</m> を計算したいとしよう。
+     <m>t^{100}</m> を <m>p_A(t)</m> で割った商 <m>Q(t)</m> と余り <m>R(t)</m> を用いて
+     <md>
+       t^{100} = Q(t) p_A(t) + R(t)
+     </md>
+     と表せる。ここで <m>R(t)</m> は次数が <m>n</m> 未満である。
+     両辺に <m>A</m> を代入すると
+     <md>
+       A^{100} = Q(A) p_A(A) + R(A) = R(A)
+     </md>
+     が得られる。
+     </p>
    </subsection>
   </section>
   <section xml:id="sec-eigen" xmlns:xi="http://www.w3.org/2001/XInclude">
