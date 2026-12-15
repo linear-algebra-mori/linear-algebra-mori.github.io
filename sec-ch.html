@@ -58,14 +58,14 @@ eBookConfig.allow_pairs = false;
 eBookConfig.enableScratchAC = false;
 eBookConfig.build_info = "";
 eBookConfig.python3 = null;
-eBookConfig.runestone_version = '8.4.5';
+eBookConfig.runestone_version = '8.4.6';
 eBookConfig.jobehost = '';
 eBookConfig.proxyuri_runs = '';
 eBookConfig.proxyuri_files = '';
 eBookConfig.enable_chatcodes =  false;
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.a0088f9add41fca6.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.c97e392d8ab1b208.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
+<script src="_static/prefix-runtime.1efc9cb8a1f8a2d7.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.aca9c30d77eb9bbd.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
 <script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script>
 </head>
@@ -342,7 +342,7 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-section contains-active">
 <div class="toc-title-box"><a href="sec-ch.html" class="internal"><span class="codenumber">8.3</span> <span class="title">ケイリー・ハミルトンの定理</span></a></div>
 <ul class="structural toc-item-list active" id="ptx-toc-group-sec-ch">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-ch.html#subsec-comp" class="internal"><span class="codenumber">8.3.1</span> <span class="title">コンパニオン行列</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-ch.html#subsec-comp" class="internal"><span class="codenumber">8.3.1</span> <span class="title">同伴行列</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-ch.html#subsec-ch" class="internal"><span class="codenumber">8.3.2</span> <span class="title">ケイリー・ハミルトンの定理</span></a></div></li>
 </ul>
 </li>
@@ -357,10 +357,10 @@ eBookConfig.enable_chatcodes =  false;
 </h1>
 <section class="subsection" id="subsec-comp">
 <h2 class="heading hide-type">
-<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">コンパニオン行列</span>
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">同伴行列</span>
 </h2>
 <article class="definition definition-like" id="subsec-comp-2"><h3 class="heading">
-<span class="type">定義</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">コンパニオン行列.</span>
+<span class="type">定義</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">同伴行列.</span>
 </h3>
 <div class="para logical" id="subsec-comp-2-2">
 <div class="para">
@@ -369,87 +369,107 @@ eBookConfig.enable_chatcodes =  false;
 \begin{equation*}
 C(a_0,\dotsc,a_{n-1})\coloneqq
 \begin{bmatrix}
-0\amp0\amp0\amp\dotsm\amp0\amp a_0\\
-1\amp0\amp0\amp\dotsm\amp0\amp a_1\\
-0\amp1\amp0\amp\dotsm\amp0\amp a_2\\
+0\amp0\amp0\amp\dotsm\amp0\amp -a_0\\
+1\amp0\amp0\amp\dotsm\amp0\amp -a_1\\
+0\amp1\amp0\amp\dotsm\amp0\amp -a_2\\
 \vdots\amp\vdots\amp\vdots\amp\vdots\amp\vdots\amp\vdots\\
-0\amp0\amp0\amp\dotsm\amp1\amp a_{n-1}\\
+0\amp0\amp0\amp\dotsm\amp1\amp -a_{n-1}\\
 \end{bmatrix}
 \end{equation*}
 </div>
-<div class="para">を<dfn class="terminology">コンパニオン行列(同伴行列)</dfn>という。</div>
+<div class="para">を<dfn class="terminology">同伴行列(コンパニオン行列)</dfn>という。 <span class="process-math">\(n=1\)</span> のときは <span class="process-math">\(C(a_0)=\begin{bmatrix}-a_0\end{bmatrix}\)</span> と定義される。</div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-comp-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="定義 8.3.1: コンパニオン行列"><a tabindex="-1" href="#subsec-comp-2" title="Copy heading and permalink for 定義 8.3.1: コンパニオン行列" aria-label="Copy heading and permalink for 定義 8.3.1: コンパニオン行列">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="定義 8.3.1: 同伴行列"><a tabindex="-1" href="#subsec-comp-2" title="Copy heading and permalink for 定義 8.3.1: 同伴行列" aria-label="Copy heading and permalink for 定義 8.3.1: 同伴行列">🔗</a></div>
 </article>
 <article class="proposition theorem-like" id="subsec-comp-3"><h3 class="heading">
-<span class="type">命題</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">コンパニオン行列の特性多項式.</span>
+<span class="type">命題</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">同伴行列の特性多項式.</span>
 </h3>
 <div class="para logical" id="subsec-comp-3-2">
 <div class="displaymath process-math" id="subsec-comp-3-2-1">
 \begin{equation*}
-p_{C(a_0,\dotsc,a_{n-1})}(t) = t^n - \sum_{i=0}^{n-1} a_i t^i
+p_{C(a_0,\dotsc,a_{n-1})}(t) = t^n + \sum_{i=0}^{n-1} a_i t^i
 \end{equation*}
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-comp-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="命題 8.3.2: コンパニオン行列の特性多項式"><a tabindex="-1" href="#subsec-comp-3" title="Copy heading and permalink for 命題 8.3.2: コンパニオン行列の特性多項式" aria-label="Copy heading and permalink for 命題 8.3.2: コンパニオン行列の特性多項式">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="命題 8.3.2: 同伴行列の特性多項式"><a tabindex="-1" href="#subsec-comp-3" title="Copy heading and permalink for 命題 8.3.2: 同伴行列の特性多項式" aria-label="Copy heading and permalink for 命題 8.3.2: 同伴行列の特性多項式">🔗</a></div>
 </article>
-<div class="para logical" id="subsec-comp-4">
-<div class="para">コンパニオン行列は線形漸化式を満たす数列を理解する際に現れる。 また、行列を</div>
-<div class="displaymath process-math" id="subsec-comp-4-1">
+<details id="subsec-comp-3-3" class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h3 class="heading"><span class="type">証明<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3></summary>
+<article class="hiddenproof knowl__content">
+<div class="para logical" id="subsec-comp-3-3-1">
+<div class="para">
+<span class="process-math">\(n\)</span> に関する帰納法で示す。 <span class="process-math">\(n=1\)</span> のとき、<span class="process-math">\(p_{C(a_0)}(t) = t+a_0\)</span> である。 <span class="process-math">\(n\ge 2\)</span> とし、サイズ <span class="process-math">\(n-1\)</span> 以下の同伴行列について命題が成立すると仮定する。 このとき、</div>
+<div class="displaymath process-math" id="subsec-comp-3-3-1-6">
 \begin{equation*}
-\bm{v}, A\bm{v}, A^2\bm{v},\dotsc,
+p_{C(a_0,\dotsc,a_{n-1})}(t) = 
+\begin{vmatrix}
+t\amp0\amp0\amp\dotsm\amp0\amp a_0\\
+-1\amp t\amp0\amp\dotsm\amp0\amp a_1\\
+0\amp-1\amp t\amp\dotsm\amp0\amp a_2\\
+\vdots\amp\vdots\amp\vdots\amp\vdots\amp\vdots\amp\vdots\\
+0\amp0\amp0\amp\dotsm\amp-1\amp t+a_{n-1}\\
+\end{vmatrix}
 \end{equation*}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-comp-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para">これを一行目で余因子展開すると</div>
+<div class="displaymath process-math" id="subsec-comp-3-3-1-7">
+\begin{align*}
+p_{C(a_0,\dotsc,a_{n-1})}(t) \amp= t p_{C(a_1,\dotsc,a_{n-1})}(t) + (-1)^{n-1}a_0 (-1)^{n-1}\\
+\amp= t (t^{n-1}+a_{n-1}t^{n-2}+\dotsb+a_2t+a_1) + a_0\\
+\amp= t^n + \sum_{i=0}^{n-1} a_i t^i
+\end{align*}
 </div>
-<article class="lemma theorem-like" id="subsec-comp-5"><h3 class="heading">
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-comp-3-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="証明 8.3.2.1"><a tabindex="-1" href="#subsec-comp-3-3" title="Copy heading and permalink for 証明 8.3.2.1" aria-label="Copy heading and permalink for 証明 8.3.2.1">🔗</a></div>
+</article></details>
+<article class="lemma theorem-like" id="subsec-comp-4"><h3 class="heading">
 <span class="type">補題</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3.3</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
 </h3>
-<div class="para logical" id="subsec-comp-5-1">
+<div class="para logical" id="subsec-comp-4-1">
 <div class="para">任意の <span class="process-math">\(a_0,\dotsc,a_{n-1}\in\mathbb{R}\)</span> について <span class="process-math">\(C=C(a_0,\dotsc,a_{n-1})\)</span> とすると</div>
-<div class="displaymath process-math" id="subsec-comp-5-1-3">
+<div class="displaymath process-math" id="subsec-comp-4-1-3">
 \begin{equation*}
 p_C(C) = O.
 \end{equation*}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-comp-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-comp-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="補題 8.3.3"><a tabindex="-1" href="#subsec-comp-5" title="Copy heading and permalink for 補題 8.3.3" aria-label="Copy heading and permalink for 補題 8.3.3">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="補題 8.3.3"><a tabindex="-1" href="#subsec-comp-4" title="Copy heading and permalink for 補題 8.3.3" aria-label="Copy heading and permalink for 補題 8.3.3">🔗</a></div>
 </article>
-<details id="subsec-comp-5-2" class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h3 class="heading"><span class="type">証明<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3></summary>
+<details id="subsec-comp-4-2" class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h3 class="heading"><span class="type">証明<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3></summary>
 <article class="hiddenproof knowl__content">
-<div class="para logical" id="subsec-comp-5-2-1">
+<div class="para logical" id="subsec-comp-4-2-1">
 <div class="para">任意の <span class="process-math">\(j\in\{1,2,\dotsc,n\}\)</span> について</div>
-<div class="displaymath process-math" id="subsec-comp-5-2-1-2">
+<div class="displaymath process-math" id="subsec-comp-4-2-1-2">
 \begin{equation*}
 p_C(C)\bm{e}_j = \bm{0}.
 \end{equation*}
 </div>
 <div class="para">を示せばよい。</div>
-<div class="displaymath process-math" id="subsec-comp-5-2-1-3">
+<div class="displaymath process-math" id="subsec-comp-4-2-1-3">
 \begin{equation*}
 \bm{e}_j = C^{j-1}\bm{e}_1.
 \end{equation*}
 </div>
 <div class="para">より、</div>
-<div class="displaymath process-math" id="subsec-comp-5-2-1-4">
+<div class="displaymath process-math" id="subsec-comp-4-2-1-4">
 \begin{equation*}
 p_C(C)\bm{e}_j = p_C(C)C^{j-1}\bm{e}_1 = C^{j-1}p_C(C)\bm{e}_1.
 \end{equation*}
 </div>
 <div class="para">である。 したがって、<span class="process-math">\(p_C(C)\bm{e}_1=\bm{0}\)</span> だけ示せば十分である。</div>
-<div class="displaymath process-math" id="subsec-comp-5-2-1-6">
+<div class="displaymath process-math" id="subsec-comp-4-2-1-6">
 \begin{align*}
-p_C(C)\bm{e}_1 \amp= C^n\bm{e}_1 - \sum_{i=0}^{n-1} a_i C^i\bm{e}_1\\
-\amp= \sum_{i=0}^{n-1} a_i\bm{e}_{i+1} - \sum_{i=0}^{n-1} a_i \bm{e}_{i+1}=\bm{0}
+p_C(C)\bm{e}_1 \amp= C^n\bm{e}_1 + \sum_{i=0}^{n-1} a_i C^i\bm{e}_1\\
+\amp= -\sum_{i=0}^{n-1} a_i\bm{e}_{i+1} + \sum_{i=0}^{n-1} a_i \bm{e}_{i+1}=\bm{0}
 \end{align*}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-comp-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-comp-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="証明 8.3.3.1"><a tabindex="-1" href="#subsec-comp-5-2" title="Copy heading and permalink for 証明 8.3.3.1" aria-label="Copy heading and permalink for 証明 8.3.3.1">🔗</a></div>
-</article></details><div class="autopermalink" aria-hidden="true" data-description="Subsection 8.3.1: コンパニオン行列"><a tabindex="-1" href="#subsec-comp" title="Copy heading and permalink for Subsection 8.3.1: コンパニオン行列" aria-label="Copy heading and permalink for Subsection 8.3.1: コンパニオン行列">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="証明 8.3.3.1"><a tabindex="-1" href="#subsec-comp-4-2" title="Copy heading and permalink for 証明 8.3.3.1" aria-label="Copy heading and permalink for 証明 8.3.3.1">🔗</a></div>
+</article></details><div class="autopermalink" aria-hidden="true" data-description="Subsection 8.3.1: 同伴行列"><a tabindex="-1" href="#subsec-comp" title="Copy heading and permalink for Subsection 8.3.1: 同伴行列" aria-label="Copy heading and permalink for Subsection 8.3.1: 同伴行列">🔗</a></div>
 </section>
 <section class="subsection" id="subsec-ch">
 <h2 class="heading hide-type">
@@ -575,7 +595,7 @@ A^{r}\bm{v} = \sum_{i=0}^{r-1}a_iA^i\bm{v}
 <div class="displaymath process-math" id="subsec-ch-4-3-1-12">
 \begin{equation*}
 \begin{bmatrix}
-C(a_0,\dotsc,a_{r-1})\amp B\\
+C(-a_0,\dotsc,-a_{r-1})\amp B\\
 O\amp D
 \end{bmatrix}
 \end{equation*}
@@ -583,20 +603,106 @@ O\amp D
 <div class="para">よって、</div>
 <div class="displaymath process-math" id="subsec-ch-4-3-1-13">
 \begin{equation*}
-p_A(t) = p_{C(a_0,\dotsc,a_{r-1})}(t) p_D(t).
+p_A(t) = p_{C(-a_0,\dotsc,-a_{r-1})}(t) p_D(t).
 \end{equation*}
 </div>
 <div class="para">したがって</div>
 <div class="displaymath process-math" id="subsec-ch-4-3-1-14">
 \begin{align*}
-p_A(A)\bm{v}\amp= p_D(A)p_{C(a_0,\dotsc,a_{r-1})}(A) \bm{v}\\
-\amp= p_D(A)\left(A^r\bm{v}-\sum_{i=0}^{r-1}a_i A^i\right) \bm{v}\\
+p_A(A)\bm{v}\amp= p_D(A)p_{C(-a_0,\dotsc,-a_{r-1})}(A) \bm{v}\\
+\amp= p_D(A)\left(A^r-\sum_{i=0}^{r-1}a_i A^i\right) \bm{v}\\
 \amp=\bm{0}
 \end{align*}
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="証明 8.3.6.1"><a tabindex="-1" href="#subsec-ch-4-3" title="Copy heading and permalink for 証明 8.3.6.1" aria-label="Copy heading and permalink for 証明 8.3.6.1">🔗</a></div>
+</article></details>
+<details id="subsec-ch-5" class="example example-like born-hidden-knowl"><summary class="knowl__link"><h3 class="heading">
+<span class="type">例</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3.7</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">ケイリー・ハミルトンの定理.</span>
+</h3></summary>
+<article class="example example-like knowl__content">
+<div class="para logical" id="subsec-ch-5-2">
+<div class="displaymath process-math" id="subsec-ch-5-2-1">
+\begin{equation*}
+A=\begin{bmatrix}1\amp 2\\3\amp 4\end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">について、</div>
+<div class="displaymath process-math" id="subsec-ch-5-2-2">
+\begin{equation*}
+p_A(t) = t^2 - 5t - 2.
+\end{equation*}
+</div>
+<div class="para">したがって、ケイリー・ハミルトンの定理より</div>
+<div class="displaymath process-math" id="subsec-ch-5-2-3">
+\begin{equation*}
+A^2 - 5A - 2I = O
+\end{equation*}
+</div>
+<div class="para">である。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-5-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="例 8.3.7: ケイリー・ハミルトンの定理"><a tabindex="-1" href="#subsec-ch-5" title="Copy heading and permalink for 例 8.3.7: ケイリー・ハミルトンの定理" aria-label="Copy heading and permalink for 例 8.3.7: ケイリー・ハミルトンの定理">🔗</a></div>
+</article></details>
+<div class="para logical" id="subsec-ch-6">
+<div class="para">ケイリー・ハミルトンの定理は行列の代数的な性質を教えてくれる。 これは計算のためにも有用である。 例えば <span class="process-math">\(n\times n\)</span> 行列 <span class="process-math">\(A\)</span> について <span class="process-math">\(A^{100}\)</span> を計算したいとしよう。 <span class="process-math">\(t^{100}\)</span> を <span class="process-math">\(p_A(t)\)</span> で割った商 <span class="process-math">\(Q(t)\)</span> と余り <span class="process-math">\(R(t)\)</span> を用いて</div>
+<div class="displaymath process-math" id="subsec-ch-6-8">
+\begin{equation*}
+t^{100} = Q(t) p_A(t) + R(t)
+\end{equation*}
+</div>
+<div class="para">と表せる。ここで <span class="process-math">\(R(t)\)</span> は次数が <span class="process-math">\(n\)</span> 未満である。 両辺に <span class="process-math">\(A\)</span> を代入すると</div>
+<div class="displaymath process-math" id="subsec-ch-6-12">
+\begin{equation*}
+A^{100} = Q(A) p_A(A) + R(A) = R(A)
+\end{equation*}
+</div>
+<div class="para">が得られる。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<details id="subsec-ch-7" class="example example-like born-hidden-knowl"><summary class="knowl__link"><h3 class="heading">
+<span class="type">例</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3.8</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">行列の冪乗の計算.</span>
+</h3></summary>
+<article class="example example-like knowl__content">
+<div class="para logical" id="subsec-ch-7-2">
+<div class="displaymath process-math" id="subsec-ch-7-2-1">
+\begin{equation*}
+A=\begin{bmatrix}1\amp 2\\3\amp 4\end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">について、<span class="process-math">\(A^{8}\)</span> の計算を考えよう。 まず、ケイリー・ハミルトンの定理より</div>
+<div class="displaymath process-math" id="subsec-ch-7-2-3">
+\begin{equation*}
+A^2 - 5A - 2I = O
+\end{equation*}
+</div>
+<div class="para">である。 したがって</div>
+<div class="displaymath process-math" id="subsec-ch-7-2-4">
+\begin{equation*}
+A^2 = 5A + 2I
+\end{equation*}
+</div>
+<div class="para">である。 二乗すると</div>
+<div class="displaymath process-math" id="subsec-ch-7-2-5">
+\begin{align*}
+A^4 \amp= (A^2)^2 = (5A+2I)^2\\
+\amp= 25A^2 + 20A + 4I\\
+\amp= 25(5A+2I) + 20A + 4I\\
+\amp= 145A + 54I
+\end{align*}
+</div>
+<div class="para">が得られる。</div>
+<div class="displaymath process-math" id="subsec-ch-7-2-6">
+\begin{align*}
+A^8 \amp= (A^4)^2 = (145A+54I)^2\\
+\amp= 145^2A^2+2\cdot145\cdot54A + 54^2I
+\end{align*}
+</div>
+<div class="para">この <span class="process-math">\(A^2\)</span> をまた <span class="process-math">\(5A+2I\)</span> に置き換えることで <span class="process-math">\(A\)</span> の一次式が得られる。 最後に <span class="process-math">\(A\)</span> の定義を使って計算すればよい。 計算の過程では <span class="process-math">\(A\)</span> の具体的な成分は使っておらず <span class="process-math">\(A^2-5A-2I=O\)</span> の関係だけを使っている。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-7-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="例 8.3.8: 行列の冪乗の計算"><a tabindex="-1" href="#subsec-ch-7" title="Copy heading and permalink for 例 8.3.8: 行列の冪乗の計算" aria-label="Copy heading and permalink for 例 8.3.8: 行列の冪乗の計算">🔗</a></div>
 </article></details><div class="autopermalink" aria-hidden="true" data-description="Subsection 8.3.2: ケイリー・ハミルトンの定理"><a tabindex="-1" href="#subsec-ch" title="Copy heading and permalink for Subsection 8.3.2: ケイリー・ハミルトンの定理" aria-label="Copy heading and permalink for Subsection 8.3.2: ケイリー・ハミルトンの定理">🔗</a></div>
 </section><div class="autopermalink" aria-hidden="true" data-description="Section 8.3: ケイリー・ハミルトンの定理"><a tabindex="-1" href="#sec-ch" title="Copy heading and permalink for Section 8.3: ケイリー・ハミルトンの定理" aria-label="Copy heading and permalink for Section 8.3: ケイリー・ハミルトンの定理">🔗</a></div>
 </section>
