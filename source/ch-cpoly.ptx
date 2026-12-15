@@ -584,6 +584,7 @@
      </md>
      </p>
      -->
+     <!--
      <lemma>
        <p>
          任意の <m>a_0,\dotsc,a_{n-1}\in\mathbb{R}</m> について <m>C=C(a_0,\dotsc,a_{n-1})</m> とすると
@@ -614,6 +615,7 @@
          </p>
        </proof>
      </lemma>
+     -->
    </subsection>
    <subsection xml:id="subsec-ch" xmlns:xi="http://www.w3.org/2001/XInclude">
      <title>ケイリー・ハミルトンの定理</title>
@@ -671,6 +673,17 @@
          </p>
        </proof>
      </lemma>
+     <p>
+       多項式
+       <md>
+         p(t) = a_nt^n + a_{n-1}t^{n-1} + \dotsb + a_1 t + a_0
+       </md>
+       と正方行列 <m>A\in\mathbb{C}^{n\times n}</m> について
+       <md>
+         p(A) = a_nA^n + a_{n-1}A^{n-1} + \dotsb + a_1 A + a_0I
+       </md>
+       と定義する。
+     </p>
      <theorem>
        <title>ケイリー・ハミルトンの定理</title>
        <p>
