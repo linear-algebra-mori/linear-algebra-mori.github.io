@@ -429,167 +429,145 @@ p_{C(a_0,\dotsc,a_{n-1})}(t) \amp= t p_{C(a_1,\dotsc,a_{n-1})}(t) + (-1)^{n-1}a_
 <h2 class="heading hide-type">
 <span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">ケイリー・ハミルトンの定理</span>
 </h2>
-<article class="definition definition-like" id="subsec-ch-2"><h3 class="heading">
-<span class="type">定義</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">巡回部分空間.</span>
-</h3>
-<div class="para logical" id="subsec-ch-2-2">
-<div class="para">任意の <span class="process-math">\(A\in\mathbb{R}^{n\times n}\)</span> と <span class="process-math">\(\bm{v}\in\mathbb{R}^n\setminus\{\bm{0}\}\)</span> について、</div>
-<div class="displaymath process-math" id="subsec-ch-2-2-3">
-\begin{equation*}
-K(A,\bm{v})\coloneqq \mathrm{span}(\bm{v},A\bm{v},A^2\bm{v},\dotsc)
-\end{equation*}
-</div>
-<div class="para">を <dfn class="terminology"><span class="process-math">\(\bm{v}\)</span> が生成する <span class="process-math">\(A\)</span>-巡回部分空間</dfn> という。</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="定義 8.3.3: 巡回部分空間"><a tabindex="-1" href="#subsec-ch-2" title="Copy heading and permalink for 定義 8.3.3: 巡回部分空間" aria-label="Copy heading and permalink for 定義 8.3.3: 巡回部分空間">🔗</a></div>
-</article>
-<article class="lemma theorem-like" id="subsec-ch-3"><h3 class="heading">
-<span class="type">補題</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">巡回部分空間の基底.</span>
-</h3>
-<div class="para logical" id="subsec-ch-3-2">
-<div class="para">任意の <span class="process-math">\(A\in\mathbb{R}^{n\times n}\)</span> と <span class="process-math">\(\bm{v}\in\mathbb{R}^n\setminus\{\bm{0}\}\)</span> について、 ある <span class="process-math">\(r\in\{1,2,\dotsc,n\}\)</span> が存在して、</div>
-<div class="displaymath process-math" id="subsec-ch-3-2-4">
-\begin{equation*}
-\bm{v},A\bm{v},\dotsc,A^{r-1}\bm{v}
-\end{equation*}
-</div>
-<div class="para">は <span class="process-math">\(K(A,\bm{v})\)</span> の基底となる。</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="補題 8.3.4: 巡回部分空間の基底"><a tabindex="-1" href="#subsec-ch-3" title="Copy heading and permalink for 補題 8.3.4: 巡回部分空間の基底" aria-label="Copy heading and permalink for 補題 8.3.4: 巡回部分空間の基底">🔗</a></div>
-</article>
-<details id="subsec-ch-3-3" class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h3 class="heading"><span class="type">証明<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3></summary>
-<article class="hiddenproof knowl__content">
-<div class="para logical" id="subsec-ch-3-3-1">
-<div class="displaymath process-math" id="subsec-ch-3-3-1-1">
-\begin{equation*}
-\bm{v},A\bm{v},\dotsc,A^{r-1}\bm{v}
-\end{equation*}
-</div>
-<div class="para">が線形独立で、</div>
-<div class="displaymath process-math" id="subsec-ch-3-3-1-2">
-\begin{equation*}
-\bm{v},A\bm{v},\dotsc,A^{r}\bm{v}
-\end{equation*}
-</div>
-<div class="para">が線形従属であると仮定する。 このとき、ある <span class="process-math">\(a_0,\dotsc,a_{r-1}\in\mathbb{R}\)</span> が存在し、</div>
-<div class="displaymath process-math" id="subsec-ch-3-3-1-4">
-\begin{equation*}
-A^{r}\bm{v} = \sum_{i=0}^{r-1}a_iA^i\bm{v}
-\end{equation*}
-</div>
-<div class="para">よって、任意の <span class="process-math">\(k\in\mathbb{Z}_{\ge 0}\)</span> について</div>
-<div class="displaymath process-math" id="subsec-ch-3-3-1-6">
-\begin{equation*}
-A^{r+k}\bm{v} = A^k\sum_{i=0}^{r-1}a_iA^i\bm{v}\in \mathrm{span}(\bm{v},A\bm{v},\dotsc A^{r+k-1}\bm{v}).
-\end{equation*}
-</div>
-<div class="para">したがって、任意の <span class="process-math">\(k\in\mathbb{Z}_{\ge 0}\)</span> について</div>
-<div class="displaymath process-math" id="subsec-ch-3-3-1-8">
-\begin{align*}
-\mathrm{span}(\bm{v},A\bm{v},\dotsc A^{r+k}\bm{v})\amp=
-\mathrm{span}(\bm{v},A\bm{v},\dotsc A^{r+k-1}\bm{v}).
-\end{align*}
-</div>
-<div class="para">よって、任意の <span class="process-math">\(k\in\mathbb{Z}_{\ge 0}\)</span> について</div>
-<div class="displaymath process-math" id="subsec-ch-3-3-1-10">
-\begin{align*}
-\mathrm{span}(\bm{v},A\bm{v},\dotsc A^{r+k}\bm{v})\amp=
-\mathrm{span}(\bm{v},A\bm{v},\dotsc A^{r-1}\bm{v}).
-\end{align*}
-</div>
-<div class="para">よって</div>
-<div class="displaymath process-math" id="subsec-ch-3-3-1-11">
-\begin{align*}
-K(A,\bm{v})\amp=
-\mathrm{span}(\bm{v},A\bm{v},\dotsc A^{r-1}\bm{v}).
-\end{align*}
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-3-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="証明 8.3.4.1"><a tabindex="-1" href="#subsec-ch-3-3" title="Copy heading and permalink for 証明 8.3.4.1" aria-label="Copy heading and permalink for 証明 8.3.4.1">🔗</a></div>
-</article></details>
-<div class="para logical" id="subsec-ch-4">
+<div class="para logical" id="subsec-ch-2">
 <div class="para">多項式</div>
-<div class="displaymath process-math" id="subsec-ch-4-1">
+<div class="displaymath process-math" id="subsec-ch-2-1">
 \begin{equation*}
 p(t) = a_nt^n + a_{n-1}t^{n-1} + \dotsb + a_1 t + a_0
 \end{equation*}
 </div>
 <div class="para">と正方行列 <span class="process-math">\(A\in\mathbb{C}^{n\times n}\)</span> について</div>
-<div class="displaymath process-math" id="subsec-ch-4-3">
+<div class="displaymath process-math" id="subsec-ch-2-3">
 \begin{equation*}
 p(A) = a_nA^n + a_{n-1}A^{n-1} + \dotsb + a_1 A + a_0I
 \end{equation*}
 </div>
 <div class="para">と定義する。</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<article class="theorem theorem-like" id="subsec-ch-5"><h3 class="heading">
-<span class="type">定理</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3.5</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">ケイリー・ハミルトンの定理.</span>
+<article class="theorem theorem-like" id="subsec-ch-3"><h3 class="heading">
+<span class="type">定理</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">ケイリー・ハミルトンの定理.</span>
 </h3>
-<div class="para logical" id="subsec-ch-5-2">
-<div class="para">任意の正方行列 <span class="process-math">\(A\in\mathbb{R}^{n\times n}\)</span> について</div>
-<div class="displaymath process-math" id="subsec-ch-5-2-2">
+<div class="para logical" id="subsec-ch-3-2">
+<div class="para">任意の正方行列 <span class="process-math">\(A\in\mathbb{C}^{n\times n}\)</span> について</div>
+<div class="displaymath process-math" id="subsec-ch-3-2-2">
 \begin{equation*}
 p_A(A) = O.
 \end{equation*}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-5-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="定理 8.3.5: ケイリー・ハミルトンの定理"><a tabindex="-1" href="#subsec-ch-5" title="Copy heading and permalink for 定理 8.3.5: ケイリー・ハミルトンの定理" aria-label="Copy heading and permalink for 定理 8.3.5: ケイリー・ハミルトンの定理">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="定理 8.3.3: ケイリー・ハミルトンの定理"><a tabindex="-1" href="#subsec-ch-3" title="Copy heading and permalink for 定理 8.3.3: ケイリー・ハミルトンの定理" aria-label="Copy heading and permalink for 定理 8.3.3: ケイリー・ハミルトンの定理">🔗</a></div>
 </article>
-<details id="subsec-ch-5-3" class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h3 class="heading"><span class="type">証明<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3></summary>
+<details id="subsec-ch-3-3" class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h3 class="heading"><span class="type">証明<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3></summary>
 <article class="hiddenproof knowl__content">
-<div class="para logical" id="subsec-ch-5-3-1">
-<div class="para">任意の <span class="process-math">\(\bm{v}\in\mathbb{R}^n\)</span> について <span class="process-math">\(p_A(A)\bm{v}=\bm{0}\)</span> を示せばよい。 任意に <span class="process-math">\(\bm{v}\in\mathbb{R}^n\setminus\{\bm{0}\}\)</span> を固定する。</div>
-<div class="displaymath process-math" id="subsec-ch-5-3-1-4">
+<div class="para logical" id="subsec-ch-3-3-1">
+<div class="para">任意の <span class="process-math">\(\bm{v}\in\mathbb{C}^n\)</span> について <span class="process-math">\(p_A(A)\bm{v}=\bm{0}\)</span> を示せばよい。 任意に <span class="process-math">\(\bm{v}\in\mathbb{C}^n\setminus\{\bm{0}\}\)</span> を固定する。</div>
+<div class="displaymath process-math" id="subsec-ch-3-3-1-4">
 \begin{equation*}
-\bm{v},A\bm{v},\dotsc, A^{r-1}\bm{v}
+\bm{v},A\bm{v},\dotsc,A^{r-1}\bm{v}
 \end{equation*}
 </div>
-<div class="para">が巡回部分空間 <span class="process-math">\(K(A,\bm{v})\)</span> の基底であるとする。 このとき、ある <span class="process-math">\(a_0,\dotsc,a_{r-1}\in\mathbb{R}\)</span> が存在し、</div>
-<div class="displaymath process-math" id="subsec-ch-5-3-1-7">
+<div class="para">が線形独立で、</div>
+<div class="displaymath process-math" id="subsec-ch-3-3-1-5">
+\begin{equation*}
+\bm{v},A\bm{v},\dotsc,A^{r}\bm{v}
+\end{equation*}
+</div>
+<div class="para">が線形従属であるような <span class="process-math">\(r\in\{1,\dotsc,n\}\)</span> が存在する。 このとき、ある <span class="process-math">\(a_0,\dotsc,a_{r-1}\in\mathbb{C}\)</span> が存在し、</div>
+<div class="displaymath process-math" id="subsec-ch-3-3-1-8">
 \begin{equation*}
 A^{r}\bm{v} = \sum_{i=0}^{r-1}a_iA^i\bm{v}
 \end{equation*}
 </div>
-<div class="para">が成り立つ。 この <span class="process-math">\(K(A,\bm{v})\)</span> の基底を拡張することで、<span class="process-math">\(\mathbb{R}^n\)</span> の基底</div>
-<div class="displaymath process-math" id="subsec-ch-5-3-1-10">
+<div class="para">が成り立つ。 線形独立である <span class="process-math">\(\bm{v},\dotsc,A^{r-1}\bm{v}\)</span> を拡張することで、<span class="process-math">\(\mathbb{C}^n\)</span> の基底</div>
+<div class="displaymath process-math" id="subsec-ch-3-3-1-11">
 \begin{equation*}
 \bm{v},A\bm{v},\dotsc, A^{r-1}\bm{v},\bm{w}_1,\dotsc,\bm{w}_{n-r}
 \end{equation*}
 </div>
-<div class="para">を選ぶ。 この基底のもとで線形写像 <span class="process-math">\(f_A\)</span> は</div>
-<div class="displaymath process-math" id="subsec-ch-5-3-1-12">
+<div class="para">を選ぶ。</div>
+<div class="displaymath process-math" id="subsec-ch-3-3-1-12">
 \begin{equation*}
+P=\begin{bmatrix}
+\bm{v}\amp A\bm{v}\amp \dotsc\amp  A^{r-1}\bm{v}\amp \bm{w}_1\amp \dotsc\amp \bm{w}_{n-r}
+\end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">とおくと、</div>
+<div class="displaymath process-math" id="subsec-ch-3-3-1-13">
+\begin{equation*}
+P^{-1}AP=
 \begin{bmatrix}
 C(-a_0,\dotsc,-a_{r-1})\amp B\\
 O\amp D
 \end{bmatrix}
 \end{equation*}
 </div>
-<div class="para">よって、</div>
-<div class="displaymath process-math" id="subsec-ch-5-3-1-13">
+<div class="para">を満たす <span class="process-math">\(B\in\mathbb{C}^{r\times(n-r)},\,D\in\mathbb{C}^{(n-r)\times(n-r)}\)</span> が存在する。 よって、</div>
+<div class="displaymath process-math" id="subsec-ch-3-3-1-15">
 \begin{equation*}
 p_A(t) = p_{C(-a_0,\dotsc,-a_{r-1})}(t) p_D(t).
 \end{equation*}
 </div>
 <div class="para">したがって</div>
-<div class="displaymath process-math" id="subsec-ch-5-3-1-14">
+<div class="displaymath process-math" id="subsec-ch-3-3-1-16">
 \begin{align*}
 p_A(A)\bm{v}\amp= p_D(A)p_{C(-a_0,\dotsc,-a_{r-1})}(A) \bm{v}\\
 \amp= p_D(A)\left(A^r-\sum_{i=0}^{r-1}a_i A^i\right) \bm{v}\\
+\amp= p_D(A)\left(A^r \bm{v}-\sum_{i=0}^{r-1}a_i A^i \bm{v}\right)\\
 \amp=\bm{0}
 \end{align*}
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-5-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-3-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="証明 8.3.5.1"><a tabindex="-1" href="#subsec-ch-5-3" title="Copy heading and permalink for 証明 8.3.5.1" aria-label="Copy heading and permalink for 証明 8.3.5.1">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="証明 8.3.3.1"><a tabindex="-1" href="#subsec-ch-3-3" title="Copy heading and permalink for 証明 8.3.3.1" aria-label="Copy heading and permalink for 証明 8.3.3.1">🔗</a></div>
 </article></details>
+<details id="subsec-ch-4" class="example example-like born-hidden-knowl"><summary class="knowl__link"><h3 class="heading">
+<span class="type">例</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">ケイリー・ハミルトンの定理.</span>
+</h3></summary>
+<article class="example example-like knowl__content">
+<div class="para logical" id="subsec-ch-4-2">
+<div class="displaymath process-math" id="subsec-ch-4-2-1">
+\begin{equation*}
+A=\begin{bmatrix}1\amp 2\\3\amp 4\end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">について、</div>
+<div class="displaymath process-math" id="subsec-ch-4-2-2">
+\begin{equation*}
+p_A(t) = t^2 - 5t - 2.
+\end{equation*}
+</div>
+<div class="para">したがって、ケイリー・ハミルトンの定理より</div>
+<div class="displaymath process-math" id="subsec-ch-4-2-3">
+\begin{equation*}
+A^2 - 5A - 2I = O
+\end{equation*}
+</div>
+<div class="para">である。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-4-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="例 8.3.4: ケイリー・ハミルトンの定理"><a tabindex="-1" href="#subsec-ch-4" title="Copy heading and permalink for 例 8.3.4: ケイリー・ハミルトンの定理" aria-label="Copy heading and permalink for 例 8.3.4: ケイリー・ハミルトンの定理">🔗</a></div>
+</article></details>
+<div class="para logical" id="subsec-ch-5">
+<div class="para">ケイリー・ハミルトンの定理は行列の代数的な性質を教えてくれる。 これは計算のためにも有用である。 例えば <span class="process-math">\(n\times n\)</span> 行列 <span class="process-math">\(A\)</span> について <span class="process-math">\(A^{100}\)</span> を計算したいとしよう。 <span class="process-math">\(t^{100}\)</span> を <span class="process-math">\(p_A(t)\)</span> で割った商 <span class="process-math">\(Q(t)\)</span> と余り <span class="process-math">\(R(t)\)</span> を用いて</div>
+<div class="displaymath process-math" id="subsec-ch-5-8">
+\begin{equation*}
+t^{100} = Q(t) p_A(t) + R(t)
+\end{equation*}
+</div>
+<div class="para">と表せる。ここで <span class="process-math">\(R(t)\)</span> は次数が <span class="process-math">\(n\)</span> 未満である。 両辺に <span class="process-math">\(A\)</span> を代入すると</div>
+<div class="displaymath process-math" id="subsec-ch-5-12">
+\begin{equation*}
+A^{100} = Q(A) p_A(A) + R(A) = R(A)
+\end{equation*}
+</div>
+<div class="para">が得られる。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
 <details id="subsec-ch-6" class="example example-like born-hidden-knowl"><summary class="knowl__link"><h3 class="heading">
-<span class="type">例</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3.6</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">ケイリー・ハミルトンの定理.</span>
+<span class="type">例</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3.5</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">行列の冪乗の計算.</span>
 </h3></summary>
 <article class="example example-like knowl__content">
 <div class="para logical" id="subsec-ch-6-2">
@@ -598,63 +576,20 @@ p_A(A)\bm{v}\amp= p_D(A)p_{C(-a_0,\dotsc,-a_{r-1})}(A) \bm{v}\\
 A=\begin{bmatrix}1\amp 2\\3\amp 4\end{bmatrix}
 \end{equation*}
 </div>
-<div class="para">について、</div>
-<div class="displaymath process-math" id="subsec-ch-6-2-2">
-\begin{equation*}
-p_A(t) = t^2 - 5t - 2.
-\end{equation*}
-</div>
-<div class="para">したがって、ケイリー・ハミルトンの定理より</div>
+<div class="para">について、<span class="process-math">\(A^{8}\)</span> の計算を考えよう。 まず、ケイリー・ハミルトンの定理より</div>
 <div class="displaymath process-math" id="subsec-ch-6-2-3">
 \begin{equation*}
 A^2 - 5A - 2I = O
 \end{equation*}
 </div>
-<div class="para">である。</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-6-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" aria-hidden="true" data-description="例 8.3.6: ケイリー・ハミルトンの定理"><a tabindex="-1" href="#subsec-ch-6" title="Copy heading and permalink for 例 8.3.6: ケイリー・ハミルトンの定理" aria-label="Copy heading and permalink for 例 8.3.6: ケイリー・ハミルトンの定理">🔗</a></div>
-</article></details>
-<div class="para logical" id="subsec-ch-7">
-<div class="para">ケイリー・ハミルトンの定理は行列の代数的な性質を教えてくれる。 これは計算のためにも有用である。 例えば <span class="process-math">\(n\times n\)</span> 行列 <span class="process-math">\(A\)</span> について <span class="process-math">\(A^{100}\)</span> を計算したいとしよう。 <span class="process-math">\(t^{100}\)</span> を <span class="process-math">\(p_A(t)\)</span> で割った商 <span class="process-math">\(Q(t)\)</span> と余り <span class="process-math">\(R(t)\)</span> を用いて</div>
-<div class="displaymath process-math" id="subsec-ch-7-8">
-\begin{equation*}
-t^{100} = Q(t) p_A(t) + R(t)
-\end{equation*}
-</div>
-<div class="para">と表せる。ここで <span class="process-math">\(R(t)\)</span> は次数が <span class="process-math">\(n\)</span> 未満である。 両辺に <span class="process-math">\(A\)</span> を代入すると</div>
-<div class="displaymath process-math" id="subsec-ch-7-12">
-\begin{equation*}
-A^{100} = Q(A) p_A(A) + R(A) = R(A)
-\end{equation*}
-</div>
-<div class="para">が得られる。</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<details id="subsec-ch-8" class="example example-like born-hidden-knowl"><summary class="knowl__link"><h3 class="heading">
-<span class="type">例</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3.7</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">行列の冪乗の計算.</span>
-</h3></summary>
-<article class="example example-like knowl__content">
-<div class="para logical" id="subsec-ch-8-2">
-<div class="displaymath process-math" id="subsec-ch-8-2-1">
-\begin{equation*}
-A=\begin{bmatrix}1\amp 2\\3\amp 4\end{bmatrix}
-\end{equation*}
-</div>
-<div class="para">について、<span class="process-math">\(A^{8}\)</span> の計算を考えよう。 まず、ケイリー・ハミルトンの定理より</div>
-<div class="displaymath process-math" id="subsec-ch-8-2-3">
-\begin{equation*}
-A^2 - 5A - 2I = O
-\end{equation*}
-</div>
 <div class="para">である。 したがって</div>
-<div class="displaymath process-math" id="subsec-ch-8-2-4">
+<div class="displaymath process-math" id="subsec-ch-6-2-4">
 \begin{equation*}
 A^2 = 5A + 2I
 \end{equation*}
 </div>
 <div class="para">である。 二乗すると</div>
-<div class="displaymath process-math" id="subsec-ch-8-2-5">
+<div class="displaymath process-math" id="subsec-ch-6-2-5">
 \begin{align*}
 A^4 \amp= (A^2)^2 = (5A+2I)^2\\
 \amp= 25A^2 + 20A + 4I\\
@@ -663,16 +598,45 @@ A^4 \amp= (A^2)^2 = (5A+2I)^2\\
 \end{align*}
 </div>
 <div class="para">が得られる。</div>
-<div class="displaymath process-math" id="subsec-ch-8-2-6">
+<div class="displaymath process-math" id="subsec-ch-6-2-6">
 \begin{align*}
 A^8 \amp= (A^4)^2 = (145A+54I)^2\\
 \amp= 145^2A^2+2\cdot145\cdot54A + 54^2I
 \end{align*}
 </div>
 <div class="para">この <span class="process-math">\(A^2\)</span> をまた <span class="process-math">\(5A+2I\)</span> に置き換えることで <span class="process-math">\(A\)</span> の一次式が得られる。 最後に <span class="process-math">\(A\)</span> の定義を使って計算すればよい。 計算の過程では <span class="process-math">\(A\)</span> の具体的な成分は使っておらず <span class="process-math">\(A^2-5A-2I=O\)</span> の関係だけを使っている。</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-8-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-6-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="例 8.3.7: 行列の冪乗の計算"><a tabindex="-1" href="#subsec-ch-8" title="Copy heading and permalink for 例 8.3.7: 行列の冪乗の計算" aria-label="Copy heading and permalink for 例 8.3.7: 行列の冪乗の計算">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="例 8.3.5: 行列の冪乗の計算"><a tabindex="-1" href="#subsec-ch-6" title="Copy heading and permalink for 例 8.3.5: 行列の冪乗の計算" aria-label="Copy heading and permalink for 例 8.3.5: 行列の冪乗の計算">🔗</a></div>
+</article></details>
+<details id="subsec-ch-7" class="exercise exercise-like born-hidden-knowl"><summary class="knowl__link"><h3 class="heading">
+<span class="type">練習問題</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.3.6</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">行列の冪乗の計算.</span>
+</h3></summary>
+<article class="exercise exercise-like knowl__content">
+<div class="para logical" id="subsec-ch-7-2">
+<ol class="decimal" id="subsec-ch-7-2-1">
+<li id="subsec-ch-7-2-1-1">
+<div class="para" id="p-derived-subsec-ch-7-2-1-1">
+<div class="displaymath process-math" id="subsec-ch-7-2-1-1-1">
+\begin{equation*}
+A=\begin{bmatrix}1\amp 1\\2\amp 0\end{bmatrix}
+\end{equation*}
+</div>について <span class="process-math">\(A^8\)</span> をもとめよ。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#subsec-ch-7-2-1-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="subsec-ch-7-2-1-2">
+<div class="para" id="p-derived-subsec-ch-7-2-1-2">
+<div class="displaymath process-math" id="subsec-ch-7-2-1-2-1">
+\begin{equation*}
+A=\begin{bmatrix}0\amp 1\amp 1\\1\amp 0\amp 0\\0\amp1\amp0\end{bmatrix}
+\end{equation*}
+</div>について <span class="process-math">\(A^{10}\)</span> をもとめよ。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#subsec-ch-7-2-1-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-ch-7-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="練習問題 8.3.6: 行列の冪乗の計算"><a tabindex="-1" href="#subsec-ch-7" title="Copy heading and permalink for 練習問題 8.3.6: 行列の冪乗の計算" aria-label="Copy heading and permalink for 練習問題 8.3.6: 行列の冪乗の計算">🔗</a></div>
 </article></details><div class="autopermalink" aria-hidden="true" data-description="Subsection 8.3.2: ケイリー・ハミルトンの定理"><a tabindex="-1" href="#subsec-ch" title="Copy heading and permalink for Subsection 8.3.2: ケイリー・ハミルトンの定理" aria-label="Copy heading and permalink for Subsection 8.3.2: ケイリー・ハミルトンの定理">🔗</a></div>
 </section><div class="autopermalink" aria-hidden="true" data-description="Section 8.3: ケイリー・ハミルトンの定理"><a tabindex="-1" href="#sec-ch" title="Copy heading and permalink for Section 8.3: ケイリー・ハミルトンの定理" aria-label="Copy heading and permalink for Section 8.3: ケイリー・ハミルトンの定理">🔗</a></div>
 </section>
