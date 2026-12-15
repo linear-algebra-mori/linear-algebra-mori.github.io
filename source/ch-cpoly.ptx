@@ -528,7 +528,7 @@
          <p>
            <m>n</m> に関する帰納法で示す。
            <m>n=1</m> のとき、<m>p_{C(a_0)}(t) = t+a_0</m> である。
-           <m>n=ge 2</m> とし、サイズ <m>n-1</m> 以下の同伴行列について命題が成立すると仮定する。
+           <m>n\ge 2</m> とし、サイズ <m>n-1</m> 以下の同伴行列について命題が成立すると仮定する。
            このとき、
          <md>
            p_{C(a_0,\dotsc,a_{n-1})}(t) = 
@@ -749,6 +749,40 @@
      </md>
      が得られる。
      </p>
+     <example>
+       <title>行列の冪乗の計算</title>
+       <p>
+         <md>
+           A=\begin{bmatrix}1\amp 2\\3\amp 4\end{bmatrix}
+         </md>
+         について、<m>A^{8}</m> の計算を考えよう。
+         まず、ケイリー・ハミルトンの定理より
+         <md>
+           A^2 - 5A - 2I = O
+         </md>
+         である。
+         したがって
+         <md>
+           A^2 = 5A + 2I
+         </md>
+         である。
+         二乗すると
+         <md>
+           <mrow>A^4 \amp= (A^2)^2 = (5A+2I)^2</mrow>
+           <mrow>\amp= 25A^2 + 20A + 4I</mrow>
+           <mrow>\amp= 25(5A+2I) + 20A + 4I</mrow>
+           <mrow>\amp= 145A + 54I</mrow>
+         </md>
+         が得られる。
+         <md>
+           <mrow>A^8 \amp= (A^4)^2 = (145A+54I)^2</mrow>
+           <mrow>\amp= 145^2A^2+2\cdot145\cdot54A + 54^2I</mrow>
+         </md>
+         この <m>A^2</m> をまた <m>5A+2I</m> に置き換えることで <m>A</m> の一次式が得られる。
+         最後に <m>A</m> の定義を使って計算すればよい。
+         計算の過程では <m>A</m> の具体的な成分は使っておらず <m>A^2-5A-2I=O</m> の関係だけを使っている。
+       </p>
+     </example>
    </subsection>
   </section>
   <section xml:id="sec-eigen" xmlns:xi="http://www.w3.org/2001/XInclude">
