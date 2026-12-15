@@ -619,6 +619,7 @@
    </subsection>
    <subsection xml:id="subsec-ch" xmlns:xi="http://www.w3.org/2001/XInclude">
      <title>ケイリー・ハミルトンの定理</title>
+     <!--
      <definition>
        <title>巡回部分空間</title>
        <p>任意の <m>A\in\mathbb{R}^{n\times n}</m> と <m>\bm{v}\in\mathbb{R}^n\setminus\{\bm{0}\}</m> について、
@@ -673,6 +674,7 @@
          </p>
        </proof>
      </lemma>
+     -->
      <p>
        多項式
        <md>
@@ -687,36 +689,47 @@
      <theorem>
        <title>ケイリー・ハミルトンの定理</title>
        <p>
-         任意の正方行列 <m>A\in\mathbb{R}^{n\times n}</m> について
+         任意の正方行列 <m>A\in\mathbb{C}^{n\times n}</m> について
          <md>
            p_A(A) = O.
          </md>
        </p>
        <proof>
          <p>
-           任意の <m>\bm{v}\in\mathbb{R}^n</m> について <m>p_A(A)\bm{v}=\bm{0}</m> を示せばよい。
-           任意に <m>\bm{v}\in\mathbb{R}^n\setminus\{\bm{0}\}</m> を固定する。
+           任意の <m>\bm{v}\in\mathbb{C}^n</m> について <m>p_A(A)\bm{v}=\bm{0}</m> を示せばよい。
+           任意に <m>\bm{v}\in\mathbb{C}^n\setminus\{\bm{0}\}</m> を固定する。
            <md>
-             \bm{v},A\bm{v},\dotsc, A^{r-1}\bm{v}
+             \bm{v},A\bm{v},\dotsc,A^{r-1}\bm{v}
            </md>
-           が巡回部分空間 <m>K(A,\bm{v})</m> の基底であるとする。
-           このとき、ある <m>a_0,\dotsc,a_{r-1}\in\mathbb{R}</m> が存在し、
+           が線形独立で、
+           <md>
+             \bm{v},A\bm{v},\dotsc,A^{r}\bm{v}
+           </md>
+           が線形従属であるような <m>r\in\{1,\dotsc,n\}</m> が存在する。
+           このとき、ある <m>a_0,\dotsc,a_{r-1}\in\mathbb{C}</m> が存在し、
            <md>
              A^{r}\bm{v} = \sum_{i=0}^{r-1}a_iA^i\bm{v}
            </md>
            が成り立つ。
-           この <m>K(A,\bm{v})</m> の基底を拡張することで、<m>\mathbb{R}^n</m> の基底
+           線形独立である <m>\bm{v},\dotsc,A^{r-1}\bm{v}</m> を拡張することで、<m>\mathbb{C}^n</m> の基底
            <md>
              \bm{v},A\bm{v},\dotsc, A^{r-1}\bm{v},\bm{w}_1,\dotsc,\bm{w}_{n-r}
            </md>
            を選ぶ。
-           この基底のもとで線形写像 <m>f_A</m> は
            <md>
+             P=\begin{bmatrix}
+             \bm{v}\amp A\bm{v}\amp \dotsc\amp  A^{r-1}\bm{v}\amp \bm{w}_1\amp \dotsc\amp \bm{w}_{n-r}
+             \end{bmatrix}
+           </md>
+           とおくと、
+           <md>
+             P^{-1}AP=
              \begin{bmatrix}
              C(-a_0,\dotsc,-a_{r-1})\amp B\\
              O\amp D
              \end{bmatrix}
            </md>
+           を満たす <m>B\in\mathbb{C}^{r\times(n-r)},\,D\in\mathbb{C}^{(n-r)\times(n-r)}</m> が存在する。
            よって、
            <md>
              p_A(t) = p_{C(-a_0,\dotsc,-a_{r-1})}(t) p_D(t).
@@ -725,6 +738,7 @@
            <md>
              <mrow>p_A(A)\bm{v}\amp= p_D(A)p_{C(-a_0,\dotsc,-a_{r-1})}(A) \bm{v}</mrow>
              <mrow>\amp= p_D(A)\left(A^r-\sum_{i=0}^{r-1}a_i A^i\right) \bm{v}</mrow>
+             <mrow>\amp= p_D(A)\left(A^r \bm{v}-\sum_{i=0}^{r-1}a_i A^i \bm{v}\right)</mrow>
              <mrow>\amp=\bm{0}</mrow>
            </md>
          </p>
@@ -796,6 +810,21 @@
          計算の過程では <m>A</m> の具体的な成分は使っておらず <m>A^2-5A-2I=O</m> の関係だけを使っている。
        </p>
      </example>
+     <exercise>
+       <title>行列の冪乗の計算</title>
+       <p>
+         <ol>
+           <li>
+             <md>A=\begin{bmatrix}1\amp 1\\2\amp 0\end{bmatrix}</md>
+             について <m>A^8</m> をもとめよ。
+           </li>
+           <li>
+             <md>A=\begin{bmatrix}0\amp 1\amp 1\\1\amp 0\amp 0\\0\amp1\amp0\end{bmatrix}</md>
+             について <m>A^{10}</m> をもとめよ。
+           </li>
+         </ol>
+       </p>
+     </exercise>
    </subsection>
   </section>
   <section xml:id="sec-eigen" xmlns:xi="http://www.w3.org/2001/XInclude">
