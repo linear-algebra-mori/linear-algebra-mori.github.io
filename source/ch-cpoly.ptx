@@ -828,7 +828,9 @@
    </subsection>
   </section>
   <section xml:id="sec-eigen" xmlns:xi="http://www.w3.org/2001/XInclude">
-    <title>固有値と固有ベクトル</title>
+    <title>固有値と固有ベクトルと対角化</title>
+    <subsection xml:id="subsec-eigen" xmlns:xi="http://www.w3.org/2001/XInclude">
+      <title>固有値と固有ベクトル</title>
     <definition>
       <title>固有値と固有ベクトル</title>
       <p>
@@ -837,6 +839,290 @@
           A\bm{v} = \lambda\bm{v}
         </md>
         を満たすとき、<m>\lambda</m> を <m>A</m> の<term>固有値</term>といい、<m>\bm{v}</m> を<term><m>A</m>の固有値 <m>\lambda</m> に対応する固有ベクトル</term>という。
+        また、固有値 <m>\lambda</m> について <m>\mathrm{Ker}(\lambda I - A)</m> を固有値 <m>\lambda</m> に対応する<term>固有空間</term>という。
+      </p>
+    </definition>
+    <p>例えば対角行列 <m>D</m> について、<m>D\bm{e}_i = d_{i,i}\bm{e}_i</m> なので、対角成分 <m>d_{i,i}</m> は固有値であり、標準ベクトル <m>\bm{e}_i</m> は固有ベクトルである。
+    </p>
+    <proposition xml:id="prop-roots">
+      <title>固有値は特性多項式の根</title>
+      <p>正方行列 <m>A\in\mathbb{C}^{n\times n}</m> と <m>\lambda\in\mathbb{C}</m> について、<m>\lambda</m> が <m>A</m> の固有値 <m>\iff</m> <m>\lambda</m> が <m>p_A(t)</m> の根。</p>
+      <proof>
+        <p>
+        <md>
+          <mrow>\amp\lambda \text{ が } A \text{ の固有値}</mrow>
+          <mrow>\iff\amp\exists\, \bm{v}\in\mathbb{C}^n\setminus\{\bm{0}\}\quad A\bm{v}=\lambda\bm{v}</mrow>
+          <mrow>\iff\amp \exists\, \bm{v}\in\mathbb{C}^n\setminus\{\bm{0}\}\quad (\lambda I - A)\bm{v} = \bm{0}</mrow>
+          <mrow>\iff\amp \lambda I - A \text{ は正則ではない}</mrow>
+          <mrow>\iff\amp p_A(\lambda) = \det(\lambda I - A) = 0</mrow>
+        </md>
+        </p>
+      </proof>
+    </proposition>
+    <p>
+      <xref ref="prop-roots"/> と <xref ref="thm-alg"/> より以下の系を得る。
+      <corollary>
+        <p>
+          任意の複素正方行列は固有値を持つ。
+        </p>
+      </corollary>
+    </p>
+    <example>
+      <title>回転行列の対角化</title>
+      <p>
+        2次元の回転行列
+        <md>
+          R(\theta)=\begin{bmatrix}
+          \cos(\theta)\amp -\sin(\theta)\\
+          \sin(\theta)\amp \cos(\theta)
+          \end{bmatrix}
+        </md>
+        の固有値と固有ベクトルについて考えよう。
+        <m>\theta</m> が <m>\pi</m> の偶数倍のときは単位行列になるので、すべてのベクトルは固有値1に対応する固有ベクトルになる。
+        また、<m>\theta</m> が <m>\pi</m> の奇数倍のときは単位行列の <m>-1</m> 倍になるので、すべてのベクトルは固有値 <m>-1</m> に対応する固有ベクトルになる。
+        しかし、<m>\theta</m> がそれ以外の値の場合はベクトルを回転させ向きが変わるので固有ベクトルが存在しないように思える。しかし、複素数の範囲で考えると固有値を持つ。
+      </p>
+      <p>
+        <m>R(\theta)</m> の特性多項式は
+        <md>
+          t^2 - 2\cos(\theta)t + 1
+
+        </md>
+        である。
+        この多項式は
+        <md>
+          (t-\mathrm{e}^{i\theta})(t-\mathrm{e}^{-i\theta})
+        </md>
+        と因数分解できる。
+        したがって、<m>R(\theta)</m> は固有値 <m>\mathrm{e}^{\pm i\theta}</m> を持つ。
+      </p>
+      <p>
+        固有ベクトルを計算してみよう。<m>\bm{v}</m> を固有値 <m>\mathrm{e}^{i\theta}</m> に対応する固有ベクトルとすると、
+        <md>
+          <mrow>\amp(\mathrm{e}^{i\theta}I - R(\theta))\bm{v} = \bm{0}</mrow>
+          <mrow>\iff\amp\begin{bmatrix}i\sin(\theta)\amp \sin(\theta)\\-\sin(\theta)\amp i\sin(\theta)\end{bmatrix}\bm{v} = \bm{0}.</mrow>
+        </md>
+        <m>\theta</m> は <m>\pi</m> の整数倍ではないと仮定すると、<m>\sin(\theta)\ne 0</m> より
+        <md>
+          <mrow>\iff\amp\begin{bmatrix}i\amp 1\\-1\amp i\end{bmatrix}\bm{v} = \bm{0}.</mrow>
+          <mrow>\iff\amp\begin{bmatrix}i\amp 1\end{bmatrix}\bm{v} = \bm{0}.</mrow>
+        </md>
+        したがって、
+        <md>
+          \bm{v}=\begin{bmatrix}
+          1\\-i
+          \end{bmatrix}
+        </md>
+        は <m>R(\theta)</m> の固有値 <m>\mathrm{e}^{i\theta}</m> に対応する固有ベクトルになる。
+        </p>
+        <p>
+        同様に、
+        <md>
+          \bm{v}=\begin{bmatrix}
+          1\\i
+          \end{bmatrix}
+        </md>
+        は <m>R(\theta)</m> の固有値 <m>\mathrm{e}^{-i\theta}</m> に対応する固有ベクトルになる。
+      </p>
+    </example>
+      <proposition>
+        <p>
+        正方行列 <m>A\in\mathbb{C}^{n\times n}</m> について、<m>\mathrm{tr}(A)</m> は <m>A</m> の固有値の和であり、<m>\det(A)</m> は <m>A</m> の固有値の積である。
+        </p>
+      </proposition>
+    </subsection>
+    <subsection xml:id="subsec-diag" xmlns:xi="http://www.w3.org/2001/XInclude">
+      <title>対角化</title>
+      <definition>
+        <title>対角化</title>
+      <p>
+        正方行列 <m>A\in\mathbb{C}^{n\times n}</m> について、ある正則行列 <m>P\in\mathbb{C}^{n\times n}</m> と対角行列 <m>D\in\mathbb{C}^{n\times n}</m> が存在して
+        <md>
+          A = PDP^{-1}
+        </md>
+        を満たすとする。
+        この右辺への分解を <term><m>A</m> の対角化</term>という。
+        <m>A</m> が対角化できるとき、<m>A</m> を<term>対角化可能</term>であるという。
+      </p>
+      </definition>
+      <proposition>
+        <p>
+        正方行列 <m>A\in\mathbb{C}^{n\times n}</m> について以下は同値。
+        <ol>
+          <li><m>A</m> は対角化可能</li>
+          <li><m>A</m> の固有ベクトルからなる <m>\mathbb{C}^n</m> の基底が存在する</li>
+        </ol>
+        </p>
+        <proof>
+        <p>
+          <m>1\implies 2</m>: ある正則行列 <m>P\in\mathbb{C}^{n\times n}</m> と対角行列 <m>D\in\mathbb{C}^{n\times n}</m> について <m>A=PDP^{-1}</m> とする。
+          <m>P</m> の <m>i</m> 列目 <m>\bm{v}_i</m> について
+          <md>
+            A\bm{v}_i = PDP^{-1}\bm{v}_i = PD\bm{e}_i = P d_{i,i}\bm{e}_i = d_{i,i} P\bm{e}_i = d_{i,i}\bm{v}_i
+          </md>
+          したがって、<m>D</m> の対角成分は <m>A</m> の固有値であり、<m>P</m> の各列は <m>A</m> の固有ベクトルである。
+          <m>P</m> は正則なので、<m>P</m> の列は <m>\mathbb{C}^{n}</m> の基底である。
+          したがって、<m>A</m> の固有ベクトルからなる <m>\mathbb{C}^n</m> の基底が存在する。
+        </p>
+        <p>
+          <m>2\implies 1</m>:
+          <m>A</m> の固有ベクトルからなる <m>\mathbb{C}^n</m> の基底 <m>\bm{v}_1,\dotsc,\bm{v}_n</m> が存在すると仮定する。
+          このとき、
+          <md>
+            P=\begin{bmatrix}
+            \bm{v}_1\amp\dotsm\amp\bm{v}_n
+            \end{bmatrix}
+          </md>
+          とおくと、
+          <md>
+            <mrow>P^{-1}AP \amp=
+            P^{-1}
+            \begin{bmatrix}
+            A\bm{v}_1\amp\dotsm\amp A\bm{v}_n
+            \end{bmatrix}</mrow>
+            <mrow>\amp=
+            P^{-1}
+            \begin{bmatrix}
+            \lambda_1\bm{v}_1\amp\dotsm\amp \lambda_n\bm{v}_n
+            \end{bmatrix}</mrow>
+            <mrow>\amp=
+            \begin{bmatrix}
+            \lambda_1P^{-1}\bm{v}_1\amp\dotsm\amp \lambda_nP^{-1}\bm{v}_n
+            \end{bmatrix}</mrow>
+            <mrow>\amp=
+            \begin{bmatrix}
+            \lambda_1\bm{e}_1\amp\dotsm\amp \lambda_n\bm{e}_n
+            \end{bmatrix}</mrow>
+            <mrow>\amp=
+            \begin{bmatrix}
+            \lambda_1\amp\amp\\
+            \amp\ddots\amp\\
+            \amp\amp\lambda_n
+            \end{bmatrix}.</mrow>
+          </md>
+          したがって、<m>A</m> は対角化可能。
+        </p>
+        </proof>
+      </proposition>
+      <lemma>
+        <p>
+        正方行列 <m>A\in\mathbb{C}^{n\times n}</m> の異なる固有値に対応する固有ベクトル <m>\bm{v}_1,\dotsc,\bm{v}_k</m> は線形独立。
+        </p>
+        <proof>
+          <p>
+          <md>
+            a_1\bm{v}_1+\dotsb+a_k\bm{v}_k=\bm{0}
+          </md>
+          </p>
+        </proof>
+      </lemma>
+      <corollary>
+        <p>
+        正方行列 <m>A\in\mathbb{C}^{n\times n}</m> が <m>n</m> 個の異なる固有値を持つとき <m>A</m> は対角化可能。
+        </p>
+      </corollary>
+      <p>
+      正方行列の固有値に重複がある(特性多項式の根に重複がある)場合、対角化できるとは限らない。
+      例えば
+      <md>
+        A=\begin{bmatrix}
+        100\amp1\\
+        0\amp 100
+        \end{bmatrix}
+      </md>
+      の固有値は <m>100</m> のみである。
+      しかし、固有空間は1次元である。
+      </p>
+      <theorem>
+        <title>複素行列の三角化</title>
+        <p>
+          任意の正方行列 <m>A\in\mathbb{C}^{n\times n}</m> について、正則行列 <m>P\in\mathbb{C}^{n\times n}</m> と上三角行列 <m>T\in\mathbb{C}^{n\times n}</m> が存在し、<m>A = PTP^{-1}</m> が成り立つ。
+        </p>
+        <proof>
+          <p>
+          行列のサイズ <m>n</m> に関する帰納法でしめす。
+          <m>n=1</m> のときは任意の行列が上三角行列なので定理は成り立つ。
+          </p>
+          <p>
+            <m>n\ge 2</m> とし、サイズ <m>n-1</m> 以下の正方行列が三角化可能であると仮定する。
+          </p>
+        </proof>
+      </theorem>
+    </subsection>
+    <subsection xml:id="subsec-eigen-mult" xmlns:xi="http://www.w3.org/2001/XInclude">
+      <title>固有値の重複度</title>
+      <definition>
+        <p>
+          正方行列 <m>A\in\mathbb{C}^{n\times n}</m> の特性多項式の根 <m>\lambda</m> の重複度を<term>固有値 <m>\lambda</m> の代数的重複度</term> という。
+        </p>
+        <p>
+          正方行列 <m>A\in\mathbb{C}^{n\times n}</m> の固有値 <m>\lambda</m> について、<m>\mathrm{dim}(\mathrm{Ker}(\lambda I-A))</m> を<term>固有値 <m>\lambda</m> の幾何学的重複度</term> という。
+        </p>
+      </definition>
+      <proposition>
+        <p>
+          正方行列 <m>A\in\mathbb{C}^{n\times n}</m> の固有値 <m>\lambda</m> について、その幾何学的重複度は代数的重複度以下である。
+        </p>
+        <proof>
+          <p>
+            <m>A</m> の固有値 <m>\lambda</m> の幾何学的自由度を <m>r</m> とおく。
+            また、<m>\mathrm{Ker}(\lambda I - A)</m> の基底を <m>\bm{v}_1,\dotsc,\bm{v}_r</m> とする。
+            これを拡張し <m>\mathbb{C}^n</m> の基底
+            <md>
+              \bm{v}_1,\dotsc,\bm{v}_r,\bm{w}_1,\dotsc,\bm{w}_{n-r}
+            </md>
+            を選ぶ。
+            このとき、
+            <md>
+              P=\begin{bmatrix}
+              \bm{v}_1\amp\dotsc\amp\bm{v}_r\amp\bm{w}_1\amp\dotsc\amp\bm{w}_{n-r}
+              \end{bmatrix}
+            </md>
+            について、
+            <md>
+              P^{-1}AP = \begin{bmatrix}
+              \lambda I_r\amp B\\
+              O\amp D
+              \end{bmatrix}
+            </md>
+            を満たす <m>B\in\mathbb{C}^{r\times (n-r)},\,D\in\mathbb{C}^{(n-r)\times (n-r)}</m> が存在する。
+            したがって、<m>p_A(t)</m> は <m>(t-\lambda)^r</m> で割り切れる。
+            よって、幾何学的自由度 <m>r</m> は代数的自由度以下である。
+          </p>
+        </proof>
+      </proposition>
+      <proposition>
+        <p>
+        正方行列 <m>A\in\mathbb{C}^{n\times n}</m> について以下は同値。
+        <ol>
+          <li><m>A</m> は対角化可能</li>
+          <li><m>A</m> の各固有値について幾何学的自由度が代数的自由度に等しい</li>
+        </ol>
+        </p>
+      </proposition>
+    </subsection>
+  </section>
+  <section>
+    <title>巡回行列</title>
+    <definition>
+      <title>巡回シフト行列</title>
+      <p>
+        以下で定義される <m>X_n\in\mathbb{R}^{n\times n}</m> を<term>巡回シフト行列</term>という。
+        <md>
+          X_n\bm{e}_i = \begin{cases}
+            \bm{e}_{i+1}\amp \forall i\in\{1,\dotsc,n-1\}\\
+            \bm{e}_1\amp \text{if }i = n
+            \end{cases}
+        </md>
+      </p>
+    </definition>
+    <definition>
+      <title>巡回行列</title>
+      <p>
+        <m>C\in\mathbb{R}^{n\times n}</m> を<term>巡回シフト行列</term>という。
+        <md>
+          C_{i,j} = C_{i+1,j+1}
+        </md>
       </p>
     </definition>
   </section>
