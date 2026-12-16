@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <chapter xml:id="ch-cpoly" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>特性多項式と固有値</title>
    <section xml:id="sec-poly" xmlns:xi="http://www.w3.org/2001/XInclude">
     <title>多項式</title>
     <subsection xml:id="subsec-polyroots" xmlns:xi="http://www.w3.org/2001/XInclude">
@@ -327,7 +328,6 @@
       <title>多項式の剰余</title>
     </subsection>
   </section>
-  <title>特性多項式と固有値</title>
   <section xml:id="sec-cpoly" xmlns:xi="http://www.w3.org/2001/XInclude">
     <title>特性多項式</title>
     <subsection xml:id="subsec-cpoly" xmlns:xi="http://www.w3.org/2001/XInclude">
@@ -859,6 +859,8 @@
         </p>
       </proof>
     </proposition>
+    <p>正方行列 <m>A\in\mathbb{C}^{n\times n}</m> について <m>p_A(t) = 0</m> という方程式を<term>特性方程式</term>もしくは<term>固有方程式</term>という。
+    </p>
     <p>
       <xref ref="prop-roots"/> と <xref ref="thm-alg"/> より以下の系を得る。
       <corollary>
@@ -1051,6 +1053,7 @@
     </subsection>
     <subsection xml:id="subsec-eigen-mult" xmlns:xi="http://www.w3.org/2001/XInclude">
       <title>固有値の重複度</title>
+      <p>多項式 <m>p\in\mathbb{C}[t]</m> とその根 <m>\lambda\in\mathbb{C}</m> について、<m>(t-\lambda)^r</m> が <m>p(t)</m> を割り切る最大の <m>r\in\mathbb{Z}_{\ge 1}</m> を<term>多項式 <m>p(t)</m> の根 <m>\lambda</m> の重複度</term>という。</p>
       <definition>
         <p>
           正方行列 <m>A\in\mathbb{C}^{n\times n}</m> の特性多項式の根 <m>\lambda</m> の重複度を<term>固有値 <m>\lambda</m> の代数的重複度</term> という。
@@ -1100,8 +1103,19 @@
         </ol>
         </p>
       </proposition>
+      <proposition>
+        <p>
+        正方行列 <m>A\in\mathbb{C}^{n\times n}</m> について
+        <ol>
+          <li><m>\mathrm{tr}(A)</m> は <m>A</m> の固有値を代数的重複度を込みで和を取ったもの</li>
+          <li><m>\det(A)</m> は <m>A</m> の固有値を代数的重複度を込みで積を取ったもの</li>
+        </ol>
+        </p>
+
+      </proposition>
     </subsection>
   </section>
+<!--
   <section>
     <title>巡回行列</title>
     <definition>
@@ -1126,6 +1140,7 @@
       </p>
     </definition>
   </section>
+-->
 <!--
   <section xml:id="sec-directsum" xmlns:xi="http://www.w3.org/2001/XInclude">
     <title>直和分解</title>

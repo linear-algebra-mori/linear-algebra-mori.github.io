@@ -21,6 +21,7 @@
     <xi:include href="./ch-lineq.ptx" />
     <xi:include href="./ch-changes.ptx" />
     <xi:include href="./ch-cpoly.ptx" />
+    <xi:include href="./ch-ip.ptx" />
 
 
     <!-- Include backmatter -->

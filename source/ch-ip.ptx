@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<chapter xml:id="ch-ip" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>内積とエルミート行列</title>
+  <section xml:id="sec-ip" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>内積</title>
+    <subsection xml:id="subsec-ip" xmlns:xi="http://www.w3.org/2001/XInclude">
+      <title>内積</title>
+  	  <definition>
+        <title>内積</title>
+  	    <p>
+  	      <m>\bm{v}=[v_i],\bm{w}=[w_i]\in \mathbb{R}^n</m> について、その<term>内積</term>を
+  		<md>
+  		  \langle\bm{v},\bm{w}\rangle \coloneqq \sum_{i=1}^n v_i w_i
+  		</md>
+  		と定義する。
+  	    </p>
+  	    <p>
+  	      <m>\bm{v}=[v_i],\bm{w}=[w_i]\in \mathbb{C}^n</m> について、その<term>内積</term>を
+  		<md>
+  		  \langle\bm{v},\bm{w}\rangle \coloneqq \sum_{i=1}^n \overline{v_i} w_i
+  		</md>
+  		と定義する。
+  	    </p>
+  	  </definition>
+  	  <proposition>
+  	    <title>内積の性質</title>
+  	    <p>
+  	      内積は以下の性質を満たす。
+  		  <ol>
+  		    <li><m>\langle \bm{v},\bm{u}+\bm{w}\rangle = \langle \bm{v},\bm{u}\rangle + \langle\bm{v},\bm{w}\rangle</m></li>
+  		    <li><m>\langle \bm{v},c\bm{w}\rangle = c\langle \bm{v},\bm{w}\rangle</m></li>
+  		    <li>実空間の内積の場合、<m>\langle \bm{v},\bm{w}\rangle = \langle\bm{w},\bm{v}\rangle</m>、複素空間の内積の場合、<m>\langle \bm{v},\bm{w}\rangle = \overline{\langle\bm{w},\bm{v}\rangle}</m></li>
+  		    <li><m>\langle\bm{v}, \bm{v}\rangle \ge 0</m> であり、等号は <m>\bm{v}=\bm{0}</m> の場合のみ成り立つ</li>
+  		  </ol>
+  	    </p>
+  	  </proposition>
+    </subsection>
+    <subsection xml:id="subsec-orth" xmlns:xi="http://www.w3.org/2001/XInclude">
+      <title>直交性</title>
+    </subsection>
+  </section>
+</chapter>
