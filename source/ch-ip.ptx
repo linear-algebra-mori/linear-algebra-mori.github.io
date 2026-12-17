@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <chapter xml:id="ch-ip" xmlns:xi="http://www.w3.org/2001/XInclude">
-  <title>内積とエルミート行列</title>
+  <title>内積とスペクトル分解</title>
   <section xml:id="sec-ip" xmlns:xi="http://www.w3.org/2001/XInclude">
     <title>内積</title>
     <subsection xml:id="subsec-ip" xmlns:xi="http://www.w3.org/2001/XInclude">
