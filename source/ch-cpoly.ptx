@@ -229,17 +229,101 @@
         を満たす1次以下の多項式 <m>p\in\mathbb{R}[t]</m> は必ず存在し一意に定まる。
         これは任意の <m>d</m> 次以下の多項式へ一般化できる。
       </p>
+      <definition>
+        <title>ファンデルモンド行列</title>
+        <p>
+          <md>
+            V(x_1,\dotsc,x_n) \coloneqq
+              \begin{bmatrix}
+              1\amp x_1\amp x_1^2\amp\dotsm\amp x_1^n\\
+              1\amp x_2\amp x_2^2\amp\dotsm\amp x_2^n\\
+              \vdots\amp \vdots\amp \vdots\amp\dotsm\amp \vdots\\
+              1\amp x_n\amp x_n^2\amp\dotsm\amp x_n^n\\
+              \end{bmatrix}\in\mathbb{C}^{n\times n}
+          </md>
+          を<term>ファンデルモンド行列</term>という。
+        </p>
+      </definition>
+      <p>
+        多項式
+        <md>
+          p(t)=\sum_{i=0}^n a_it^i
+        </md>
+        について、<m>n+1</m> 個の点 <m>x_0,\dotsc,x_n\in\mathbb{C}</m> で評価した値 <m>p(x_0),\dotsc,p(x_n)</m> は
+        <md>
+          V(x_0,\dotsc,x_n)\begin{bmatrix}a_0\\a_1\\\vdots\\a_n\end{bmatrix}=
+          \begin{bmatrix}p(x_0)\\p(x_1)\\\vdots\\p(x_n)\end{bmatrix}
+        </md>
+        と表すことができる。
+        ここで、ファンデルモンド行列 <m>V(x_0,\dotsc,x_n)</m> が正則であれば、評価点 <m>p(x_0),\dotsc,p(x_n)</m> から多項式が一意に定まることになる。
+      </p>
+      <proposition>
+        <p>
+          任意の相異なる <m>x_0,\dotsc,x_n\in \mathbb{C}</m> について、<m>V(x_0,\dotsc,x_n)</m> は正則である。
+        </p>
+        <proof>
+          <p>
+            <m>\mathrm{Ker}(V(x_0,\dotsc,x_n))=\{\bm{0}\}</m> を示せばよい。
+            <md>
+              <mrow>
+              \amp\begin{bmatrix}
+              c_0\\c_1\\\vdots\\c_n
+              \end{bmatrix}\in\mathrm{Ker}(V(x_0,\dotsc,x_n))
+              </mrow>
+              <mrow>
+                \iff\amp
+              \begin{bmatrix}
+              1\amp x_0\amp x_0^2\amp\dotsm\amp x_0^n\\
+              1\amp x_1\amp x_1^2\amp\dotsm\amp x_1^n\\
+              \vdots\amp \vdots\amp \vdots\amp\dotsm\amp \vdots\\
+              1\amp x_n\amp x_n^2\amp\dotsm\amp x_n^n\\
+              \end{bmatrix}
+              \begin{bmatrix}
+              c_0\\c_1\\\vdots\\c_n
+              \end{bmatrix}
+              =
+              \begin{bmatrix}
+              0\\0\\\vdots\\0
+              \end{bmatrix}
+              </mrow>
+            </md>
+            である。
+            ここで、
+            <md>
+              q(t)\coloneqq c_0+c_1t+\cdots+c_nt^n
+            </md>
+            と定義すると、<m>i\in\{0,\dotsc,n\}</m> について <m>q(x_i)=0</m> である。
+            <xref ref="prop-poly-roots"/> より <m>q</m> が非零多項式の場合、高々 <m>n</m> 個の根を持つ。
+            <m>x_i</m> が相異なることから、<m>q</m> は <m>n+1</m> 個以上の根を持つため零多項式である。
+            したがって
+            <md>
+              <mrow>
+              \begin{bmatrix}
+              c_0\\c_1\\\vdots\\c_n
+              \end{bmatrix}
+              =
+              \begin{bmatrix}
+              0\\0\\\vdots\\0
+              \end{bmatrix}
+              </mrow>
+            </md>
+            であり、<m>V(x_0,\dotsc,x_n)</m> は正則である。
+        </p>
+        </proof>
+      </proposition>
+      <p>よって以下の定理を得る</p>
       <theorem xml:id="thm-vandermonde">
         <title>評価点から多項式の復元</title>
         <p>
-          <m>F</m> を <m>\mathbb{R}</m> もしくは <m>\mathbb{C}</m> とする。
-          任意の <m>x_0,\dotsc,x_n,y_0,\dotsc,y_n\in F</m> を選択し、<m>x_0,\dotsc,x_n</m> が相異なるとする。
+          <!--<m>F</m> を <m>\mathbb{R}</m> もしくは <m>\mathbb{C}</m> とする。-->
+          任意の <m>x_0,\dotsc,x_n,y_0,\dotsc,y_n\in \mathbb{C}</m> を選択し、<m>x_0,\dotsc,x_n</m> が相異なるとする。
           このとき、
         <md>
           p(x_i)=y_i \qquad i\in\{0,1,\dotsc,n\}
         </md>
-          を満たす <m>n</m> 次以下の <m>p\in F[t]</m> が一意に存在する。
+          を満たす <m>n</m> 次以下の <m>p\in \mathbb{C}[t]</m> が一意に存在する。
         </p>
+      <!--
         <proof>
           <p>
             <md>
@@ -322,6 +406,7 @@
             であり、<m>A</m> は正則である。
           </p>
         </proof>
+        -->
       </theorem>
     </subsection>
     <subsection xml:id="subsec-polydiv" xmlns:xi="http://www.w3.org/2001/XInclude">
@@ -927,11 +1012,6 @@
         は <m>R(\theta)</m> の固有値 <m>\mathrm{e}^{-i\theta}</m> に対応する固有ベクトルになる。
       </p>
     </example>
-      <proposition>
-        <p>
-        正方行列 <m>A\in\mathbb{C}^{n\times n}</m> について、<m>\mathrm{tr}(A)</m> は <m>A</m> の固有値の和であり、<m>\det(A)</m> は <m>A</m> の固有値の積である。
-        </p>
-      </proposition>
     </subsection>
     <subsection xml:id="subsec-diag" xmlns:xi="http://www.w3.org/2001/XInclude">
       <title>対角化</title>
@@ -958,7 +1038,7 @@
         <proof>
         <p>
           <m>1\implies 2</m>: ある正則行列 <m>P\in\mathbb{C}^{n\times n}</m> と対角行列 <m>D\in\mathbb{C}^{n\times n}</m> について <m>A=PDP^{-1}</m> とする。
-          <m>P</m> の <m>i</m> 列目 <m>\bm{v}_i</m> について
+          <m>P</m> の <m>i</m> 列目 <m>\bm{v}_i\in\mathbb{C}^n</m> について
           <md>
             A\bm{v}_i = PDP^{-1}\bm{v}_i = PD\bm{e}_i = P d_{i,i}\bm{e}_i = d_{i,i} P\bm{e}_i = d_{i,i}\bm{v}_i
           </md>
@@ -969,6 +1049,7 @@
         <p>
           <m>2\implies 1</m>:
           <m>A</m> の固有ベクトルからなる <m>\mathbb{C}^n</m> の基底 <m>\bm{v}_1,\dotsc,\bm{v}_n</m> が存在すると仮定する。
+          また、対応する固有値を <m>\lambda_1,\dotsc,\lambda_n\in\mathbb{C}</m> とする。
           このとき、
           <md>
             P=\begin{bmatrix}
@@ -1012,9 +1093,42 @@
         </p>
         <proof>
           <p>
+          ある <m>a_1,\dotsc,a_k\in\mathbb{C}</m> について
           <md>
             a_1\bm{v}_1+\dotsb+a_k\bm{v}_k=\bm{0}
           </md>
+          が成り立つとする。
+          両辺に <m>A</m> を掛けると
+          <md>
+            <mrow>\amp a_1A\bm{v}_1+\dotsb+a_kA\bm{v}_k=\bm{0}</mrow>
+            <mrow>\iff\amp a_1\lambda_1\bm{v}_1+\dotsb+a_k\lambda_k\bm{v}_k=\bm{0}.</mrow>
+          </md>
+          よって、任意の <m>s\in\mathbb{Z}_{\ge 0}</m> について
+          <md>
+            <mrow>\amp a_1\lambda_1^s\bm{v}_1+\dotsb+a_k\lambda_k^s\bm{v}_k=\bm{0}.</mrow>
+          </md>
+          したがって、
+          <md>
+            \begin{bmatrix}
+              a_1\bm{v}_1\amp\dotsm\amp a_k\bm{v}_k
+            \end{bmatrix}
+            \begin{bmatrix}
+            1\amp\lambda_1\amp\dotsm\amp\lambda_1^{k-1}\\
+            1\amp\lambda_2\amp\dotsm\amp\lambda_2^{k-1}\\
+            \vdots\amp\vdots\amp\dotsm\amp\vdots\\
+            1\amp\lambda_k\amp\dotsm\amp\lambda_k^{k-1}\\
+            \end{bmatrix}
+            =O
+          </md>
+          ここで、ファンデルモンド行列は正則なので、
+          <md>
+            \begin{bmatrix}
+              a_1\bm{v}_1\amp\dotsm\amp a_k\bm{v}_k
+            \end{bmatrix}
+            =O
+          </md>
+          固有ベクトルは非零ベクトルなので、<m>a_1=\dotsb=a_k=0</m> である。
+          したがって、<m>\bm{v}_1,\dotsc,\bm{v}_k</m> は線形独立。
           </p>
         </proof>
       </lemma>
@@ -1113,6 +1227,139 @@
         </p>
 
       </proposition>
+    </subsection>
+    <subsection xml:id="subsec-poly-basis" xmlns:xi="http://www.w3.org/2001/XInclude">
+      <title>行列の冪乗</title>
+      <p>
+        <m>A=PBP^{-1}</m> のとき、
+        <md>
+          A^n = (PBP^{-1})^n = P B^n P^{-1}
+        </md>
+        である。
+        ここで <m>B</m> が対角行列の場合、その <m>n</m> 乗は対角成分を <m>n</m> 乗することで得られる。
+      </p>
+      <example>
+        <title>フィボナッチ数の一般項</title>
+        <p>
+          フィボナッチ数列 <m>(F_n)_{n\ge 0}</m> は
+          <md>
+            <mrow>F_0 \amp= 0,\qquad F_1 = 1</mrow>
+            <mrow>F_{n} \amp= F_{n-1} + F_{n-2}\quad\forall n\ge 2</mrow>
+          </md>
+          と定義される。
+          このとき、
+          <md>
+            <mrow>
+            \begin{bmatrix}
+            F_{n}\\F_{n+1}
+            \end{bmatrix}
+            \amp=
+            \begin{bmatrix}
+            0\amp 1\\
+            1\amp 1
+            \end{bmatrix}
+            \begin{bmatrix}
+            F_{n-1}\\F_{n}
+            \end{bmatrix}
+            </mrow>
+            <mrow>
+            \amp=
+            \begin{bmatrix}
+            0\amp 1\\
+            1\amp 1
+            \end{bmatrix}^n
+            \begin{bmatrix}
+            F_{0}\\F_{1}
+            \end{bmatrix}
+            </mrow>
+          </md>
+          が成り立つ。
+        </p>
+        <p>
+          <md>
+            A=
+          \begin{bmatrix}
+          0\amp 1\\
+          1\amp 1
+          \end{bmatrix}
+          </md>
+          の特性多項式は <m>t^2-t-1</m> である。
+          この根は
+          <md>
+            <mrow>\alpha\amp=\frac{1+\sqrt{5}}2,\amp \beta\amp=\frac{1-\sqrt{5}}2</mrow>
+          </md>
+          であり、<m>A</m> の固有値である。
+          二つの固有値が異なるので対角化可能である。
+          それぞれの固有値に対応する固有ベクトルは
+          <md>
+            \begin{bmatrix}
+            1\\\alpha
+            \end{bmatrix},\qquad
+            \begin{bmatrix}
+            1\\\beta
+            \end{bmatrix}
+          </md>
+          である。
+          したがって
+          <md>
+            P = \begin{bmatrix}
+            1\amp1\\
+            \alpha\amp\beta
+            \end{bmatrix}
+          </md>
+          について、
+          <md>
+            A = P\begin{bmatrix}\alpha\amp0\\0\amp\beta\end{bmatrix}P^{-1}
+          </md>
+          である。
+          よって、
+          <md>
+            A^n = P\begin{bmatrix}\alpha^n\amp0\\0\amp\beta^n\end{bmatrix}P^{-1}
+          </md>
+          である。<m>F_n</m> は <m>A^n</m> の右上の成分であることを考えると
+          <m>
+            F_n = c \alpha^n + d \beta^n
+          </m>
+          を満たす <m>c,d\in\mathbb{C}</m> が存在する。
+          <m>F_0,F_1</m> に注目し
+          <md>
+            <mrow>0 \amp= c + d</mrow>
+            <mrow>1 \amp= c\alpha + d\beta</mrow>
+          </md>
+          を解くと
+          <md>
+            <mrow>c \amp= \frac1{\alpha-\beta}</mrow>
+            <mrow>d \amp= -\frac1{\alpha-\beta}</mrow>
+          </md>
+          が得られる。
+          したがって、
+          <md>
+            F_n = \frac{\alpha^n - \beta^n}{\alpha - \beta}
+          </md>
+          が得られる。
+          これは数式としては明示的であるが、実際にフィボナッチ数を計算する際はむしろケイリー・ハミルトンの考え方に基づいたアルゴリズムで計算するのが一般的である。
+          </p>
+          <p>
+            明示的に一般項を求める利点として、<m>F_n</m> の漸近的な挙動が分かる。
+          <md>
+            \frac{F_n}{\alpha^n/(\alpha-\beta)} = 1 - \left(\frac{\beta}{\alpha}\right)^n \to 0\qquad \text{as}\quad n\to \infty
+          </md>
+          より、<m>n</m> がとても大きいときは <m>F_n</m> は <m>\alpha^n/\sqrt{5}</m> で近似できる。
+          この <m>\alpha</m> を黄金数と呼ぶ。
+        </p>
+        <p>
+          <md>
+            <mrow>L_0 \amp= 2,\qquad L_1 = 1</mrow>
+            <mrow>L_{n} \amp= L_{n-1} + L_{n-2}\quad\forall n\ge 2</mrow>
+          </md>
+          と定義される数列 <m>(L_n)_{n\ge 0}</m> をリュカ数列という。
+          上記と同様の議論で
+          <md>
+            L_n=\alpha^n+\beta^n
+          </md>
+          であることが分かる。
+        </p>
+      </example>
     </subsection>
   </section>
 <!--
