@@ -1056,7 +1056,23 @@
             \bm{v}_1\amp\dotsm\amp\bm{v}_n
             \end{bmatrix}
           </md>
-          とおくと、
+          とおくと、任意の <m>i\in\{1,\dotsc,n\}</m> について
+          <md>
+            <mrow>P^{-1}AP\bm{e}_i \amp= P^{-1}A\bm{v}_i\</mrow>
+            <mrow>\amp= P^{-1}\lambda_i\bm{v}_i\</mrow>
+            <mrow>\amp= \lambda_i\bm{e}_i\</mrow>
+          </md>
+          である。
+          よって、
+          <md>
+            P^{-1}AP=
+            \begin{bmatrix}
+            \lambda_1\amp\amp\\
+            \amp\ddots\amp\\
+            \amp\amp\lambda_n
+            \end{bmatrix}.
+          </md>
+        <!--
           <md>
             <mrow>P^{-1}AP \amp=
             P^{-1}
@@ -1083,6 +1099,7 @@
             \amp\amp\lambda_n
             \end{bmatrix}.</mrow>
           </md>
+          -->
           したがって、<m>A</m> は対角化可能。
         </p>
         </proof>
@@ -1182,29 +1199,29 @@
         </p>
         <proof>
           <p>
-            <m>A</m> の固有値 <m>\lambda</m> の幾何学的自由度を <m>r</m> とおく。
-            また、<m>\mathrm{Ker}(\lambda I - A)</m> の基底を <m>\bm{v}_1,\dotsc,\bm{v}_r</m> とする。
+            <m>A</m> の固有値 <m>\lambda</m> の幾何学的自由度を <m>k</m> とおく。
+            また、<m>\mathrm{Ker}(\lambda I - A)</m> の基底を <m>\bm{v}_1,\dotsc,\bm{v}_k</m> とする。
             これを拡張し <m>\mathbb{C}^n</m> の基底
             <md>
-              \bm{v}_1,\dotsc,\bm{v}_r,\bm{w}_1,\dotsc,\bm{w}_{n-r}
+              \bm{v}_1,\dotsc,\bm{v}_k,\bm{w}_1,\dotsc,\bm{w}_{n-k}
             </md>
             を選ぶ。
             このとき、
             <md>
               P=\begin{bmatrix}
-              \bm{v}_1\amp\dotsc\amp\bm{v}_r\amp\bm{w}_1\amp\dotsc\amp\bm{w}_{n-r}
+              \bm{v}_1\amp\dotsc\amp\bm{v}_k\amp\bm{w}_1\amp\dotsc\amp\bm{w}_{n-k}
               \end{bmatrix}
             </md>
             について、
             <md>
               P^{-1}AP = \begin{bmatrix}
-              \lambda I_r\amp B\\
+              \lambda I_k\amp B\\
               O\amp D
               \end{bmatrix}
             </md>
-            を満たす <m>B\in\mathbb{C}^{r\times (n-r)},\,D\in\mathbb{C}^{(n-r)\times (n-r)}</m> が存在する。
-            したがって、<m>p_A(t)</m> は <m>(t-\lambda)^r</m> で割り切れる。
-            よって、幾何学的自由度 <m>r</m> は代数的自由度以下である。
+            を満たす <m>B\in\mathbb{C}^{k\times (n-k)},\,D\in\mathbb{C}^{(n-k)\times (n-k)}</m> が存在する。
+            したがって、<m>p_A(t)</m> は <m>(t-\lambda)^k</m> で割り切れる。
+            よって、幾何学的自由度 <m>k</m> は代数的自由度以下である。
           </p>
         </proof>
       </proposition>
