@@ -3,26 +3,29 @@
 <chapter xml:id="ch-ip" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>内積とスペクトル分解</title>
   <section xml:id="sec-ip" xmlns:xi="http://www.w3.org/2001/XInclude">
-    <title>内積</title>
+    <title>内積と直交性</title>
     <subsection xml:id="subsec-ip" xmlns:xi="http://www.w3.org/2001/XInclude">
       <title>内積</title>
   	  <definition>
         <title>内積</title>
   	    <p>
-  	      <m>\bm{v}=[v_i],\bm{w}=[w_i]\in \mathbb{R}^n</m> について、その<term>内積</term>を
+  	      <m>\bm{v}=[v_i],\bm{w}=[w_i]\in \mathbb{R}^n</m> について、その<term>内積</term>(ドット積)を
   		<md>
   		  \langle\bm{v},\bm{w}\rangle \coloneqq \sum_{i=1}^n v_i w_i
   		</md>
   		と定義する。
   	    </p>
   	    <p>
-  	      <m>\bm{v}=[v_i],\bm{w}=[w_i]\in \mathbb{C}^n</m> について、その<term>内積</term>を
+  	      <m>\bm{v}=[v_i],\bm{w}=[w_i]\in \mathbb{C}^n</m> について、その<term>内積</term>(複素ドット積)を
   		<md>
   		  \langle\bm{v},\bm{w}\rangle \coloneqq \sum_{i=1}^n \overline{v_i} w_i
   		</md>
   		と定義する。
   	    </p>
   	  </definition>
+	    <p>
+	      数学分野では複素ベクトルの内積(ドット積)を <m>\sum_{i=1}^n v_i \overline{w_i}</m> と定義することが標準的であるが、。
+	    </p>
   	  <proposition>
   	    <title>内積の性質</title>
   	    <p>
@@ -38,6 +41,142 @@
     </subsection>
     <subsection xml:id="subsec-orth" xmlns:xi="http://www.w3.org/2001/XInclude">
       <title>直交性</title>
+      <definition>
+        <title>直交</title>
+        <p><m>\bm{v},\bm{w}\in F^n</m> について、<m>\langle\bm{v},\bm{w}\rangle = 0</m> であるとき、<m>\bm{v}</m> と <m>\bm{w}</m> は<term>直交</term>するという。
+        </p>
+      </definition>
+      <proposition>
+        <p>
+          非零ベクトル <m>\bm{v}_1,\dotsc,\bm{v}_k\in F^n\setminus\{\bm{0}\}</m> が互いに直交しているとき、これらのベクトルは線形独立である。
+        </p>
+        <proof>
+          <p>
+            <md>
+              a_1\bm{v}_1+\dotsb+a_k\bm{v}_k=\bm{0}
+            </md>
+            のとき、両辺 <m>\bm{v}_i</m> と内積を取ると
+            <md>
+              <mrow>\amp\langle\bm{v}_i, a_1\bm{v}_1+\dotsb+a_k\bm{v}_k\rangle =\langle\bm{v}_i,\bm{0}\rangle</mrow>
+              <mrow>\iff\amp a_1\langle\bm{v}_i, \bm{v}_1\rangle+\dotsb+a_k\langle\bm{v}_i, \bm{v}_k\rangle = 0</mrow>
+            </md>
+            このとき、<m>\langle \bm{v}_i,\bm{v}_j\rangle = \delta_{i,j}</m> より、
+            <md>
+              a_i\langle \bm{v}_i,\bm{v}_i\rangle = 0
+            </md>
+          </p>
+        </proof>
+      </proposition>
+      <proposition>
+        <title>ピタゴラスの定理</title>
+        <p>
+          任意の直交する <m>\bm{v},\bm{w}\in F^n</m> について、
+        <md>
+          \|\bm{v}+\bm{w}\|^2 = \|\bm{v}\|^2 + \|\bm{w}\|^2
+        </md>
+        </p>
+        <proof>
+        <md>
+          <mrow>\|\bm{v}+\bm{w}\|^2 \amp= \langle\bm{v}+\bm{w},\bm{v}+\bm{w}\rangle</mrow>
+          <mrow>\amp= \langle\bm{v},\bm{v}\rangle + \langle\bm{v},\bm{w}\rangle + \langle\bm{w},\bm{v}\rangle + \langle\bm{w},\bm{w}\rangle</mrow>
+          <mrow>\amp=\|\bm{v}\|^2 + \|\bm{w}\|^2</mrow>
+        </md>
+        </proof>
+      </proposition>
+      <proposition>
+        <title>直交分解</title>
+        <p>
+          任意の <m>\bm{v}\in F^n</m> と <m>\bm{w}\in F^n\setminus\{\bm{0}\}</m> について、ある <m>\bm{u}\in F^n</m> と <m>c\in F</m> が存在して、
+          <md>
+            \bm{v} = c\bm{w} + \bm{u}
+          </md>
+          であり、<m>\langle\bm{w},\bm{u}\rangle = 0</m> である。
+        </p>
+        <proof>
+          <p>
+          <md>
+            <mrow>\bm{v} \amp= c\bm{w} + \bm{u}</mrow>
+            <mrow>\langle\bm{w},\bm{u}\rangle\amp=0</mrow>
+          </md>
+          が満たされると仮定すると、両辺 <m>\bm{w}</m> と内積を取ることにより、
+          <md>
+            <mrow>\langle\bm{w}, \bm{v}\rangle \amp= c\langle\bm{w},\bm{w}\rangle + \langle\bm{w},\bm{u}\rangle</mrow>
+            <mrow>\amp= c\|\bm{w}\|^2</mrow>
+          </md>
+          したがって、
+          <md>
+            c = \frac{\langle\bm{w},\bm{v}\rangle}{\|\bm{w}\|^2}.
+          </md>
+          また、このとき
+          <md>
+            <mrow>\bm{u} \amp= \bm{v}-c\bm{w}</mrow>
+            <mrow>\amp= \bm{v}-\frac{\langle\bm{w},\bm{v}\rangle}{\|\bm{w}\|^2}\bm{w}</mrow>
+          </md>
+          である。
+          </p>
+          <p>
+            実際に
+            <md>
+              <mrow>\langle\bm{w},\bm{u}\rangle\amp=\left\langle\bm{w},\bm{v}-\frac{\langle\bm{w},\bm{v}\rangle}{\|\bm{w}\|^2}\bm{w}\right\rangle</mrow>
+              <mrow>\amp=\langle\bm{w},\bm{v}\rangle-\frac{\langle\bm{w},\bm{v}\rangle}{\|\bm{w}\|^2}\langle\bm{w},\bm{w}\rangle</mrow>
+              <mrow>\amp=\langle\bm{w},\bm{v}\rangle-\langle\bm{w},\bm{v}\rangle = 0.</mrow>
+            </md>
+          </p>
+        </proof>
+      </proposition>
     </subsection>
+  </section>
+  <section xml:id="sec-norm" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>ノルム</title>
+    <subsection xml:id="subsec-norm" xmlns:xi="http://www.w3.org/2001/XInclude">
+      <title>ノルム</title>
+      <p>以下では <m>F=\mathbb{R}</m> もしくは <m>\mathbb{C}</m> とする。</p>
+  	  <definition>
+  	    <title>ノルム</title>
+  	    <p>
+  	      <m>\bm{v}=[v_i]</m> について、その<term>ノルム</term>(ユークリッドノルム)を
+  	      <md>
+  	        \|\bm{v}\|\coloneqq \sqrt{\langle\bm{v},\bm{v}\rangle}=\sqrt{\sum_{i=1}^n |v_i|^2}
+  	      </md>
+  	      と定義する。
+  	    </p>
+  	  </definition>
+  	  <theorem>
+  	    <title>コーシー・シュワルツの不等式</title>
+  	    <p>
+  	      <md>
+  	        |\langle\bm{v},\bm{w}\rangle|\le\|\bm{v}\|\|\bm{w}\|
+  	      </md>
+  	    </p>
+  	    <p>
+  	      等号は <m>\bm{v}</m> と <m>\bm{w}</m> が線形従属であるとき、またその場合にのみ成り立つ。
+  	    </p>
+  	    <proof>
+  	      <p>任意の <m>x\in\mathbb{R}</m> について
+  	      <md>
+  	        <mrow>0\amp\le\|x\bm{v}+\bm{w}\|^2</mrow>
+  	        <mrow>\amp=\langle x\bm{v}+\bm{w}, x\bm{v}+\bm{w}\rangle</mrow>
+  	        <mrow>\amp=\langle x\bm{v}, x\bm{v}\rangle + \langle x\bm{v},\bm{w}\rangle + \langle\bm{w},x\bm{v}\rangle + \langle\bm{w},\bm{w}\rangle</mrow>
+  	        <mrow>\amp=x^2\|\bm{v}\|^2 + 2x \mathrm{Re}\langle \bm{v},\bm{w}\rangle + \|\bm{w}\|^2</mrow>
+  	      </md>
+  	      </p>
+  	    </proof>
+  	  </theorem>
+  	  <proposition>
+  	    <title>ノルムの性質</title>
+  	    <p>
+  	      ノルムは以下の性質を満たす。
+  		  <ol>
+  		    <li><m>\|\bm{v}\|\ge 0</m> であり、等号は <m>\bm{v}=\bm{0}</m> の場合のみ成り立つ</li>
+  		    <li><m>\|c\bm{v}\| = |c| \|\bm{v}\|</m></li>
+		      <li><m>\|\bm{v}+\bm{w}\|\le \|\bm{v}\|+\|\bm{w}\|</m></li>
+  		  </ol>
+  	    </p>
+  	  </proposition>
+    </subsection>
+    </section>
+    <section xml:id="sec-orthonormal" xmlns:xi="http://www.w3.org/2001/XInclude">
+      <title>直交性と正規直交基底</title>
+
   </section>
 </chapter>
