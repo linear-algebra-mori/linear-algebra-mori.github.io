@@ -1178,6 +1178,50 @@
           </p>
           <p>
             <m>n\ge 2</m> とし、サイズ <m>n-1</m> 以下の正方行列が三角化可能であると仮定する。
+            任意の複素正方行列 <m>A\in\mathbb{C}^{n\times n}</m> について固有値 <m>\lambda\in\mathbb{C}</m> と対応する固有ベクトル <m>\bm{v}\in\mathbb{C}^n\setminus\{\bm{0}\}</m> が存在する。
+            このとき、固有ベクトル <m>\bm{v}</m> を拡張した <m>\mathbb{C}^n</m> の基底
+            <md>
+              \bm{v}, \bm{w}_1,\dotsc,\bm{w}_{n-1}
+            </md>
+            が存在する。
+            ここで
+            <md>
+              P=\begin{bmatrix}\bm{v}\amp \bm{w}_1\amp\dotsm\amp\bm{w}_{n-1}\end{bmatrix}
+            </md>
+            とおくと、
+            <md>
+              P^{-1}AP\bm{e}_1 = P^{-1}A\bm{v} = P^{-1}\lambda\bm{v} = \lambda\bm{e}_1
+            </md>
+            が成り立つ。
+            したがって、
+            <md>
+              P^{-1}AP = \begin{bmatrix}
+              \lambda \amp \bm{b}\\
+              \bm{0}\amp L
+              \end{bmatrix}
+            </md>
+            そ満たす <m>\bm{b}\in\mathbb{C}^{1\times(n-1)}, L\in\mathbb{C}^{(n-1)\times(n-1)}</m> が存在する。
+            帰納法の仮定より、<m>L=QD'Q^{-1}</m> を満たす正則行列 <m>Q\in\mathbb{C}^{(n-1)\times(n-1)}</m> と対角行列 <m>D'\in\mathbb{C}^{(n-1)\times(n-1)}</m> が存在する。
+            <md>
+              <mrow>P^{-1}AP \amp= \begin{bmatrix}
+              \lambda \amp \bm{b}\\
+              \bm{0}\amp QD'Q^{-1}
+              \end{bmatrix}</mrow>
+              <mrow>\amp=
+              \begin{bmatrix}
+              1 \amp \bm{0}\\
+              \bm{0}\amp Q
+              \end{bmatrix}
+              \begin{bmatrix}
+              \lambda \amp \bm{b}\\
+              \bm{0}\amp D'
+              \end{bmatrix}
+              \begin{bmatrix}
+              1 \amp \bm{0}\\
+              \bm{0}\amp Q^{-1}
+              \end{bmatrix}
+              </mrow>
+            </md>
           </p>
         </proof>
       </theorem>
