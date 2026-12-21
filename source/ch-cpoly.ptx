@@ -233,13 +233,13 @@
         <title>ファンデルモンド行列</title>
         <p>
           <md>
-            V(x_1,\dotsc,x_n) \coloneqq
+            V(x_0,\dotsc,x_n) \coloneqq
               \begin{bmatrix}
               1\amp x_1\amp x_1^2\amp\dotsm\amp x_1^n\\
               1\amp x_2\amp x_2^2\amp\dotsm\amp x_2^n\\
               \vdots\amp \vdots\amp \vdots\amp\dotsm\amp \vdots\\
               1\amp x_n\amp x_n^2\amp\dotsm\amp x_n^n\\
-              \end{bmatrix}\in\mathbb{C}^{n\times n}
+              \end{bmatrix}\in\mathbb{C}^{(n+1)\times (n+1)}
           </md>
           を<term>ファンデルモンド行列</term>という。
         </p>
@@ -763,11 +763,11 @@
      <p>
        多項式
        <md>
-         p(t) = a_nt^n + a_{n-1}t^{n-1} + \dotsb + a_1 t + a_0
+         p(t) = a_dt^d + a_{d-1}t^{d-1} + \dotsb + a_1 t + a_0
        </md>
        と正方行列 <m>A\in\mathbb{C}^{n\times n}</m> について
        <md>
-         p(A) = a_nA^n + a_{n-1}A^{n-1} + \dotsb + a_1 A + a_0I
+         p(A) = a_dA^d + a_{d-1}A^{d-1} + \dotsb + a_1 A + a_0I
        </md>
        と定義する。
      </p>
@@ -955,7 +955,7 @@
       </corollary>
     </p>
     <example>
-      <title>回転行列の対角化</title>
+      <title>回転行列の固有値と固有ベクトル</title>
       <p>
         2次元の回転行列
         <md>
@@ -965,8 +965,8 @@
           \end{bmatrix}
         </md>
         の固有値と固有ベクトルについて考えよう。
-        <m>\theta</m> が <m>\pi</m> の偶数倍のときは単位行列になるので、すべてのベクトルは固有値1に対応する固有ベクトルになる。
-        また、<m>\theta</m> が <m>\pi</m> の奇数倍のときは単位行列の <m>-1</m> 倍になるので、すべてのベクトルは固有値 <m>-1</m> に対応する固有ベクトルになる。
+        <m>\theta</m> が <m>\pi</m> の偶数倍のときは単位行列になるので、すべての非零ベクトルは固有値1に対応する固有ベクトルになる。
+        また、<m>\theta</m> が <m>\pi</m> の奇数倍のときは単位行列の <m>-1</m> 倍になるので、すべての非零ベクトルは固有値 <m>-1</m> に対応する固有ベクトルになる。
         しかし、<m>\theta</m> がそれ以外の値の場合はベクトルを回転させ向きが変わるので固有ベクトルが存在しないように思える。しかし、複素数の範囲で考えると固有値を持つ。
       </p>
       <p>
@@ -1253,7 +1253,7 @@
     </subsection>
     <subsection xml:id="subsec-eigen-mult" xmlns:xi="http://www.w3.org/2001/XInclude">
       <title>固有値の重複度</title>
-      <p>多項式 <m>p\in\mathbb{C}[t]</m> とその根 <m>\lambda\in\mathbb{C}</m> について、<m>(t-\lambda)^r</m> が <m>p(t)</m> を割り切る最大の <m>r\in\mathbb{Z}_{\ge 1}</m> を<term>多項式 <m>p(t)</m> の根 <m>\lambda</m> の重複度</term>という。</p>
+      <p>非零多項式 <m>p\in\mathbb{C}[t]</m> とその根 <m>\lambda\in\mathbb{C}</m> について、<m>(t-\lambda)^r</m> が <m>p(t)</m> を割り切る最大の <m>r\in\mathbb{Z}_{\ge 1}</m> を<term>多項式 <m>p(t)</m> の根 <m>\lambda</m> の重複度</term>という。</p>
       <definition>
         <p>
           正方行列 <m>A\in\mathbb{C}^{n\times n}</m> の特性多項式の根 <m>\lambda</m> の重複度を<term>固有値 <m>\lambda</m> の代数的重複度</term> という。
@@ -1305,7 +1305,7 @@
         <proof>
           <p><xref ref="prop-diag"/> より、<m>A\in\mathbb{C}^{n\times n}</m> が対角化可能であることと、<m>A</m> が <m>n</m> 本の線形独立な固有ベクトルを持つことは同値。
             <m>A</m> の相異なる固有値を <m>\lambda_1,\dotsc,\lambda_m</m> とし、それらの幾何学的重複度を <m>k_1,\dotsc,k_m</m>、代数的重複度を <m>r_1,\dotsc,r_m</m> とする。
-            このとき、線形独立な固有ベクトルの本数は
+            このとき、線形独立な固有ベクトルの最大本数は
             <md>
               \sum_{i=1}^m k_i\le
               \sum_{i=1}^m r_i=n
@@ -1455,7 +1455,7 @@
             明示的に一般項を求める利点として、<m>F_n</m> の漸近的な挙動が分かる。
             <m>|\alpha|>|\beta|</m> より、
           <md>
-            \frac{F_n}{\alpha^n/(\alpha-\beta)} = 1 - \left(\frac{\beta}{\alpha}\right)^n \to 0\qquad \text{as}\quad n\to \infty
+            \frac{F_n}{\alpha^n/(\alpha-\beta)} = 1 - \left(\frac{\beta}{\alpha}\right)^n \to 1\qquad \text{as}\quad n\to \infty
           </md>
           であり、<m>n</m> がとても大きいときは <m>F_n</m> は <m>\alpha^n/\sqrt{5}</m> で近似できる。
           この <m>\alpha</m> を黄金数と呼ぶ。
