@@ -235,8 +235,8 @@
           <md>
             V(x_0,\dotsc,x_n) \coloneqq
               \begin{bmatrix}
+              1\amp x_0\amp x_0^2\amp\dotsm\amp x_0^n\\
               1\amp x_1\amp x_1^2\amp\dotsm\amp x_1^n\\
-              1\amp x_2\amp x_2^2\amp\dotsm\amp x_2^n\\
               \vdots\amp \vdots\amp \vdots\amp\dotsm\amp \vdots\\
               1\amp x_n\amp x_n^2\amp\dotsm\amp x_n^n\\
               \end{bmatrix}\in\mathbb{C}^{(n+1)\times (n+1)}
