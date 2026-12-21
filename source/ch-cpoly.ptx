@@ -510,7 +510,7 @@
         </ol>
       </p>
     </exercise>
-    <lemma>
+    <lemma xml:id="lem-charcoeff">
       <title>特性多項式の係数</title>
       <p>
         任意の行列 <m>A\in\mathbb{C}^{n\times n}</m> について
@@ -1027,7 +1027,7 @@
         <m>A</m> が対角化できるとき、<m>A</m> を<term>対角化可能</term>であるという。
       </p>
       </definition>
-      <proposition>
+      <proposition xml:id="prop-diag">
         <p>
         正方行列 <m>A\in\mathbb{C}^{n\times n}</m> について以下は同値。
         <ol>
@@ -1166,6 +1166,17 @@
       の固有値は <m>100</m> のみである。
       しかし、固有空間は1次元である。
       </p>
+      <exercise>
+        <title>行列の対角化</title>
+        <p>以下の行列を対角化できるか判定し、対角化できる場合は対角化せよ。
+          対角化については <m>PDP^{-1}</m> という分解に現れる正則行列 <m>P</m> と対角行列 <m>D</m> をもとめればよい。<m>P^{-1}</m> は計算しなくてよい。
+          <ol>
+            <li><md>\begin{bmatrix}3\amp1\\1\amp 3\end{bmatrix}</md></li>
+            <li><md>\begin{bmatrix}1\amp1\amp0\\0\amp2\amp 1\\0\amp0\amp3\end{bmatrix}</md></li>
+            <li><md>\begin{bmatrix}0\amp1\amp1\\1\amp0\amp 1\\1\amp1\amp0\end{bmatrix}</md></li>
+          </ol>
+        </p>
+      </exercise>
       <theorem>
         <title>複素行列の三角化</title>
         <p>
@@ -1186,26 +1197,26 @@
             が存在する。
             ここで
             <md>
-              P=\begin{bmatrix}\bm{v}\amp \bm{w}_1\amp\dotsm\amp\bm{w}_{n-1}\end{bmatrix}
+              P'=\begin{bmatrix}\bm{v}\amp \bm{w}_1\amp\dotsm\amp\bm{w}_{n-1}\end{bmatrix}
             </md>
             とおくと、
             <md>
-              P^{-1}AP\bm{e}_1 = P^{-1}A\bm{v} = P^{-1}\lambda\bm{v} = \lambda\bm{e}_1
+              P^{'-1}AP'\bm{e}_1 = P^{'-1}A\bm{v} = P^{'-1}\lambda\bm{v} = \lambda\bm{e}_1
             </md>
             が成り立つ。
             したがって、
             <md>
-              P^{-1}AP = \begin{bmatrix}
+              P^{'-1}AP' = \begin{bmatrix}
               \lambda \amp \bm{b}\\
               \bm{0}\amp L
               \end{bmatrix}
             </md>
             そ満たす <m>\bm{b}\in\mathbb{C}^{1\times(n-1)}, L\in\mathbb{C}^{(n-1)\times(n-1)}</m> が存在する。
-            帰納法の仮定より、<m>L=QD'Q^{-1}</m> を満たす正則行列 <m>Q\in\mathbb{C}^{(n-1)\times(n-1)}</m> と対角行列 <m>D'\in\mathbb{C}^{(n-1)\times(n-1)}</m> が存在する。
+            帰納法の仮定より、<m>L=QT'Q^{-1}</m> を満たす正則行列 <m>Q\in\mathbb{C}^{(n-1)\times(n-1)}</m> と上三角行列 <m>T'\in\mathbb{C}^{(n-1)\times(n-1)}</m> が存在する。
             <md>
-              <mrow>P^{-1}AP \amp= \begin{bmatrix}
+              <mrow>P^{'-1}AP' \amp= \begin{bmatrix}
               \lambda \amp \bm{b}\\
-              \bm{0}\amp QD'Q^{-1}
+              \bm{0}\amp QT'Q^{-1}
               \end{bmatrix}</mrow>
               <mrow>\amp=
               \begin{bmatrix}
@@ -1213,8 +1224,8 @@
               \bm{0}\amp Q
               \end{bmatrix}
               \begin{bmatrix}
-              \lambda \amp \bm{b}\\
-              \bm{0}\amp D'
+              \lambda \amp \bm{b}Q\\
+              \bm{0}\amp T'
               \end{bmatrix}
               \begin{bmatrix}
               1 \amp \bm{0}\\
@@ -1222,6 +1233,20 @@
               \end{bmatrix}
               </mrow>
             </md>
+            が成り立つ。
+            したがって、
+            <md>
+              <mrow>P\amp=P'
+              \begin{bmatrix}
+              1 \amp \bm{0}\\
+              \bm{0}\amp Q
+              \end{bmatrix}</mrow>
+              <mrow>T\amp=
+              \begin{bmatrix}
+              \lambda \amp \bm{b}Q\\
+              \bm{0}\amp T'
+              \end{bmatrix}</mrow>
+            </md> とおくと、<m>P</m> は正則行列、<m>T</m> は上三角行列であり、<m>A=PTP^{-1}</m> である。
           </p>
         </proof>
       </theorem>
@@ -1243,7 +1268,7 @@
         </p>
         <proof>
           <p>
-            <m>A</m> の固有値 <m>\lambda</m> の幾何学的自由度を <m>k</m> とおく。
+            <m>A</m> の固有値 <m>\lambda</m> の幾何学的重複度を <m>k</m> とおく。
             また、<m>\mathrm{Ker}(\lambda I - A)</m> の基底を <m>\bm{v}_1,\dotsc,\bm{v}_k</m> とする。
             これを拡張し <m>\mathbb{C}^n</m> の基底
             <md>
@@ -1265,7 +1290,7 @@
             </md>
             を満たす <m>B\in\mathbb{C}^{k\times (n-k)},\,D\in\mathbb{C}^{(n-k)\times (n-k)}</m> が存在する。
             したがって、<m>p_A(t)</m> は <m>(t-\lambda)^k</m> で割り切れる。
-            よって、幾何学的自由度 <m>k</m> は代数的自由度以下である。
+            よって、幾何学的重複度 <m>k</m> は代数的重複度以下である。
           </p>
         </proof>
       </proposition>
@@ -1274,9 +1299,21 @@
         正方行列 <m>A\in\mathbb{C}^{n\times n}</m> について以下は同値。
         <ol>
           <li><m>A</m> は対角化可能</li>
-          <li><m>A</m> の各固有値について幾何学的自由度が代数的自由度に等しい</li>
+          <li><m>A</m> の各固有値について幾何学的重複度が代数的重複度に等しい</li>
         </ol>
         </p>
+        <proof>
+          <p><xref ref="prop-diag"/> より、<m>A\in\mathbb{C}^{n\times n}</m> が対角化可能であることと、<m>A</m> が <m>n</m> 本の線形独立な固有ベクトルを持つことは同値。
+            <m>A</m> の相異なる固有値を <m>\lambda_1,\dotsc,\lambda_m</m> とし、それらの幾何学的重複度を <m>k_1,\dotsc,k_m</m>、代数的重複度を <m>r_1,\dotsc,r_m</m> とする。
+            このとき、線形独立な固有ベクトルの本数は
+            <md>
+              \sum_{i=1}^m k_i\le
+              \sum_{i=1}^m r_i=n
+            </md>
+            である。
+            等号が達成されるのはすべての <m>i\in\{1,\dotsc,m\}</m> について <m>k_i=r_i</m> の場合である。
+          </p>
+        </proof>
       </proposition>
       <proposition>
         <p>
@@ -1286,7 +1323,21 @@
           <li><m>\det(A)</m> は <m>A</m> の固有値を代数的重複度を込みで積を取ったもの</li>
         </ol>
         </p>
-
+        <proof>
+          <p>
+            <m>A\in\mathbb{C}^{n\times n}</m> の相異なる固有値を <m>\lambda_1,\dotsc,\lambda_m</m> とし、その代数的重複度を <m>r_1,\dotsc,r_m</m> とおく。このとき、
+            <md>
+              <mrow>p_A(t) \amp= \prod_{i=1}^m (t-\lambda_i)^{r_i}</mrow>
+              <mrow>\amp= t^n - \left(\sum_{i=1}^m r_i\lambda_i\right) t^{n-1}+\dotsb+(-1)^n\prod_{i=1}^m \lambda_i^{r_i}.</mrow>
+            </md>
+            <xref ref="lem-charcoeff"/> より、
+            <md>
+              <mrow>\mathrm{tr}(A) \amp=\sum_{i=1}^m r_i\lambda_i</mrow>
+              <mrow>\det(A) \amp=\prod_{i=1}^m \lambda_i^{r_i}</mrow>
+            </md>
+            である。
+          </p>
+        </proof>
       </proposition>
     </subsection>
     <subsection xml:id="subsec-poly-basis" xmlns:xi="http://www.w3.org/2001/XInclude">
@@ -1381,7 +1432,7 @@
           <m>
             F_n = c \alpha^n + d \beta^n
           </m>
-          を満たす <m>c,d\in\mathbb{C}</m> が存在する。
+          を満たす <m>n</m> に依存しない <m>c,d\in\mathbb{C}</m> が存在する。
           <m>F_0,F_1</m> に注目し
           <md>
             <mrow>0 \amp= c + d</mrow>
@@ -1398,20 +1449,22 @@
             F_n = \frac{\alpha^n - \beta^n}{\alpha - \beta}
           </md>
           が得られる。
-          これは数式としては明示的であるが、実際にフィボナッチ数を計算する際はむしろケイリー・ハミルトンの考え方に基づいたアルゴリズムで計算するのが一般的である。
+          これは数式としては明示的であるが、実際にフィボナッチ数 <m>F_n</m> を計算するアルゴリズムとしては、ケイリー・ハミルトンの考え方に基づいたアルゴリズムと比較してメリットは特にない。
           </p>
           <p>
             明示的に一般項を求める利点として、<m>F_n</m> の漸近的な挙動が分かる。
+            <m>|\alpha|>|\beta|</m> より、
           <md>
             \frac{F_n}{\alpha^n/(\alpha-\beta)} = 1 - \left(\frac{\beta}{\alpha}\right)^n \to 0\qquad \text{as}\quad n\to \infty
           </md>
-          より、<m>n</m> がとても大きいときは <m>F_n</m> は <m>\alpha^n/\sqrt{5}</m> で近似できる。
+          であり、<m>n</m> がとても大きいときは <m>F_n</m> は <m>\alpha^n/\sqrt{5}</m> で近似できる。
           この <m>\alpha</m> を黄金数と呼ぶ。
         </p>
         <p>
+          また、
           <md>
             <mrow>L_0 \amp= 2,\qquad L_1 = 1</mrow>
-            <mrow>L_{n} \amp= L_{n-1} + L_{n-2}\quad\forall n\ge 2</mrow>
+            <mrow>L_{n} \amp= L_{n-1} + L_{n-2}\qquad\forall n\ge 2</mrow>
           </md>
           と定義される数列 <m>(L_n)_{n\ge 0}</m> をリュカ数列という。
           上記と同様の議論で
@@ -1421,6 +1474,19 @@
           であることが分かる。
         </p>
       </example>
+    <!--
+      <exercise>
+        <title>4項間線形漸化式</title>
+        <p>数列 <m>(a_n)_{n\ge 0}</m> を
+          <md>
+            <mrow>a_0 \amp= 0,\quad a_1=0,\quad a_2 =1</mrow>
+            <mrow>a_{n+3}\amp= 6a_{n+2}-11a_{n+1}+6a_n</mrow>
+          </md>
+        で定義する。
+        このとき、<m>a_n</m> を複素数の <m>n</m> 乗と
+        </p>
+      </exercise>
+    -->
     </subsection>
   </section>
 <!--
