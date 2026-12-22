@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: default-modern                 *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="lemma theorem-like"><h2 class="heading">
+<span class="type">補題</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.2.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">特性多項式の係数.</span>
+</h2>
+<div class="para logical">
+<div class="para">任意の行列 <span class="process-math">\(A\in\mathbb{C}^{n\times n}\)</span> について</div>
+<div class="displaymath process-math">
+\begin{equation*}
+p_A(t) = \sum_{i=0}^n c_i t^i
+\end{equation*}
+</div>
+<div class="para">とおくと、</div>
+<div class="displaymath process-math">
+\begin{align*}
+c_n\amp=1,\amp c_{n-1}\amp=-\mathrm{tr}(A),\amp c_0\amp=(-1)^n\det(A).
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#lem-charcoeff-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="補題 8.2.4: 特性多項式の係数"><a tabindex="-1" href="#lem-charcoeff" title="Copy heading and permalink for 補題 8.2.4: 特性多項式の係数" aria-label="Copy heading and permalink for 補題 8.2.4: 特性多項式の係数">🔗</a></div>
+</article>
+<details class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h2 class="heading"><span class="type">証明<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h2></summary>
+<article class="hiddenproof knowl__content">
+<div class="para logical">
+<div class="para">行列式の定義において恒等置換に対応する項は</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\prod_{i=1}^n (t- a_{i,i})
+\end{equation*}
+</div>
+<div class="para">である。 この項の <span class="process-math">\(t^n\)</span> の係数は1であり、<span class="process-math">\(t^{n-1}\)</span> の係数は <span class="process-math">\(-\mathrm{tr}(A)\)</span> である。 恒等置換以外の置換 <span class="process-math">\(\sigma\in S_n\)</span> について、<span class="process-math">\(\sigma(i)=j\)</span> を満たす <span class="process-math">\(i\ne j\in[n]\)</span> が存在する。このとき、<span class="process-math">\(\sigma(j)\ne j\)</span> なので、<span class="process-math">\(\sigma\)</span> に対応する項の次数は高々 <span class="process-math">\(n-2\)</span> である。 したがって、<span class="process-math">\(c_n=1\)</span> と <span class="process-math">\(c_{n-1}=-\mathrm{tr}(A)\)</span> が得られた。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#lem-charcoeff-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">また、特性多項式の定数項は</div>
+<div class="displaymath process-math">
+\begin{equation*}
+c_0 = p_A(0) = \det\left(-A\right) = (-1)^n\det(A)
+\end{equation*}
+</div>
+<div class="para">である。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#lem-charcoeff-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="証明 8.2.4.1"><a tabindex="-1" href="#lem-charcoeff-3" title="Copy heading and permalink for 証明 8.2.4.1" aria-label="Copy heading and permalink for 証明 8.2.4.1">🔗</a></div>
+</article></details><span class="incontext"><a class="internal" href="sec-cpoly.html#lem-charcoeff">In Context</a></span>
+</body>
+</html>

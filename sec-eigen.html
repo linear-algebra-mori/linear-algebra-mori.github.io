@@ -14,7 +14,7 @@
 <!--******************************************-->
 <head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<title>固有値と固有ベクトル</title>
+<title>固有値と固有ベクトルと対角化</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
@@ -58,14 +58,14 @@ eBookConfig.allow_pairs = false;
 eBookConfig.enableScratchAC = false;
 eBookConfig.build_info = "";
 eBookConfig.python3 = null;
-eBookConfig.runestone_version = '8.4.6';
+eBookConfig.runestone_version = '8.4.8';
 eBookConfig.jobehost = '';
 eBookConfig.proxyuri_runs = '';
 eBookConfig.proxyuri_files = '';
 eBookConfig.enable_chatcodes =  false;
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.1efc9cb8a1f8a2d7.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.aca9c30d77eb9bbd.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
+<script src="_static/prefix-runtime.192da8b8aa8af17e.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.e435badf01969432.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.7bf230f34dbe9689.css">
 <script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script>
 </head>
@@ -112,7 +112,7 @@ eBookConfig.enable_chatcodes =  false;
 <legend>Assistive technologies</legend>
 <label for="ptx-readability-accessible-permalinks"><input type="checkbox" id="ptx-readability-accessible-permalinks"><span>🔗</span><span>Expose permalinks</span></label>
 </fieldset>
-<div class="ptx-readability-options-group"><button type="button" class="ptx-readability-reset-button button" id="ptx-readability-reset-button"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf053;</span><span class="name">Reset All</span></button></div></dialog></span><span class="treebuttons"><a class="previous-button button" href="sec-ch.html" title="一つ前"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">前</span></a><a class="up-button button" href="ch-cpoly.html" title="一つ上"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">上</span></a><span class="next-button button disabled"><span class="name">次</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></span></span>
+<div class="ptx-readability-options-group"><button type="button" class="ptx-readability-reset-button button" id="ptx-readability-reset-button"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf053;</span><span class="name">Reset All</span></button></div></dialog></span><span class="treebuttons"><a class="previous-button button" href="sec-ch.html" title="一つ前"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">前</span></a><a class="up-button button" href="ch-cpoly.html" title="一つ上"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">上</span></a><a class="next-button button" href="ch-ip.html" title="一つ後"><span class="name">次</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a></span>
 </div></nav><div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\N}{\mathbb N}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Q}{\mathbb Q}
@@ -346,34 +346,755 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-ch.html#subsec-ch" class="internal"><span class="codenumber">8.3.2</span> <span class="title">ケイリー・ハミルトンの定理</span></a></div></li>
 </ul>
 </li>
-<li class="toc-item toc-section active"><div class="toc-title-box"><a href="sec-eigen.html" class="internal"><span class="codenumber">8.4</span> <span class="title">固有値と固有ベクトル</span></a></div></li>
+<li class="toc-item toc-section contains-active">
+<div class="toc-title-box"><a href="sec-eigen.html" class="internal"><span class="codenumber">8.4</span> <span class="title">固有値と固有ベクトルと対角化</span></a></div>
+<ul class="structural toc-item-list active" id="ptx-toc-group-sec-eigen">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-eigen.html#subsec-eigen" class="internal"><span class="codenumber">8.4.1</span> <span class="title">固有値と固有ベクトル</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-eigen.html#subsec-diag" class="internal"><span class="codenumber">8.4.2</span> <span class="title">対角化</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-eigen.html#subsec-eigen-mult" class="internal"><span class="codenumber">8.4.3</span> <span class="title">固有値の重複度</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-eigen.html#subsec-poly-basis" class="internal"><span class="codenumber">8.4.4</span> <span class="title">行列の冪乗</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="ch-ip.html" class="internal"><span class="codenumber">9</span> <span class="title">内積とスペクトル分解</span></a></div>
+<ul id="ptx-toc-group-ch-ip" class="structural toc-item-list">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-ip.html" class="internal"><span class="codenumber">9.1</span> <span class="title">内積と直交性</span></a></div>
+<ul id="ptx-toc-group-sec-ip" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-ip.html#subsec-ip" class="internal"><span class="codenumber">9.1.1</span> <span class="title">内積</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-ip.html#subsec-orth" class="internal"><span class="codenumber">9.1.2</span> <span class="title">直交性</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-norm.html" class="internal"><span class="codenumber">9.2</span> <span class="title">ノルム</span></a></div>
+<ul id="ptx-toc-group-sec-norm" class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-norm.html#subsec-norm" class="internal"><span class="codenumber">9.2.1</span> <span class="title">ノルム</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="sec-orthonormal.html" class="internal"><span class="codenumber">9.3</span> <span class="title">直交性と正規直交基底</span></a></div></li>
 </ul>
 </li>
 </ul></nav></div>
 <main class="ptx-main"><div id="ptx-content" class="ptx-content">
 <section class="section" id="sec-eigen">
 <h1 class="heading hide-type">
-<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">固有値と固有ベクトル</span>
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">固有値と固有ベクトルと対角化</span>
 </h1>
-<article class="definition definition-like" id="sec-eigen-2"><h2 class="heading">
-<span class="type">定義</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">固有値と固有ベクトル.</span>
+<section class="subsection" id="subsec-eigen">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">固有値と固有ベクトル</span>
 </h2>
-<div class="para logical" id="sec-eigen-2-2">
+<article class="definition definition-like" id="subsec-eigen-2"><h3 class="heading">
+<span class="type">定義</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">固有値と固有ベクトル.</span>
+</h3>
+<div class="para logical" id="subsec-eigen-2-2">
 <div class="para">正方行列 <span class="process-math">\(A\in\mathbb{C}^{n\times n}\)</span> について、<span class="process-math">\(\lambda\in\mathbb{C}\)</span> と非零ベクトル <span class="process-math">\(\bm{v}\in\mathbb{C}^n\setminus\{\bm{0}\}\)</span> が</div>
-<div class="displaymath process-math" id="sec-eigen-2-2-4">
+<div class="displaymath process-math" id="subsec-eigen-2-2-4">
 \begin{equation*}
 A\bm{v} = \lambda\bm{v}
 \end{equation*}
 </div>
-<div class="para">を満たすとき、<span class="process-math">\(\lambda\)</span> を <span class="process-math">\(A\)</span> の<dfn class="terminology">固有値</dfn>といい、<span class="process-math">\(\bm{v}\)</span> を<dfn class="terminology"><span class="process-math">\(A\)</span>の固有値 <span class="process-math">\(\lambda\)</span> に対応する固有ベクトル</dfn>という。</div>
-<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-eigen-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para">を満たすとき、<span class="process-math">\(\lambda\)</span> を <span class="process-math">\(A\)</span> の<dfn class="terminology">固有値</dfn>といい、<span class="process-math">\(\bm{v}\)</span> を<dfn class="terminology"><span class="process-math">\(A\)</span>の固有値 <span class="process-math">\(\lambda\)</span> に対応する固有ベクトル</dfn>という。 また、固有値 <span class="process-math">\(\lambda\)</span> について <span class="process-math">\(\mathrm{Ker}(\lambda I - A)\)</span> を固有値 <span class="process-math">\(\lambda\)</span> に対応する<dfn class="terminology">固有空間</dfn>という。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-eigen-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="定義 8.4.1: 固有値と固有ベクトル"><a tabindex="-1" href="#sec-eigen-2" title="Copy heading and permalink for 定義 8.4.1: 固有値と固有ベクトル" aria-label="Copy heading and permalink for 定義 8.4.1: 固有値と固有ベクトル">🔗</a></div>
-</article><div class="autopermalink" aria-hidden="true" data-description="Section 8.4: 固有値と固有ベクトル"><a tabindex="-1" href="#sec-eigen" title="Copy heading and permalink for Section 8.4: 固有値と固有ベクトル" aria-label="Copy heading and permalink for Section 8.4: 固有値と固有ベクトル">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="定義 8.4.1: 固有値と固有ベクトル"><a tabindex="-1" href="#subsec-eigen-2" title="Copy heading and permalink for 定義 8.4.1: 固有値と固有ベクトル" aria-label="Copy heading and permalink for 定義 8.4.1: 固有値と固有ベクトル">🔗</a></div>
+</article>
+<div class="para" id="subsec-eigen-3">例えば対角行列 <span class="process-math">\(D\)</span> について、<span class="process-math">\(D\bm{e}_i = d_{i,i}\bm{e}_i\)</span> なので、対角成分 <span class="process-math">\(d_{i,i}\)</span> は固有値であり、標準ベクトル <span class="process-math">\(\bm{e}_i\)</span> は固有ベクトルである。<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-eigen-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="proposition theorem-like" id="prop-roots"><h3 class="heading">
+<span class="type">命題</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">固有値は特性多項式の根.</span>
+</h3>
+<div class="para" id="prop-roots-2">正方行列 <span class="process-math">\(A\in\mathbb{C}^{n\times n}\)</span> と <span class="process-math">\(\lambda\in\mathbb{C}\)</span> について、<span class="process-math">\(\lambda\)</span> が <span class="process-math">\(A\)</span> の固有値 <span class="process-math">\(\iff\)</span> <span class="process-math">\(\lambda\)</span> が <span class="process-math">\(p_A(t)\)</span> の根。<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#prop-roots-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="命題 8.4.2: 固有値は特性多項式の根"><a tabindex="-1" href="#prop-roots" title="Copy heading and permalink for 命題 8.4.2: 固有値は特性多項式の根" aria-label="Copy heading and permalink for 命題 8.4.2: 固有値は特性多項式の根">🔗</a></div>
+</article>
+<details id="prop-roots-3" class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h3 class="heading"><span class="type">証明<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3></summary>
+<article class="hiddenproof knowl__content">
+<div class="para logical" id="prop-roots-3-1">
+<div class="displaymath process-math" id="prop-roots-3-1-1">
+\begin{align*}
+\amp\lambda \text{ が } A \text{ の固有値}\\
+\iff\amp\exists\, \bm{v}\in\mathbb{C}^n\setminus\{\bm{0}\}\quad A\bm{v}=\lambda\bm{v}\\
+\iff\amp \exists\, \bm{v}\in\mathbb{C}^n\setminus\{\bm{0}\}\quad (\lambda I - A)\bm{v} = \bm{0}\\
+\iff\amp \lambda I - A \text{ は正則ではない}\\
+\iff\amp p_A(\lambda) = \det(\lambda I - A) = 0
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#prop-roots-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="証明 8.4.2.1"><a tabindex="-1" href="#prop-roots-3" title="Copy heading and permalink for 証明 8.4.2.1" aria-label="Copy heading and permalink for 証明 8.4.2.1">🔗</a></div>
+</article></details>
+<div class="para" id="subsec-eigen-5">したがって三角行列の固有値は対角成分であることが分かる。<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-eigen-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec-eigen-6">正方行列 <span class="process-math">\(A\in\mathbb{C}^{n\times n}\)</span> について <span class="process-math">\(p_A(t) = 0\)</span> という方程式を<dfn class="terminology">特性方程式</dfn>もしくは<dfn class="terminology">固有方程式</dfn>という。<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-eigen-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec-eigen-7">
+<a href="sec-eigen.html#prop-roots" class="xref" data-knowl="./knowl/xref/prop-roots.html" data-reveal-label="Reveal" data-close-label="Close" title="命題 8.4.2: 固有値は特性多項式の根">命題 8.4.2</a> と <a href="sec-poly.html#thm-alg" class="xref" data-knowl="./knowl/xref/thm-alg.html" data-reveal-label="Reveal" data-close-label="Close" title="定理 8.1.5: 代数学の基本定理">定理 8.1.5</a> より以下の系を得る。 
+<article class="corollary theorem-like" id="subsec-eigen-7-3"><h3 class="heading">
+<span class="type">系</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.3</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="subsec-eigen-7-3-1">任意の複素正方行列は固有値を持つ。<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-eigen-7-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="系 8.4.3"><a tabindex="-1" href="#subsec-eigen-7-3" title="Copy heading and permalink for 系 8.4.3" aria-label="Copy heading and permalink for 系 8.4.3">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-eigen-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<details id="subsec-eigen-8" class="example example-like born-hidden-knowl"><summary class="knowl__link"><h3 class="heading">
+<span class="type">例</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">回転行列の固有値と固有ベクトル.</span>
+</h3></summary>
+<article class="example example-like knowl__content">
+<div class="para logical" id="subsec-eigen-8-2">
+<div class="para">2次元の回転行列</div>
+<div class="displaymath process-math" id="subsec-eigen-8-2-1">
+\begin{equation*}
+R(\theta)=\begin{bmatrix}
+\cos(\theta)\amp -\sin(\theta)\\
+\sin(\theta)\amp \cos(\theta)
+\end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">の固有値と固有ベクトルについて考えよう。 <span class="process-math">\(\theta\)</span> が <span class="process-math">\(\pi\)</span> の偶数倍のときは単位行列になるので、すべての非零ベクトルは固有値1に対応する固有ベクトルになる。 また、<span class="process-math">\(\theta\)</span> が <span class="process-math">\(\pi\)</span> の奇数倍のときは単位行列の <span class="process-math">\(-1\)</span> 倍になるので、すべての非零ベクトルは固有値 <span class="process-math">\(-1\)</span> に対応する固有ベクトルになる。 しかし、<span class="process-math">\(\theta\)</span> がそれ以外の値の場合はベクトルを回転させ向きが変わるので固有ベクトルが存在しないように思える。しかし、複素数の範囲で考えると固有値を持つ。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-eigen-8-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="subsec-eigen-8-3">
+<div class="para">
+<span class="process-math">\(R(\theta)\)</span> の特性多項式は</div>
+<div class="displaymath process-math" id="subsec-eigen-8-3-2">
+\begin{equation*}
+t^2 - 2\cos(\theta)t + 1
+\end{equation*}
+</div>
+<div class="para">である。 この多項式は</div>
+<div class="displaymath process-math" id="subsec-eigen-8-3-3">
+\begin{equation*}
+(t-\mathrm{e}^{i\theta})(t-\mathrm{e}^{-i\theta})
+\end{equation*}
+</div>
+<div class="para">と因数分解できる。 したがって、<span class="process-math">\(R(\theta)\)</span> は固有値 <span class="process-math">\(\mathrm{e}^{\pm i\theta}\)</span> を持つ。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-eigen-8-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="subsec-eigen-8-4">
+<div class="para">固有ベクトルを計算してみよう。<span class="process-math">\(\bm{v}\)</span> を固有値 <span class="process-math">\(\mathrm{e}^{i\theta}\)</span> に対応する固有ベクトルとすると、</div>
+<div class="displaymath process-math" id="subsec-eigen-8-4-3">
+\begin{align*}
+\amp(\mathrm{e}^{i\theta}I - R(\theta))\bm{v} = \bm{0}\\
+\iff\amp\begin{bmatrix}i\sin(\theta)\amp \sin(\theta)\\-\sin(\theta)\amp i\sin(\theta)\end{bmatrix}\bm{v} = \bm{0}.
+\end{align*}
+</div>
+<div class="para">
+<span class="process-math">\(\theta\)</span> は <span class="process-math">\(\pi\)</span> の整数倍ではないと仮定すると、<span class="process-math">\(\sin(\theta)\ne 0\)</span> より</div>
+<div class="displaymath process-math" id="subsec-eigen-8-4-7">
+\begin{align*}
+\iff\amp\begin{bmatrix}i\amp 1\\-1\amp i\end{bmatrix}\bm{v} = \bm{0}.\\
+\iff\amp\begin{bmatrix}i\amp 1\end{bmatrix}\bm{v} = \bm{0}.
+\end{align*}
+</div>
+<div class="para">したがって、</div>
+<div class="displaymath process-math" id="subsec-eigen-8-4-8">
+\begin{equation*}
+\bm{v}=\begin{bmatrix}
+1\\-i
+\end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">は <span class="process-math">\(R(\theta)\)</span> の固有値 <span class="process-math">\(\mathrm{e}^{i\theta}\)</span> に対応する固有ベクトルになる。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-eigen-8-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="subsec-eigen-8-5">
+<div class="para">同様に、</div>
+<div class="displaymath process-math" id="subsec-eigen-8-5-1">
+\begin{equation*}
+\bm{v}=\begin{bmatrix}
+1\\i
+\end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">は <span class="process-math">\(R(\theta)\)</span> の固有値 <span class="process-math">\(\mathrm{e}^{-i\theta}\)</span> に対応する固有ベクトルになる。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-eigen-8-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="例 8.4.4: 回転行列の固有値と固有ベクトル"><a tabindex="-1" href="#subsec-eigen-8" title="Copy heading and permalink for 例 8.4.4: 回転行列の固有値と固有ベクトル" aria-label="Copy heading and permalink for 例 8.4.4: 回転行列の固有値と固有ベクトル">🔗</a></div>
+</article></details><div class="autopermalink" aria-hidden="true" data-description="Subsection 8.4.1: 固有値と固有ベクトル"><a tabindex="-1" href="#subsec-eigen" title="Copy heading and permalink for Subsection 8.4.1: 固有値と固有ベクトル" aria-label="Copy heading and permalink for Subsection 8.4.1: 固有値と固有ベクトル">🔗</a></div>
+</section>
+<section class="subsection" id="subsec-diag">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">対角化</span>
+</h2>
+<article class="definition definition-like" id="subsec-diag-2"><h3 class="heading">
+<span class="type">定義</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.5</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">対角化.</span>
+</h3>
+<div class="para logical" id="subsec-diag-2-2">
+<div class="para">正方行列 <span class="process-math">\(A\in\mathbb{C}^{n\times n}\)</span> について、ある正則行列 <span class="process-math">\(P\in\mathbb{C}^{n\times n}\)</span> と対角行列 <span class="process-math">\(D\in\mathbb{C}^{n\times n}\)</span> が存在して</div>
+<div class="displaymath process-math" id="subsec-diag-2-2-4">
+\begin{equation*}
+A = PDP^{-1}
+\end{equation*}
+</div>
+<div class="para">を満たすとする。 この右辺への分解を <dfn class="terminology"><span class="process-math">\(A\)</span> の対角化</dfn>という。 <span class="process-math">\(A\)</span> が対角化できるとき、<span class="process-math">\(A\)</span> を<dfn class="terminology">対角化可能</dfn>であるという。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-diag-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="定義 8.4.5: 対角化"><a tabindex="-1" href="#subsec-diag-2" title="Copy heading and permalink for 定義 8.4.5: 対角化" aria-label="Copy heading and permalink for 定義 8.4.5: 対角化">🔗</a></div>
+</article>
+<article class="proposition theorem-like" id="prop-diag"><h3 class="heading">
+<span class="type">命題</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.6</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para logical" id="prop-diag-1">
+<div class="para">正方行列 <span class="process-math">\(A\in\mathbb{C}^{n\times n}\)</span> について以下は同値。</div>
+<ol class="decimal" id="prop-diag-1-2">
+<li id="prop-diag-1-2-1">
+<div class="para" id="p-derived-prop-diag-1-2-1">
+<span class="process-math">\(A\)</span> は対角化可能</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#prop-diag-1-2-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="prop-diag-1-2-2">
+<div class="para" id="p-derived-prop-diag-1-2-2">
+<span class="process-math">\(A\)</span> の固有ベクトルからなる <span class="process-math">\(\mathbb{C}^n\)</span> の基底が存在する</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#prop-diag-1-2-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#prop-diag-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="命題 8.4.6"><a tabindex="-1" href="#prop-diag" title="Copy heading and permalink for 命題 8.4.6" aria-label="Copy heading and permalink for 命題 8.4.6">🔗</a></div>
+</article>
+<details id="prop-diag-2" class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h3 class="heading"><span class="type">証明<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3></summary>
+<article class="hiddenproof knowl__content">
+<div class="para logical" id="prop-diag-2-1">
+<div class="para">
+<span class="process-math">\(1\implies 2\text{:}\)</span> ある正則行列 <span class="process-math">\(P\in\mathbb{C}^{n\times n}\)</span> と対角行列 <span class="process-math">\(D\in\mathbb{C}^{n\times n}\)</span> について <span class="process-math">\(A=PDP^{-1}\)</span> とする。 <span class="process-math">\(P\)</span> の <span class="process-math">\(i\)</span> 列目 <span class="process-math">\(\bm{v}_i\in\mathbb{C}^n\)</span> について</div>
+<div class="displaymath process-math" id="prop-diag-2-1-8">
+\begin{equation*}
+A\bm{v}_i = PDP^{-1}\bm{v}_i = PD\bm{e}_i = P d_{i,i}\bm{e}_i = d_{i,i} P\bm{e}_i = d_{i,i}\bm{v}_i
+\end{equation*}
+</div>
+<div class="para">したがって、<span class="process-math">\(D\)</span> の対角成分は <span class="process-math">\(A\)</span> の固有値であり、<span class="process-math">\(P\)</span> の各列は <span class="process-math">\(A\)</span> の固有ベクトルである。 <span class="process-math">\(P\)</span> は正則なので、<span class="process-math">\(P\)</span> の列は <span class="process-math">\(\mathbb{C}^{n}\)</span> の基底である。 したがって、<span class="process-math">\(A\)</span> の固有ベクトルからなる <span class="process-math">\(\mathbb{C}^n\)</span> の基底が存在する。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#prop-diag-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="prop-diag-2-2">
+<div class="para">
+<span class="process-math">\(2\implies 1\text{:}\)</span> <span class="process-math">\(A\)</span> の固有ベクトルからなる <span class="process-math">\(\mathbb{C}^n\)</span> の基底 <span class="process-math">\(\bm{v}_1,\dotsc,\bm{v}_n\)</span> が存在すると仮定する。 また、対応する固有値を <span class="process-math">\(\lambda_1,\dotsc,\lambda_n\in\mathbb{C}\)</span> とする。 このとき、</div>
+<div class="displaymath process-math" id="prop-diag-2-2-6">
+\begin{equation*}
+P=\begin{bmatrix}
+\bm{v}_1\amp\dotsm\amp\bm{v}_n
+\end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">とおくと、任意の <span class="process-math">\(i\in\{1,\dotsc,n\}\)</span> について</div>
+<div class="displaymath process-math" id="prop-diag-2-2-8">
+\begin{align*}
+P^{-1}AP\bm{e}_i \amp= P^{-1}A\bm{v}_i\\\
+\amp= P^{-1}\lambda_i\bm{v}_i\\\
+\amp= \lambda_i\bm{e}_i\
+\end{align*}
+</div>
+<div class="para">である。 よって、</div>
+<div class="displaymath process-math" id="prop-diag-2-2-9">
+\begin{equation*}
+P^{-1}AP=
+\begin{bmatrix}
+\lambda_1\amp\amp\\
+\amp\ddots\amp\\
+\amp\amp\lambda_n
+\end{bmatrix}.
+\end{equation*}
+</div>
+<div class="para"> したがって、<span class="process-math">\(A\)</span> は対角化可能。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#prop-diag-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="証明 8.4.6.1"><a tabindex="-1" href="#prop-diag-2" title="Copy heading and permalink for 証明 8.4.6.1" aria-label="Copy heading and permalink for 証明 8.4.6.1">🔗</a></div>
+</article></details>
+<article class="lemma theorem-like" id="subsec-diag-4"><h3 class="heading">
+<span class="type">補題</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.7</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="subsec-diag-4-1">正方行列 <span class="process-math">\(A\in\mathbb{C}^{n\times n}\)</span> の異なる固有値に対応する固有ベクトル <span class="process-math">\(\bm{v}_1,\dotsc,\bm{v}_k\in\mathbb{C}^n\setminus\{\bm{0}\}\)</span> は線形独立。<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-diag-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="補題 8.4.7"><a tabindex="-1" href="#subsec-diag-4" title="Copy heading and permalink for 補題 8.4.7" aria-label="Copy heading and permalink for 補題 8.4.7">🔗</a></div>
+</article>
+<details id="subsec-diag-4-2" class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h3 class="heading"><span class="type">証明<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3></summary>
+<article class="hiddenproof knowl__content">
+<div class="para logical" id="subsec-diag-4-2-1">
+<div class="para">
+<span class="process-math">\(A\)</span> の固有ベクトル <span class="process-math">\(\bm{v}_1,\dotsc,\bm{v}_k\)</span> に対応する相異なる固有値を <span class="process-math">\(\lambda_1,\dotsc,\lambda_k\in\mathbb{C}\)</span> とする。 ある <span class="process-math">\(a_1,\dotsc,a_k\in\mathbb{C}\)</span> について</div>
+<div class="displaymath process-math" id="subsec-diag-4-2-1-5">
+\begin{equation*}
+a_1\bm{v}_1+\dotsb+a_k\bm{v}_k=\bm{0}
+\end{equation*}
+</div>
+<div class="para">が成り立つとする。 両辺に <span class="process-math">\(A\)</span> を掛けると</div>
+<div class="displaymath process-math" id="subsec-diag-4-2-1-7">
+\begin{align*}
+\amp a_1A\bm{v}_1+\dotsb+a_kA\bm{v}_k=\bm{0}\\
+\iff\amp a_1\lambda_1\bm{v}_1+\dotsb+a_k\lambda_k\bm{v}_k=\bm{0}.
+\end{align*}
+</div>
+<div class="para">よって、任意の <span class="process-math">\(s\in\mathbb{Z}_{\ge 0}\)</span> について</div>
+<div class="displaymath process-math" id="subsec-diag-4-2-1-9">
+\begin{align*}
+\amp a_1\lambda_1^s\bm{v}_1+\dotsb+a_k\lambda_k^s\bm{v}_k=\bm{0}.
+\end{align*}
+</div>
+<div class="para">したがって、</div>
+<div class="displaymath process-math" id="subsec-diag-4-2-1-10">
+\begin{equation*}
+\begin{bmatrix}
+a_1\bm{v}_1\amp\dotsm\amp a_k\bm{v}_k
+\end{bmatrix}
+\begin{bmatrix}
+1\amp\lambda_1\amp\dotsm\amp\lambda_1^{k-1}\\
+1\amp\lambda_2\amp\dotsm\amp\lambda_2^{k-1}\\
+\vdots\amp\vdots\amp\dotsm\amp\vdots\\
+1\amp\lambda_k\amp\dotsm\amp\lambda_k^{k-1}\\
+\end{bmatrix}
+=O
+\end{equation*}
+</div>
+<div class="para">ここで、ファンデルモンド行列は正則なので、</div>
+<div class="displaymath process-math" id="subsec-diag-4-2-1-11">
+\begin{equation*}
+\begin{bmatrix}
+a_1\bm{v}_1\amp\dotsm\amp a_k\bm{v}_k
+\end{bmatrix}
+=O
+\end{equation*}
+</div>
+<div class="para">固有ベクトルは非零ベクトルなので、<span class="process-math">\(a_1=\dotsb=a_k=0\)</span> である。 したがって、<span class="process-math">\(\bm{v}_1,\dotsc,\bm{v}_k\)</span> は線形独立。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-diag-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="証明 8.4.7.1"><a tabindex="-1" href="#subsec-diag-4-2" title="Copy heading and permalink for 証明 8.4.7.1" aria-label="Copy heading and permalink for 証明 8.4.7.1">🔗</a></div>
+</article></details>
+<article class="corollary theorem-like" id="subsec-diag-5"><h3 class="heading">
+<span class="type">系</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.8</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="subsec-diag-5-1">正方行列 <span class="process-math">\(A\in\mathbb{C}^{n\times n}\)</span> が <span class="process-math">\(n\)</span> 個の異なる固有値を持つとき <span class="process-math">\(A\)</span> は対角化可能。<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-diag-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="系 8.4.8"><a tabindex="-1" href="#subsec-diag-5" title="Copy heading and permalink for 系 8.4.8" aria-label="Copy heading and permalink for 系 8.4.8">🔗</a></div>
+</article>
+<div class="para logical" id="subsec-diag-6">
+<div class="para">正方行列の固有値に重複がある(特性多項式の根に重複がある)場合、対角化できるとは限らない。 例えば</div>
+<div class="displaymath process-math" id="subsec-diag-6-1">
+\begin{equation*}
+A=\begin{bmatrix}
+100\amp1\\
+0\amp 100
+\end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">の固有値は <span class="process-math">\(100\)</span> のみである。 しかし、固有空間は1次元である。 したがって、固有ベクトルからなる <span class="process-math">\(\mathbb{C}^2\)</span> の基底は存在しないため、<span class="process-math">\(A\)</span> は対角化できない。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-diag-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<details id="subsec-diag-7" class="exercise exercise-like born-hidden-knowl"><summary class="knowl__link"><h3 class="heading">
+<span class="type">練習問題</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.9</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">行列の対角化.</span>
+</h3></summary>
+<article class="exercise exercise-like knowl__content">
+<div class="para logical" id="subsec-diag-7-2">
+<div class="para">以下の行列を対角化できるか判定し、対角化できる場合は対角化せよ。 対角化については <span class="process-math">\(PDP^{-1}\)</span> という分解に現れる正則行列 <span class="process-math">\(P\)</span> と対角行列 <span class="process-math">\(D\)</span> をもとめればよい。<span class="process-math">\(P^{-1}\)</span> は計算しなくてよい。</div>
+<ol class="decimal" id="subsec-diag-7-2-5">
+<li id="subsec-diag-7-2-5-1">
+<div class="para" id="p-derived-subsec-diag-7-2-5-1"><div class="displaymath process-math" id="subsec-diag-7-2-5-1-1">
+\begin{equation*}
+\begin{bmatrix}3\amp1\\1\amp 3\end{bmatrix}
+\end{equation*}
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#subsec-diag-7-2-5-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="subsec-diag-7-2-5-2">
+<div class="para" id="p-derived-subsec-diag-7-2-5-2"><div class="displaymath process-math" id="subsec-diag-7-2-5-2-1">
+\begin{equation*}
+\begin{bmatrix}1\amp1\amp0\\0\amp2\amp 1\\0\amp0\amp3\end{bmatrix}
+\end{equation*}
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#subsec-diag-7-2-5-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li id="subsec-diag-7-2-5-3">
+<div class="para" id="p-derived-subsec-diag-7-2-5-3"><div class="displaymath process-math" id="subsec-diag-7-2-5-3-1">
+\begin{equation*}
+\begin{bmatrix}0\amp1\amp1\\1\amp0\amp 1\\1\amp1\amp0\end{bmatrix}
+\end{equation*}
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 3"><a tabindex="-1" href="#subsec-diag-7-2-5-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-diag-7-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="練習問題 8.4.9: 行列の対角化"><a tabindex="-1" href="#subsec-diag-7" title="Copy heading and permalink for 練習問題 8.4.9: 行列の対角化" aria-label="Copy heading and permalink for 練習問題 8.4.9: 行列の対角化">🔗</a></div>
+</article></details>
+<article class="theorem theorem-like" id="subsec-diag-8"><h3 class="heading">
+<span class="type">定理</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.10</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">複素行列の三角化.</span>
+</h3>
+<div class="para" id="subsec-diag-8-2">任意の正方行列 <span class="process-math">\(A\in\mathbb{C}^{n\times n}\)</span> について、正則行列 <span class="process-math">\(P\in\mathbb{C}^{n\times n}\)</span> と上三角行列 <span class="process-math">\(T\in\mathbb{C}^{n\times n}\)</span> が存在し、<span class="process-math">\(A = PTP^{-1}\)</span> が成り立つ。<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-diag-8-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="定理 8.4.10: 複素行列の三角化"><a tabindex="-1" href="#subsec-diag-8" title="Copy heading and permalink for 定理 8.4.10: 複素行列の三角化" aria-label="Copy heading and permalink for 定理 8.4.10: 複素行列の三角化">🔗</a></div>
+</article>
+<details id="subsec-diag-8-3" class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h3 class="heading"><span class="type">証明<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3></summary>
+<article class="hiddenproof knowl__content">
+<div class="para" id="subsec-diag-8-3-1">行列のサイズ <span class="process-math">\(n\)</span> に関する帰納法でしめす。 <span class="process-math">\(n=1\)</span> のときは任意の行列が上三角行列なので定理は成り立つ。<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-diag-8-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="subsec-diag-8-3-2">
+<div class="para">
+<span class="process-math">\(n\ge 2\)</span> とし、サイズ <span class="process-math">\(n-1\)</span> 以下の正方行列が三角化可能であると仮定する。 任意の複素正方行列 <span class="process-math">\(A\in\mathbb{C}^{n\times n}\)</span> について固有値 <span class="process-math">\(\lambda\in\mathbb{C}\)</span> と対応する固有ベクトル <span class="process-math">\(\bm{v}\in\mathbb{C}^n\setminus\{\bm{0}\}\)</span> が存在する。 このとき、固有ベクトル <span class="process-math">\(\bm{v}\)</span> を拡張した <span class="process-math">\(\mathbb{C}^n\)</span> の基底</div>
+<div class="displaymath process-math" id="subsec-diag-8-3-2-8">
+\begin{equation*}
+\bm{v}, \bm{w}_1,\dotsc,\bm{w}_{n-1}
+\end{equation*}
+</div>
+<div class="para">が存在する。 ここで</div>
+<div class="displaymath process-math" id="subsec-diag-8-3-2-9">
+\begin{equation*}
+P'=\begin{bmatrix}\bm{v}\amp \bm{w}_1\amp\dotsm\amp\bm{w}_{n-1}\end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">とおくと、</div>
+<div class="displaymath process-math" id="subsec-diag-8-3-2-10">
+\begin{equation*}
+P^{'-1}AP'\bm{e}_1 = P^{'-1}A\bm{v} = P^{'-1}\lambda\bm{v} = \lambda\bm{e}_1
+\end{equation*}
+</div>
+<div class="para">が成り立つ。 したがって、</div>
+<div class="displaymath process-math" id="subsec-diag-8-3-2-11">
+\begin{equation*}
+P^{'-1}AP' = \begin{bmatrix}
+\lambda \amp \bm{b}\\
+\bm{0}\amp L
+\end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">そ満たす <span class="process-math">\(\bm{b}\in\mathbb{C}^{1\times(n-1)}, L\in\mathbb{C}^{(n-1)\times(n-1)}\)</span> が存在する。 帰納法の仮定より、<span class="process-math">\(L=QT'Q^{-1}\)</span> を満たす正則行列 <span class="process-math">\(Q\in\mathbb{C}^{(n-1)\times(n-1)}\)</span> と上三角行列 <span class="process-math">\(T'\in\mathbb{C}^{(n-1)\times(n-1)}\)</span> が存在する。</div>
+<div class="displaymath process-math" id="subsec-diag-8-3-2-16">
+\begin{align*}
+P^{'-1}AP' \amp= \begin{bmatrix}
+\lambda \amp \bm{b}\\
+\bm{0}\amp QT'Q^{-1}
+\end{bmatrix}\\
+\amp=
+\begin{bmatrix}
+1 \amp \bm{0}\\
+\bm{0}\amp Q
+\end{bmatrix}
+\begin{bmatrix}
+\lambda \amp \bm{b}Q\\
+\bm{0}\amp T'
+\end{bmatrix}
+\begin{bmatrix}
+1 \amp \bm{0}\\
+\bm{0}\amp Q^{-1}
+\end{bmatrix}
+\end{align*}
+</div>
+<div class="para">が成り立つ。 したがって、</div>
+<div class="displaymath process-math" id="subsec-diag-8-3-2-17">
+\begin{align*}
+P\amp=P'
+\begin{bmatrix}
+1 \amp \bm{0}\\
+\bm{0}\amp Q
+\end{bmatrix}\\
+T\amp=
+\begin{bmatrix}
+\lambda \amp \bm{b}Q\\
+\bm{0}\amp T'
+\end{bmatrix}
+\end{align*}
+</div>
+<div class="para">とおくと、<span class="process-math">\(P\)</span> は正則行列、<span class="process-math">\(T\)</span> は上三角行列であり、<span class="process-math">\(A=PTP^{-1}\)</span> である。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-diag-8-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="証明 8.4.10.1"><a tabindex="-1" href="#subsec-diag-8-3" title="Copy heading and permalink for 証明 8.4.10.1" aria-label="Copy heading and permalink for 証明 8.4.10.1">🔗</a></div>
+</article></details><div class="autopermalink" aria-hidden="true" data-description="Subsection 8.4.2: 対角化"><a tabindex="-1" href="#subsec-diag" title="Copy heading and permalink for Subsection 8.4.2: 対角化" aria-label="Copy heading and permalink for Subsection 8.4.2: 対角化">🔗</a></div>
+</section>
+<section class="subsection" id="subsec-eigen-mult">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">固有値の重複度</span>
+</h2>
+<div class="para" id="subsec-eigen-mult-2">非零多項式 <span class="process-math">\(p\in\mathbb{C}[t]\)</span> とその根 <span class="process-math">\(\lambda\in\mathbb{C}\)</span> について、<span class="process-math">\((t-\lambda)^r\)</span> が <span class="process-math">\(p(t)\)</span> を割り切る最大の <span class="process-math">\(r\in\mathbb{Z}_{\ge 1}\)</span> を<dfn class="terminology">多項式 <span class="process-math">\(p(t)\)</span> の根 <span class="process-math">\(\lambda\)</span> の重複度</dfn>という。<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-eigen-mult-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="definition definition-like" id="subsec-eigen-mult-3"><h3 class="heading">
+<span class="type">定義</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.11</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="subsec-eigen-mult-3-1">正方行列 <span class="process-math">\(A\in\mathbb{C}^{n\times n}\)</span> の特性多項式の根 <span class="process-math">\(\lambda\)</span> の重複度を<dfn class="terminology">固有値 <span class="process-math">\(\lambda\)</span> の代数的重複度</dfn>という。<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-eigen-mult-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec-eigen-mult-3-2">正方行列 <span class="process-math">\(A\in\mathbb{C}^{n\times n}\)</span> の固有値 <span class="process-math">\(\lambda\)</span> について、<span class="process-math">\(\mathrm{dim}(\mathrm{Ker}(\lambda I-A))\)</span> を<dfn class="terminology">固有値 <span class="process-math">\(\lambda\)</span> の幾何学的重複度</dfn>という。<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-eigen-mult-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="定義 8.4.11"><a tabindex="-1" href="#subsec-eigen-mult-3" title="Copy heading and permalink for 定義 8.4.11" aria-label="Copy heading and permalink for 定義 8.4.11">🔗</a></div>
+</article>
+<article class="proposition theorem-like" id="subsec-eigen-mult-4"><h3 class="heading">
+<span class="type">命題</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.12</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="subsec-eigen-mult-4-1">正方行列 <span class="process-math">\(A\in\mathbb{C}^{n\times n}\)</span> の固有値 <span class="process-math">\(\lambda\)</span> について、その幾何学的重複度は代数的重複度以下である。<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-eigen-mult-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="命題 8.4.12"><a tabindex="-1" href="#subsec-eigen-mult-4" title="Copy heading and permalink for 命題 8.4.12" aria-label="Copy heading and permalink for 命題 8.4.12">🔗</a></div>
+</article>
+<details id="subsec-eigen-mult-4-2" class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h3 class="heading"><span class="type">証明<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3></summary>
+<article class="hiddenproof knowl__content">
+<div class="para logical" id="subsec-eigen-mult-4-2-1">
+<div class="para">
+<span class="process-math">\(A\)</span> の固有値 <span class="process-math">\(\lambda\)</span> の幾何学的重複度を <span class="process-math">\(k\)</span> とおく。 また、<span class="process-math">\(\mathrm{Ker}(\lambda I - A)\)</span> の基底を <span class="process-math">\(\bm{v}_1,\dotsc,\bm{v}_k\)</span> とする。 これを拡張し <span class="process-math">\(\mathbb{C}^n\)</span> の基底</div>
+<div class="displaymath process-math" id="subsec-eigen-mult-4-2-1-7">
+\begin{equation*}
+\bm{v}_1,\dotsc,\bm{v}_k,\bm{w}_1,\dotsc,\bm{w}_{n-k}
+\end{equation*}
+</div>
+<div class="para">を選ぶ。 このとき、</div>
+<div class="displaymath process-math" id="subsec-eigen-mult-4-2-1-8">
+\begin{equation*}
+P=\begin{bmatrix}
+\bm{v}_1\amp\dotsc\amp\bm{v}_k\amp\bm{w}_1\amp\dotsc\amp\bm{w}_{n-k}
+\end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">について、</div>
+<div class="displaymath process-math" id="subsec-eigen-mult-4-2-1-9">
+\begin{equation*}
+P^{-1}AP = \begin{bmatrix}
+\lambda I_k\amp B\\
+O\amp C
+\end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">を満たす <span class="process-math">\(B\in\mathbb{C}^{k\times (n-k)},\,C\in\mathbb{C}^{(n-k)\times (n-k)}\)</span> が存在する。 したがって、<span class="process-math">\(p_A(t)\)</span> は <span class="process-math">\((t-\lambda)^k\)</span> で割り切れる。 よって、幾何学的重複度 <span class="process-math">\(k\)</span> は代数的重複度以下である。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-eigen-mult-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="証明 8.4.12.1"><a tabindex="-1" href="#subsec-eigen-mult-4-2" title="Copy heading and permalink for 証明 8.4.12.1" aria-label="Copy heading and permalink for 証明 8.4.12.1">🔗</a></div>
+</article></details>
+<article class="proposition theorem-like" id="subsec-eigen-mult-5"><h3 class="heading">
+<span class="type">命題</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.13</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para logical" id="subsec-eigen-mult-5-1">
+<div class="para">正方行列 <span class="process-math">\(A\in\mathbb{C}^{n\times n}\)</span> について以下は同値。</div>
+<ol class="decimal" id="subsec-eigen-mult-5-1-2">
+<li id="subsec-eigen-mult-5-1-2-1">
+<div class="para" id="p-derived-subsec-eigen-mult-5-1-2-1">
+<span class="process-math">\(A\)</span> は対角化可能</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#subsec-eigen-mult-5-1-2-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="subsec-eigen-mult-5-1-2-2">
+<div class="para" id="p-derived-subsec-eigen-mult-5-1-2-2">
+<span class="process-math">\(A\)</span> の各固有値について幾何学的重複度が代数的重複度に等しい</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#subsec-eigen-mult-5-1-2-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-eigen-mult-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="命題 8.4.13"><a tabindex="-1" href="#subsec-eigen-mult-5" title="Copy heading and permalink for 命題 8.4.13" aria-label="Copy heading and permalink for 命題 8.4.13">🔗</a></div>
+</article>
+<details id="subsec-eigen-mult-5-2" class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h3 class="heading"><span class="type">証明<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3></summary>
+<article class="hiddenproof knowl__content">
+<div class="para logical" id="subsec-eigen-mult-5-2-1">
+<div class="para">
+<a href="sec-eigen.html#prop-diag" class="xref" data-knowl="./knowl/xref/prop-diag.html" data-reveal-label="Reveal" data-close-label="Close" title="命題 8.4.6">命題 8.4.6</a> より、<span class="process-math">\(A\in\mathbb{C}^{n\times n}\)</span> が対角化可能であることと、<span class="process-math">\(A\)</span> が <span class="process-math">\(n\)</span> 本の線形独立な固有ベクトルを持つことは同値。 <span class="process-math">\(A\)</span> の相異なる固有値を <span class="process-math">\(\lambda_1,\dotsc,\lambda_m\)</span> とし、それらの幾何学的重複度を <span class="process-math">\(k_1,\dotsc,k_m\)</span>、代数的重複度を <span class="process-math">\(r_1,\dotsc,r_m\)</span> とする。 このとき、線形独立な固有ベクトルの最大本数は</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/prop-diag.html" id="subsec-eigen-mult-5-2-1-9">
+\begin{equation*}
+\sum_{i=1}^m k_i\le
+\sum_{i=1}^m r_i=n
+\end{equation*}
+</div>
+<div class="para">である。 等号が達成されるのはすべての <span class="process-math">\(i\in\{1,\dotsc,m\}\)</span> について <span class="process-math">\(k_i=r_i\)</span> の場合である。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-eigen-mult-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="証明 8.4.13.1"><a tabindex="-1" href="#subsec-eigen-mult-5-2" title="Copy heading and permalink for 証明 8.4.13.1" aria-label="Copy heading and permalink for 証明 8.4.13.1">🔗</a></div>
+</article></details>
+<article class="proposition theorem-like" id="subsec-eigen-mult-6"><h3 class="heading">
+<span class="type">命題</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.14</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para logical" id="subsec-eigen-mult-6-1">
+<div class="para">正方行列 <span class="process-math">\(A\in\mathbb{C}^{n\times n}\)</span> について</div>
+<ol class="decimal" id="subsec-eigen-mult-6-1-2">
+<li id="subsec-eigen-mult-6-1-2-1">
+<div class="para" id="p-derived-subsec-eigen-mult-6-1-2-1">
+<span class="process-math">\(\mathrm{tr}(A)\)</span> は <span class="process-math">\(A\)</span> の固有値を代数的重複度を込みで和を取ったもの</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#subsec-eigen-mult-6-1-2-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="subsec-eigen-mult-6-1-2-2">
+<div class="para" id="p-derived-subsec-eigen-mult-6-1-2-2">
+<span class="process-math">\(\det(A)\)</span> は <span class="process-math">\(A\)</span> の固有値を代数的重複度を込みで積を取ったもの</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#subsec-eigen-mult-6-1-2-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-eigen-mult-6-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="命題 8.4.14"><a tabindex="-1" href="#subsec-eigen-mult-6" title="Copy heading and permalink for 命題 8.4.14" aria-label="Copy heading and permalink for 命題 8.4.14">🔗</a></div>
+</article>
+<details id="subsec-eigen-mult-6-2" class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h3 class="heading"><span class="type">証明<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3></summary>
+<article class="hiddenproof knowl__content">
+<div class="para logical" id="subsec-eigen-mult-6-2-1">
+<div class="para">
+<span class="process-math">\(A\in\mathbb{C}^{n\times n}\)</span> の相異なる固有値を <span class="process-math">\(\lambda_1,\dotsc,\lambda_m\)</span> とし、その代数的重複度を <span class="process-math">\(r_1,\dotsc,r_m\)</span> とおく。このとき、</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/lem-charcoeff.html" id="subsec-eigen-mult-6-2-1-4">
+\begin{align*}
+p_A(t) \amp= \prod_{i=1}^m (t-\lambda_i)^{r_i}\\
+\amp= t^n - \left(\sum_{i=1}^m r_i\lambda_i\right) t^{n-1}+\dotsb+(-1)^n\prod_{i=1}^m \lambda_i^{r_i}.
+\end{align*}
+</div>
+<div class="para">
+<a href="sec-cpoly.html#lem-charcoeff" class="xref" data-knowl="./knowl/xref/lem-charcoeff.html" data-reveal-label="Reveal" data-close-label="Close" title="補題 8.2.4: 特性多項式の係数">補題 8.2.4</a> より、</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/lem-charcoeff.html" id="subsec-eigen-mult-6-2-1-6">
+\begin{align*}
+\mathrm{tr}(A) \amp=\sum_{i=1}^m r_i\lambda_i\\
+\det(A) \amp=\prod_{i=1}^m \lambda_i^{r_i}
+\end{align*}
+</div>
+<div class="para">である。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-eigen-mult-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="証明 8.4.14.1"><a tabindex="-1" href="#subsec-eigen-mult-6-2" title="Copy heading and permalink for 証明 8.4.14.1" aria-label="Copy heading and permalink for 証明 8.4.14.1">🔗</a></div>
+</article></details><div class="autopermalink" aria-hidden="true" data-description="Subsection 8.4.3: 固有値の重複度"><a tabindex="-1" href="#subsec-eigen-mult" title="Copy heading and permalink for Subsection 8.4.3: 固有値の重複度" aria-label="Copy heading and permalink for Subsection 8.4.3: 固有値の重複度">🔗</a></div>
+</section>
+<section class="subsection" id="subsec-poly-basis">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">行列の冪乗</span>
+</h2>
+<div class="para logical" id="subsec-poly-basis-2">
+<div class="para">
+<span class="process-math">\(A=PBP^{-1}\)</span> のとき、</div>
+<div class="displaymath process-math" id="subsec-poly-basis-2-2">
+\begin{equation*}
+A^n = (PBP^{-1})^n = P B^n P^{-1}
+\end{equation*}
+</div>
+<div class="para">である。 ここで <span class="process-math">\(B\)</span> が対角行列の場合、その <span class="process-math">\(n\)</span> 乗は対角成分を <span class="process-math">\(n\)</span> 乗することで得られる。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-poly-basis-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<details id="subsec-poly-basis-3" class="example example-like born-hidden-knowl"><summary class="knowl__link"><h3 class="heading">
+<span class="type">例</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.15</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">フィボナッチ数の一般項.</span>
+</h3></summary>
+<article class="example example-like knowl__content">
+<div class="para logical" id="subsec-poly-basis-3-2">
+<div class="para">フィボナッチ数列 <span class="process-math">\((F_n)_{n\ge 0}\)</span> は</div>
+<div class="displaymath process-math" id="subsec-poly-basis-3-2-2">
+\begin{align*}
+F_0 \amp= 0,\qquad F_1 = 1\\
+F_{n} \amp= F_{n-1} + F_{n-2}\quad\forall n\ge 2
+\end{align*}
+</div>
+<div class="para">と定義される。 このとき、</div>
+<div class="displaymath process-math" id="subsec-poly-basis-3-2-3">
+\begin{align*}
+\begin{bmatrix}
+F_{n}\\F_{n+1}
+\end{bmatrix}
+\amp=
+\begin{bmatrix}
+0\amp 1\\
+1\amp 1
+\end{bmatrix}
+\begin{bmatrix}
+F_{n-1}\\F_{n}
+\end{bmatrix}\\
+\amp=
+\begin{bmatrix}
+0\amp 1\\
+1\amp 1
+\end{bmatrix}^n
+\begin{bmatrix}
+F_{0}\\F_{1}
+\end{bmatrix}
+\end{align*}
+</div>
+<div class="para">が成り立つ。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-poly-basis-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="subsec-poly-basis-3-3">
+<div class="displaymath process-math" id="subsec-poly-basis-3-3-1">
+\begin{equation*}
+A=
+\begin{bmatrix}
+0\amp 1\\
+1\amp 1
+\end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">の特性多項式は <span class="process-math">\(t^2-t-1\)</span> である。 この根は</div>
+<div class="displaymath process-math" id="subsec-poly-basis-3-3-3">
+\begin{align*}
+\alpha\amp=\frac{1+\sqrt{5}}2,\amp \beta\amp=\frac{1-\sqrt{5}}2
+\end{align*}
+</div>
+<div class="para">であり、<span class="process-math">\(A\)</span> の固有値である。 二つの固有値が異なるので対角化可能である。 それぞれの固有値に対応する固有ベクトルは</div>
+<div class="displaymath process-math" id="subsec-poly-basis-3-3-5">
+\begin{equation*}
+\begin{bmatrix}
+1\\\alpha
+\end{bmatrix},\qquad
+\begin{bmatrix}
+1\\\beta
+\end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">である。 したがって</div>
+<div class="displaymath process-math" id="subsec-poly-basis-3-3-6">
+\begin{equation*}
+P = \begin{bmatrix}
+1\amp1\\
+\alpha\amp\beta
+\end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">について、</div>
+<div class="displaymath process-math" id="subsec-poly-basis-3-3-7">
+\begin{equation*}
+A = P\begin{bmatrix}\alpha\amp0\\0\amp\beta\end{bmatrix}P^{-1}
+\end{equation*}
+</div>
+<div class="para">である。 よって、</div>
+<div class="displaymath process-math" id="subsec-poly-basis-3-3-8">
+\begin{equation*}
+A^n = P\begin{bmatrix}\alpha^n\amp0\\0\amp\beta^n\end{bmatrix}P^{-1}
+\end{equation*}
+</div>
+<div class="para">である。<span class="process-math">\(F_n\)</span> は <span class="process-math">\(A^n\)</span> の右上の成分であることを考えると <span class="process-math">\(F_n = c \alpha^n + d \beta^n\)</span> を満たす <span class="process-math">\(n\)</span> に依存しない <span class="process-math">\(c,d\in\mathbb{C}\)</span> が存在する。 <span class="process-math">\(F_0,F_1\)</span> に注目し</div>
+<div class="displaymath process-math" id="subsec-poly-basis-3-3-15">
+\begin{align*}
+0 \amp= c + d\\
+1 \amp= c\alpha + d\beta
+\end{align*}
+</div>
+<div class="para">を解くと</div>
+<div class="displaymath process-math" id="subsec-poly-basis-3-3-16">
+\begin{align*}
+c \amp= \frac1{\alpha-\beta}\\
+d \amp= -\frac1{\alpha-\beta}
+\end{align*}
+</div>
+<div class="para">が得られる。 したがって、</div>
+<div class="displaymath process-math" id="subsec-poly-basis-3-3-17">
+\begin{equation*}
+F_n = \frac{\alpha^n - \beta^n}{\alpha - \beta}
+\end{equation*}
+</div>
+<div class="para">が得られる。 これは数式としては明示的であるが、実際にフィボナッチ数 <span class="process-math">\(F_n\)</span> を計算するアルゴリズムとしては、ケイリー・ハミルトンの考え方に基づいたアルゴリズムと比較してメリットは特にない。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-poly-basis-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="subsec-poly-basis-3-4">
+<div class="para">明示的に一般項を求める利点として、<span class="process-math">\(F_n\)</span> の漸近的な挙動が分かる。 <span class="process-math">\(|\alpha|&gt;|\beta|\)</span> より、</div>
+<div class="displaymath process-math" id="subsec-poly-basis-3-4-3">
+\begin{equation*}
+\frac{F_n}{\alpha^n/(\alpha-\beta)} = 1 - \left(\frac{\beta}{\alpha}\right)^n \to 1\qquad \text{as}\quad n\to \infty
+\end{equation*}
+</div>
+<div class="para">であり、<span class="process-math">\(n\)</span> がとても大きいときは <span class="process-math">\(F_n\)</span> は <span class="process-math">\(\alpha^n/\sqrt{5}\)</span> で近似できる。 この <span class="process-math">\(\alpha\)</span> を黄金数と呼ぶ。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-poly-basis-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="subsec-poly-basis-3-5">
+<div class="para">また、</div>
+<div class="displaymath process-math" id="subsec-poly-basis-3-5-1">
+\begin{align*}
+L_0 \amp= 2,\qquad L_1 = 1\\
+L_{n} \amp= L_{n-1} + L_{n-2}\qquad\forall n\ge 2
+\end{align*}
+</div>
+<div class="para">と定義される数列 <span class="process-math">\((L_n)_{n\ge 0}\)</span> をリュカ数列という。 上記と同様の議論で</div>
+<div class="displaymath process-math" id="subsec-poly-basis-3-5-3">
+\begin{equation*}
+L_n=\alpha^n+\beta^n
+\end{equation*}
+</div>
+<div class="para">であることが分かる。</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-poly-basis-3-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="例 8.4.15: フィボナッチ数の一般項"><a tabindex="-1" href="#subsec-poly-basis-3" title="Copy heading and permalink for 例 8.4.15: フィボナッチ数の一般項" aria-label="Copy heading and permalink for 例 8.4.15: フィボナッチ数の一般項">🔗</a></div>
+</article></details><div class="autopermalink" aria-hidden="true" data-description="Subsection 8.4.4: 行列の冪乗"><a tabindex="-1" href="#subsec-poly-basis" title="Copy heading and permalink for Subsection 8.4.4: 行列の冪乗" aria-label="Copy heading and permalink for Subsection 8.4.4: 行列の冪乗">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Section 8.4: 固有値と固有ベクトルと対角化"><a tabindex="-1" href="#sec-eigen" title="Copy heading and permalink for Section 8.4: 固有値と固有ベクトルと対角化" aria-label="Copy heading and permalink for Section 8.4: 固有値と固有ベクトルと対角化">🔗</a></div>
 </section>
 </div>
 <div id="ptx-content-footer" class="ptx-content-footer">
-<a class="previous-button button" href="sec-ch.html" title="一つ前"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">前</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><span class="next-button button disabled"><span class="name">次</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></span>
+<a class="previous-button button" href="sec-ch.html" title="一つ前"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">前</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><a class="next-button button" href="ch-ip.html" title="一つ後"><span class="name">次</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a>
 </div></main>
 </div>
 <div id="ptx-page-footer" class="ptx-page-footer">
