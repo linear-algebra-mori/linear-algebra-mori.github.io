@@ -942,6 +942,9 @@
         </p>
       </proof>
     </proposition>
+    <p>
+      したがって三角行列の固有値は対角成分であることが分かる。
+    </p>
     <p>正方行列 <m>A\in\mathbb{C}^{n\times n}</m> について <m>p_A(t) = 0</m> という方程式を<term>特性方程式</term>もしくは<term>固有方程式</term>という。
     </p>
     <p>
@@ -1104,10 +1107,11 @@
       </proposition>
       <lemma>
         <p>
-        正方行列 <m>A\in\mathbb{C}^{n\times n}</m> の異なる固有値に対応する固有ベクトル <m>\bm{v}_1,\dotsc,\bm{v}_k</m> は線形独立。
+        正方行列 <m>A\in\mathbb{C}^{n\times n}</m> の異なる固有値に対応する固有ベクトル <m>\bm{v}_1,\dotsc,\bm{v}_k\in\mathbb{C}^n\setminus\{\bm{0}\}</m> は線形独立。
         </p>
         <proof>
           <p>
+          <m>A</m> の固有ベクトル <m>\bm{v}_1,\dotsc,\bm{v}_k</m> に対応する相異なる固有値を <m>\lambda_1,\dotsc,\lambda_k\in\mathbb{C}</m> とする。
           ある <m>a_1,\dotsc,a_k\in\mathbb{C}</m> について
           <md>
             a_1\bm{v}_1+\dotsb+a_k\bm{v}_k=\bm{0}
@@ -1255,10 +1259,10 @@
       <p>非零多項式 <m>p\in\mathbb{C}[t]</m> とその根 <m>\lambda\in\mathbb{C}</m> について、<m>(t-\lambda)^r</m> が <m>p(t)</m> を割り切る最大の <m>r\in\mathbb{Z}_{\ge 1}</m> を<term>多項式 <m>p(t)</m> の根 <m>\lambda</m> の重複度</term>という。</p>
       <definition>
         <p>
-          正方行列 <m>A\in\mathbb{C}^{n\times n}</m> の特性多項式の根 <m>\lambda</m> の重複度を<term>固有値 <m>\lambda</m> の代数的重複度</term> という。
+          正方行列 <m>A\in\mathbb{C}^{n\times n}</m> の特性多項式の根 <m>\lambda</m> の重複度を<term>固有値 <m>\lambda</m> の代数的重複度</term>という。
         </p>
         <p>
-          正方行列 <m>A\in\mathbb{C}^{n\times n}</m> の固有値 <m>\lambda</m> について、<m>\mathrm{dim}(\mathrm{Ker}(\lambda I-A))</m> を<term>固有値 <m>\lambda</m> の幾何学的重複度</term> という。
+          正方行列 <m>A\in\mathbb{C}^{n\times n}</m> の固有値 <m>\lambda</m> について、<m>\mathrm{dim}(\mathrm{Ker}(\lambda I-A))</m> を<term>固有値 <m>\lambda</m> の幾何学的重複度</term>という。
         </p>
       </definition>
       <proposition>
@@ -1284,10 +1288,10 @@
             <md>
               P^{-1}AP = \begin{bmatrix}
               \lambda I_k\amp B\\
-              O\amp D
+              O\amp C
               \end{bmatrix}
             </md>
-            を満たす <m>B\in\mathbb{C}^{k\times (n-k)},\,D\in\mathbb{C}^{(n-k)\times (n-k)}</m> が存在する。
+            を満たす <m>B\in\mathbb{C}^{k\times (n-k)},\,C\in\mathbb{C}^{(n-k)\times (n-k)}</m> が存在する。
             したがって、<m>p_A(t)</m> は <m>(t-\lambda)^k</m> で割り切れる。
             よって、幾何学的重複度 <m>k</m> は代数的重複度以下である。
           </p>
