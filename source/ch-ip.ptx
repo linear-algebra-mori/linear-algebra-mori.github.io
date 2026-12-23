@@ -24,7 +24,8 @@
   	    </p>
   	  </definition>
 	    <p>
-	      数学分野では複素ベクトルの内積(ドット積)を <m>\sum_{i=1}^n v_i \overline{w_i}</m> と定義することが標準的であるが、。
+	      数学分野では複素ベクトルの内積(ドット積)を <m>\sum_{i=1}^n v_i \overline{w_i}</m> と共役を右に付けて定義することが標準的であるが、物理学では共役を左に付けるのが一般的である。
+	      ここでは左に共役を付ける定義を採用する。
 	    </p>
   	  <proposition>
   	    <title>内積の性質</title>
@@ -38,6 +39,13 @@
   		  </ol>
   	    </p>
   	  </proposition>
+  	  <p>
+	      <ul>
+  		    <li><m>\langle \bm{u}+\bm{w},\bm{v}\rangle = \langle \bm{u},\bm{v}\rangle + \langle\bm{w},\bm{v}\rangle</m></li>
+  		    <li><m>\langle c\bm{v},\bm{w}\rangle = \overline{c}\langle \bm{v},\bm{w}\rangle</m></li>
+	      </ul>
+  	  </p>
+      <p>以降は <m>F=\mathbb{R}</m> もしくは <m>\mathbb{C}</m> とする。</p>
     </subsection>
     <subsection xml:id="subsec-orth" xmlns:xi="http://www.w3.org/2001/XInclude">
       <title>直交性</title>
@@ -67,6 +75,22 @@
           </p>
         </proof>
       </proposition>
+   </subsection>
+  </section>
+  <section xml:id="sec-norm" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>ノルム</title>
+    <subsection xml:id="subsec-norm" xmlns:xi="http://www.w3.org/2001/XInclude">
+      <title>ノルム</title>
+  	  <definition>
+  	    <title>ノルム</title>
+  	    <p>
+  	      <m>\bm{v}=[v_i]</m> について、その<term>ノルム</term>(ユークリッドノルム)を
+  	      <md>
+  	        \|\bm{v}\|\coloneqq \sqrt{\langle\bm{v},\bm{v}\rangle}=\sqrt{\sum_{i=1}^n |v_i|^2}
+  	      </md>
+  	      と定義する。
+  	    </p>
+  	  </definition>
       <proposition>
         <title>ピタゴラスの定理</title>
         <p>
@@ -86,7 +110,12 @@
       <proposition>
         <title>直交分解</title>
         <p>
-          任意の <m>\bm{v}\in F^n</m> と <m>\bm{w}\in F^n\setminus\{\bm{0}\}</m> について、ある <m>\bm{u}\in F^n</m> と <m>c\in F</m> が存在して、
+          任意の <m>\bm{v}\in F^n</m> と <m>\bm{w}\in F^n\setminus\{\bm{0}\}</m> について、
+          <md>
+            <mrow>c \amp= \frac{\langle\bm{w},\bm{v}\rangle}{\|\bm{w}\|^2}\in F</mrow>
+            <mrow>\bm{u} \amp= \bm{v}-c\bm{w}\in F^n</mrow>
+          </md>
+          とおくと、
           <md>
             \bm{v} = c\bm{w} + \bm{u}
           </md>
@@ -124,23 +153,6 @@
           </p>
         </proof>
       </proposition>
-    </subsection>
-  </section>
-  <section xml:id="sec-norm" xmlns:xi="http://www.w3.org/2001/XInclude">
-    <title>ノルム</title>
-    <subsection xml:id="subsec-norm" xmlns:xi="http://www.w3.org/2001/XInclude">
-      <title>ノルム</title>
-      <p>以下では <m>F=\mathbb{R}</m> もしくは <m>\mathbb{C}</m> とする。</p>
-  	  <definition>
-  	    <title>ノルム</title>
-  	    <p>
-  	      <m>\bm{v}=[v_i]</m> について、その<term>ノルム</term>(ユークリッドノルム)を
-  	      <md>
-  	        \|\bm{v}\|\coloneqq \sqrt{\langle\bm{v},\bm{v}\rangle}=\sqrt{\sum_{i=1}^n |v_i|^2}
-  	      </md>
-  	      と定義する。
-  	    </p>
-  	  </definition>
   	  <theorem>
   	    <title>コーシー・シュワルツの不等式</title>
   	    <p>
@@ -152,13 +164,16 @@
   	      等号は <m>\bm{v}</m> と <m>\bm{w}</m> が線形従属であるとき、またその場合にのみ成り立つ。
   	    </p>
   	    <proof>
-  	      <p>任意の <m>x\in\mathbb{R}</m> について
-  	      <md>
-  	        <mrow>0\amp\le\|x\bm{v}+\bm{w}\|^2</mrow>
-  	        <mrow>\amp=\langle x\bm{v}+\bm{w}, x\bm{v}+\bm{w}\rangle</mrow>
-  	        <mrow>\amp=\langle x\bm{v}, x\bm{v}\rangle + \langle x\bm{v},\bm{w}\rangle + \langle\bm{w},x\bm{v}\rangle + \langle\bm{w},\bm{w}\rangle</mrow>
-  	        <mrow>\amp=x^2\|\bm{v}\|^2 + 2x \mathrm{Re}\langle \bm{v},\bm{w}\rangle + \|\bm{w}\|^2</mrow>
-  	      </md>
+  	      <p><m>\bm{w}=\bm{0}</m> の時不等式は成り立つ。以下 <m>\bm{w}\ne\bm{0}</m> と仮定する。
+  	        <md>
+  	          \bm{v} = \frac{\langle \bm{w},\bm{v}\rangle}{\|\bm{w}\|^2}\bm{w} + \bm{u}
+  	        </md>
+  	        <md>
+  	          <mrow>\|\bm{v}\|^2 \amp= \left\|\frac{\langle \bm{w},\bm{v}\rangle}{\|\bm{w}\|^2}\bm{w}\right\|^2 + \|\bm{u}\|^2</mrow>
+  	          <mrow>\amp= \frac{|\langle \bm{w},\bm{v}\rangle|^2}{\|\bm{w}\|^4}\left\|\bm{w}\right\|^2 + \|\bm{u}\|^2</mrow>
+  	          <mrow>\amp= \frac{|\langle \bm{w},\bm{v}\rangle|^2}{\|\bm{w}\|^2} + \|\bm{u}\|^2</mrow>
+  	          <mrow>\amp\ge \frac{|\langle \bm{w},\bm{v}\rangle|^2}{\|\bm{w}\|^2}.</mrow>
+  	        </md>
   	      </p>
   	    </proof>
   	  </theorem>
@@ -176,7 +191,44 @@
     </subsection>
     </section>
     <section xml:id="sec-orthonormal" xmlns:xi="http://www.w3.org/2001/XInclude">
-      <title>直交性と正規直交基底</title>
-
+      <title>正規直交基底と直交補空間</title>
+      <subsection xml:id="subsec-orthonormal" xmlns:xi="http://www.w3.org/2001/XInclude">
+        <title>正規直交基底</title>
+      <definition>
+        <title>正規直交基底</title>
+        <p>
+          線形空間の基底 <m>\bm{v}_1,\dotsc,\bm{v}_k\in\mathbb{C}^n</m> が
+          <md>
+            \langle\bm{v}_i,\bm{v}_j\rangle = \delta_{i,j}
+          </md>
+          を満たすとき、この基底を<term>正規直交基底</term>という。
+        </p>
+      </definition>
+      <theorem>
+        <title>グラム・シュミットの直交化法</title>
+        <p>
+          線形独立なベクトル <m>\bm{v}_1,\dotsc,\bm{v}_k\in\mathbb{C}^n</m> が
+        </p>
+      </theorem>
+      </subsection>
+      <subsection xml:id="subsec-complement" xmlns:xi="http://www.w3.org/2001/XInclude">
+        <title>直交補空間</title>
+      </subsection>
+  </section>
+  <section xml:id="sec-adjoint" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>随伴行列</title>
+    <definition>
+      <title>随伴写像、随伴行列</title>
+      <p>
+      </p>
+    </definition>
+    <definition>
+      <title>対称行列、エルミート行列</title>
+      <p>
+      </p>
+    </definition>
+  </section>
+  <section xml:id="sec-spectrum" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>エルミート行列のスペクトル分解</title>
   </section>
 </chapter>
